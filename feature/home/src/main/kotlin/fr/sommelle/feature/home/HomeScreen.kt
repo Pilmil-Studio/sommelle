@@ -233,14 +233,28 @@ private fun WindowCard(window: SleepWindow, badge: WeekBadge, week: Int) {
     val bed = Texts.current().time(window.bedTime)
     Surface(shape = MaterialTheme.shapes.large, color = SommelleColors.Night, contentColor = SommelleColors.Cream) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Icon(SommelleIcons.Moon, contentDescription = null, tint = SommelleColors.Moon, modifier = Modifier.size(26.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(
                     stringResource(R.string.home_window_title),
                     style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() },
+                    modifier = Modifier.weight(1f).semantics { heading() },
                 )
+                val startMin = window.bedTime.hour * 60 + window.bedTime.minute
+                val endMin = window.wakeTime.hour * 60 + window.wakeTime.minute
+                val minutes = (endMin - startMin).let { if (it <= 0) it + 24 * 60 else it }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = Color.White.copy(alpha = 0.16f),
+                    contentColor = SommelleColors.Cream,
+                ) {
+                    Text(
+                        text = Texts.current().duration(kotlin.time.Duration.parse("${minutes}m")),
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 TimeTile(stringResource(R.string.home_bedtime), bed, Modifier.weight(1f))
@@ -412,7 +426,7 @@ private fun RecentNightsStrip(
                 // Aucune couleur d'alerte sur des données de suivi : une nuit à remplir est une tuile neutre en contour.
                 val containerColor = when {
                     night.isFilled -> colors.primaryContainer
-                    night.isMissingToFill -> colors.surface
+                    night.isMissingToFill -> SommelleColors.Amber.copy(alpha = 0.16f)
                     else -> colors.surfaceVariant.copy(alpha = 0.35f)
                 }
                 val contentColor = when {
@@ -421,7 +435,7 @@ private fun RecentNightsStrip(
                     else -> colors.onSurfaceVariant
                 }
                 val borderColor = when {
-                    night.isMissingToFill -> colors.outline
+                    night.isMissingToFill -> SommelleColors.Amber
                     night.isFilled -> colors.primary.copy(alpha = 0.5f)
                     else -> colors.outlineVariant.copy(alpha = 0.3f)
                 }

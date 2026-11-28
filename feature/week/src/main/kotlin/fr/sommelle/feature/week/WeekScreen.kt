@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +52,7 @@ import fr.sommelle.core.presentation.EfficiencyBand
 import fr.sommelle.core.presentation.ReportTone
 import fr.sommelle.core.presentation.WeekBar
 import fr.sommelle.core.presentation.WeeklyReport
+import kotlin.math.roundToInt
 
 @Composable
 fun WeekScreen(
@@ -201,7 +204,12 @@ private fun WindowCard(bed: String, wake: String) {
 @Composable
 private fun Chart(bars: List<WeekBar>, description: String) {
     val colors = MaterialTheme.colorScheme
-    Surface(shape = MaterialTheme.shapes.large, color = colors.surface, shadowElevation = 1.dp) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+        shadowElevation = 1.dp,
+    ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(stringResource(R.string.week_chart_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             if (bars.isEmpty()) {
@@ -217,8 +225,30 @@ private fun Chart(bars: List<WeekBar>, description: String) {
                 modifier = Modifier.clearAndSetSemantics { contentDescription = description },
             ) {
                 bars.forEach { bar ->
+                    val pct = if (bar.timeInBedFraction > 0f) {
+                        ((bar.totalSleepFraction / bar.timeInBedFraction) * 100f).roundToInt().coerceIn(0, 100)
+                    } else {
+                        0
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(bar.label, style = MaterialTheme.typography.titleSmall)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(bar.label, style = MaterialTheme.typography.titleSmall)
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = colors.primaryContainer,
+                                contentColor = colors.onPrimaryContainer,
+                            ) {
+                                Text(
+                                    text = "$pct %",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                )
+                            }
+                        }
                         BarRow(bar.timeInBedFraction, bar.timeInBed, outlined = true)
                         BarRow(bar.totalSleepFraction, bar.totalSleep, outlined = false)
                     }
@@ -231,15 +261,20 @@ private fun Chart(bars: List<WeekBar>, description: String) {
 @Composable
 private fun BarRow(fraction: Float, value: String, outlined: Boolean) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(6.dp)
+    val shape = RoundedCornerShape(50)
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Box(
             Modifier
                 .fillMaxWidth(fraction.coerceIn(0.02f, 1f) * 0.75f)
                 .height(if (outlined) 14.dp else 18.dp)
                 .then(
-                    if (outlined) Modifier.border(2.dp, colors.primary, shape).background(colors.surface, shape)
-                    else Modifier.background(colors.primary, shape),
+                    if (outlined) {
+                        Modifier
+                            .background(colors.primary.copy(alpha = 0.14f), shape)
+                            .border(1.dp, colors.primary.copy(alpha = 0.45f), shape)
+                    } else {
+                        Modifier.background(Brush.horizontalGradient(listOf(colors.primary, colors.secondary)), shape)
+                    },
                 ),
         )
         Spacer(Modifier.width(8.dp))
@@ -250,14 +285,19 @@ private fun BarRow(fraction: Float, value: String, outlined: Boolean) {
 @Composable
 private fun Legend(outlined: Boolean, label: String) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(4.dp)
+    val shape = RoundedCornerShape(50)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             Modifier
-                .size(width = 20.dp, height = 14.dp)
+                .size(width = 22.dp, height = 12.dp)
                 .then(
-                    if (outlined) Modifier.border(2.dp, colors.primary, shape)
-                    else Modifier.background(colors.primary, shape),
+                    if (outlined) {
+                        Modifier
+                            .background(colors.primary.copy(alpha = 0.14f), shape)
+                            .border(1.dp, colors.primary.copy(alpha = 0.45f), shape)
+                    } else {
+                        Modifier.background(Brush.horizontalGradient(listOf(colors.primary, colors.secondary)), shape)
+                    },
                 ),
         )
         Spacer(Modifier.width(8.dp))

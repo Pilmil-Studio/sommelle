@@ -3,8 +3,12 @@ package fr.sommelle.feature.cognitive
 import android.content.Context
 import androidx.annotation.ArrayRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,6 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -184,25 +189,59 @@ private fun SleepHabitsCard() {
 @Composable
 private fun ModuleRow(module: CognitiveModule, done: Boolean, onClick: () -> Unit) {
     val status = stringResource(if (done) R.string.cog_done else R.string.cog_todo)
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+        shadowElevation = 1.dp,
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 72.dp)
                 .clickable(onClick = onClick)
                 .semantics { role = Role.Button }
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 18.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Surface(
+                shape = CircleShape,
+                color = if (done) colors.primaryContainer else colors.secondary.copy(alpha = 0.16f),
+                modifier = Modifier.size(44.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = module.icon(),
+                        contentDescription = null,
+                        tint = if (done) colors.onPrimaryContainer else colors.primary,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(stringResource(module.title()), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(module.summary()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (done) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(4.dp))
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (done) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                    border = if (done) BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)) else null,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                    ) {
+                        if (done) {
+                            Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                        }
+                        Text(
+                            status,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (done) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
-                    Text(status, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 }
             }
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
@@ -432,4 +471,12 @@ private fun CognitiveModule.steps(): Int = when (this) {
     CognitiveModule.PARADOXICAL_INTENTION -> R.array.cog_paradox_steps
     CognitiveModule.DECATASTROPHIZING -> R.array.cog_decatastrophize_steps
     CognitiveModule.RELAXATION -> R.array.cog_relax_steps
+}
+
+private fun CognitiveModule.icon(): ImageVector = when (this) {
+    CognitiveModule.BELIEFS -> SommelleIcons.Lamp
+    CognitiveModule.WIND_DOWN -> SommelleIcons.Moon
+    CognitiveModule.PARADOXICAL_INTENTION -> SommelleIcons.History
+    CognitiveModule.DECATASTROPHIZING -> SommelleIcons.Door
+    CognitiveModule.RELAXATION -> SommelleIcons.Bed
 }

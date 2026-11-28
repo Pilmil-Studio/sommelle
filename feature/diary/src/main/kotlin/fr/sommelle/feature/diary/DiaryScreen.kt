@@ -228,6 +228,7 @@ private fun Summary(
         Text(Texts.current().nightLabel(d.nightOf), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         ScreenTitle(stringResource(R.string.diary_summary_title))
         Text(stringResource(R.string.diary_summary_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        d.prefillSource?.let { PrefillLine(it) }
         state.blockingIssue?.let { IssueCard(it, onFixIssue) }
         Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
             Column {
@@ -237,7 +238,6 @@ private fun Summary(
                 }
             }
         }
-        d.prefillSource?.let { PrefillLine(it) }
     }
 }
 
