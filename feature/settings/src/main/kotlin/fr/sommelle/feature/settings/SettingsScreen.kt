@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.openSafely
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -132,7 +133,11 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
     val context = LocalContext.current
     val viewModel: SettingsViewModel = viewModel { SettingsViewModel(repository, BackupService.create(repository, context)) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val s = state ?: return
+    val s = state
+    if (s == null) {
+        ScreenPlaceholder()
+        return
+    }
     var notificationsAllowed by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
     var importedCount by rememberSaveable { mutableStateOf<Int?>(null) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->

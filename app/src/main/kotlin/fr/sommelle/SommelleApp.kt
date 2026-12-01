@@ -32,6 +32,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import fr.sommelle.core.data.SommelleRepository
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.SommelleIcons
 import fr.sommelle.core.presentation.AppLinks
 import fr.sommelle.core.presentation.CognitiveModule
@@ -71,7 +72,11 @@ fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHand
     val start by produceState<String?>(initialValue = null) {
         value = if (repository.snapshot.first() == null) Routes.ONBOARDING else Routes.HOME
     }
-    val startRoute = start ?: return
+    val startRoute = start
+    if (startRoute == null) {
+        ScreenPlaceholder()
+        return
+    }
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route

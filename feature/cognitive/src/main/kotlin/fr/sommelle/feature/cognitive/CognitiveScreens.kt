@@ -49,6 +49,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.BackPill
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
 import fr.sommelle.core.designsystem.SommelleButton
@@ -96,7 +97,11 @@ class ModulesViewModel(private val repository: SommelleRepository) : ViewModel()
 fun ModulesScreen(repository: SommelleRepository, onOpen: (CognitiveModule) -> Unit) {
     val viewModel: ModulesViewModel = viewModel { ModulesViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val s = state ?: return
+    val s = state
+    if (s == null) {
+        ScreenPlaceholder()
+        return
+    }
     ModulesContent(s, onOpen)
 }
 

@@ -39,6 +39,7 @@ import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.BackPill
 import fr.sommelle.core.designsystem.ChoiceGrid
 import fr.sommelle.core.designsystem.InfoLine
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
 import fr.sommelle.core.designsystem.SommelleButton
@@ -64,7 +65,11 @@ fun DiaryScreen(repository: SommelleRepository, nightOf: LocalDate, onClose: () 
         DiaryViewModel(repository, nightOf, PreferencesDraftStore(context.applicationContext))
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val s = state ?: return
+    val s = state
+    if (s == null) {
+        ScreenPlaceholder()
+        return
+    }
 
     BackHandler { if (!viewModel.back()) onClose() }
     DiaryContent(s, viewModel, onClose)

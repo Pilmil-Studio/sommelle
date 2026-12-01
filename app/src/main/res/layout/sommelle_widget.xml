@@ -13,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/widget_window_title"
-        android:textColor="#FFD6D8EC"
+        android:textColor="@color/widget_muted_day"
         android:textSize="12sp" />
 
     <TextView
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/widget_observation"
-        android:textColor="#FFFBF8F3"
+        android:textColor="@color/widget_text_day"
         android:textSize="17sp"
         android:textStyle="bold" />
 
@@ -32,6 +32,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:text="@string/widget_tap_hint"
-        android:textColor="#FFD6D8EC"
+        android:textColor="@color/widget_muted_day"
         android:textSize="12sp" />
 </LinearLayout>

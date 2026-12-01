@@ -57,12 +57,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.ChoiceGrid
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.YesNoButtons
 import fr.sommelle.core.designsystem.SommelleButton
 import fr.sommelle.core.designsystem.SommelleButtonStyle
 import fr.sommelle.core.designsystem.SommelleColors
 import fr.sommelle.core.designsystem.SommelleIcons
+import fr.sommelle.core.designsystem.windowCardColors
 import fr.sommelle.core.model.Pathway
 import fr.sommelle.core.model.SleepWindow
 import fr.sommelle.core.presentation.DaytimeImpact
@@ -86,7 +88,11 @@ fun HomeScreen(
 ) {
     val viewModel: HomeViewModel = viewModel { HomeViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val s = state ?: return
+    val s = state
+    if (s == null) {
+        ScreenPlaceholder()
+        return
+    }
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences(HOME_PREFS, Context.MODE_PRIVATE) }
     var promptDismissed by remember { mutableStateOf(prefs.getBoolean(KEY_REMINDER_PROMPT_DISMISSED, false)) }
@@ -221,14 +227,15 @@ private fun ProgramCard(s: HomeState, onChooseWakeTime: () -> Unit) {
     }
 }
 
-/** Carte bleu nuit de la maquette : coucher et lever en grand, et la raison en une phrase. */
+/** Carte de la maquette, bleu nuit le jour et braise la nuit : coucher et lever en grand, et la raison en une phrase. */
 @Composable
 private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
     val bed = Texts.current().time(window.bedTime)
-    Surface(shape = MaterialTheme.shapes.large, color = SommelleColors.Night, contentColor = SommelleColors.Cream) {
+    val colors = windowCardColors()
+    Surface(shape = MaterialTheme.shapes.large, color = colors.container, contentColor = colors.content) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Icon(SommelleIcons.Moon, contentDescription = null, tint = SommelleColors.Moon, modifier = Modifier.size(26.dp))
+                Icon(SommelleIcons.Moon, contentDescription = null, tint = colors.icon, modifier = Modifier.size(26.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(
                     stringResource(R.string.home_window_title),
@@ -240,8 +247,8 @@ private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
                 val minutes = (endMin - startMin).let { if (it <= 0) it + 24 * 60 else it }
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = Color.White.copy(alpha = 0.16f),
-                    contentColor = SommelleColors.Cream,
+                    color = colors.badge,
+                    contentColor = colors.content,
                 ) {
                     Text(
                         text = Texts.current().duration(kotlin.time.Duration.parse("${minutes}m")),
@@ -260,19 +267,19 @@ private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
             Text(
                 stringResource(R.string.home_window_landmarks, windDown, lastCaffeine),
                 style = MaterialTheme.typography.bodySmall,
-                color = SommelleColors.LavenderOnNight,
+                color = colors.muted,
             )
             if (phase == ProgramPhase.PROGRAM_WEEK && week == 1) {
                 Text(
                     stringResource(R.string.home_window_week1),
                     style = MaterialTheme.typography.bodySmall,
-                    color = SommelleColors.LavenderOnNight,
+                    color = colors.muted,
                 )
             } else if (phase == ProgramPhase.MAINTENANCE) {
                 Text(
                     stringResource(R.string.home_window_maintenance),
                     style = MaterialTheme.typography.bodySmall,
-                    color = SommelleColors.LavenderOnNight,
+                    color = colors.muted,
                 )
             }
         }
@@ -281,9 +288,10 @@ private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
 
 @Composable
 private fun TimeTile(label: String, value: String, modifier: Modifier) {
-    Surface(modifier = modifier, shape = MaterialTheme.shapes.medium, color = Color.White.copy(alpha = 0.12f), contentColor = SommelleColors.Cream) {
+    val colors = windowCardColors()
+    Surface(modifier = modifier, shape = MaterialTheme.shapes.medium, color = colors.tile, contentColor = colors.content) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
-            Text(label, style = MaterialTheme.typography.bodySmall, color = SommelleColors.LavenderOnNight)
+            Text(label, style = MaterialTheme.typography.bodySmall, color = colors.muted)
             val headline = MaterialTheme.typography.headlineMedium
             // « 12:30 am » : le suffixe plus petit garde l'heure sur une ligne dans la tuile.
             val suffix = value.substringAfterLast('\u00A0', "").takeIf { it == "am" || it == "pm" }

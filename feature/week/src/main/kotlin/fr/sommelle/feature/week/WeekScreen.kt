@@ -42,12 +42,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.ComparisonRow
 import fr.sommelle.core.designsystem.ComparisonTable
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
 import fr.sommelle.core.designsystem.SommelleButton
 import fr.sommelle.core.designsystem.SommelleButtonStyle
-import fr.sommelle.core.designsystem.SommelleColors
 import fr.sommelle.core.designsystem.SommelleIcons
+import fr.sommelle.core.designsystem.windowCardColors
 import fr.sommelle.core.presentation.EfficiencyBand
 import fr.sommelle.core.presentation.ReportTone
 import fr.sommelle.core.presentation.WeekBar
@@ -61,7 +62,11 @@ fun WeekScreen(
 ) {
     val viewModel: WeekViewModel = viewModel { WeekViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val s = state ?: return
+    val s = state
+    if (s == null) {
+        ScreenPlaceholder()
+        return
+    }
     WeekContent(s, onOpenReport)
 }
 
@@ -180,16 +185,17 @@ private fun headline(s: WeekState): Pair<String, String> {
 
 @Composable
 private fun WindowCard(bed: String, wake: String) {
-    Surface(shape = MaterialTheme.shapes.large, color = SommelleColors.Night, contentColor = SommelleColors.Cream) {
+    val colors = windowCardColors()
+    Surface(shape = MaterialTheme.shapes.large, color = colors.container, contentColor = colors.content) {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.week_window_current), style = MaterialTheme.typography.bodySmall, color = SommelleColors.LavenderOnNight)
+            Text(stringResource(R.string.week_window_current), style = MaterialTheme.typography.bodySmall, color = colors.muted)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.week_bedtime), style = MaterialTheme.typography.bodySmall, color = SommelleColors.LavenderOnNight)
+                    Text(stringResource(R.string.week_bedtime), style = MaterialTheme.typography.bodySmall, color = colors.muted)
                     Text(bed, style = MaterialTheme.typography.headlineMedium)
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.week_waketime), style = MaterialTheme.typography.bodySmall, color = SommelleColors.LavenderOnNight)
+                    Text(stringResource(R.string.week_waketime), style = MaterialTheme.typography.bodySmall, color = colors.muted)
                     Text(wake, style = MaterialTheme.typography.headlineMedium)
                 }
             }

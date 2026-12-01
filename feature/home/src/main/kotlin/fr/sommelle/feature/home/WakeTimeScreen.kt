@@ -29,12 +29,13 @@ import fr.sommelle.core.data.BaselineTransitionInfo
 import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.BackPill
 import fr.sommelle.core.designsystem.InfoLine
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
 import fr.sommelle.core.designsystem.SommelleButton
-import fr.sommelle.core.designsystem.SommelleColors
 import fr.sommelle.core.designsystem.SommelleIcons
 import fr.sommelle.core.designsystem.TimeStepper
+import fr.sommelle.core.designsystem.windowCardColors
 import fr.sommelle.core.presentation.DiaryChoices
 import fr.sommelle.core.presentation.Texts
 import fr.sommelle.core.presentation.WindowStep
@@ -58,7 +59,11 @@ fun WakeTimeScreen(repository: SommelleRepository, onDone: () -> Unit) {
             minutes = (proposal ?: LocalTime.of(7, 0)).toSecondOfDay() / 60
         }
     }
-    val current = minutes ?: return
+    val current = minutes
+    if (current == null) {
+        ScreenPlaceholder()
+        return
+    }
     val time = LocalTime.MIDNIGHT.plusMinutes(current.toLong())
 
     WakeTimeContent(
@@ -145,10 +150,11 @@ fun WakeTimeContent(
 
         if (transitionInfo != null) {
             val bedTime = time.minus(transitionInfo.prescribedDuration)
+            val colors = windowCardColors()
             Surface(
                 shape = MaterialTheme.shapes.medium,
-                color = SommelleColors.Night,
-                contentColor = SommelleColors.Cream,
+                color = colors.container,
+                contentColor = colors.content,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -156,7 +162,7 @@ fun WakeTimeContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Icon(SommelleIcons.Moon, contentDescription = null, tint = SommelleColors.Moon, modifier = Modifier.size(22.dp))
+                    Icon(SommelleIcons.Moon, contentDescription = null, tint = colors.icon, modifier = Modifier.size(22.dp))
                     Text(
                         stringResource(
                             R.string.wake_projected_window,

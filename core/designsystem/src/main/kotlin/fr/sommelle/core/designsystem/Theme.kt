@@ -2,6 +2,7 @@ package fr.sommelle.core.designsystem
 
 import android.app.Activity
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import android.view.View
 import android.view.WindowInsetsController
@@ -14,9 +15,11 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -205,6 +208,53 @@ fun isNightHours(time: LocalTime, startHour: Int = 21, endHour: Int = 7): Boolea
     }
 }
 
+/** Vrai quand [SommelleTheme] affiche le thème de nuit, quel que soit le réglage du système. */
+val LocalSommelleNight = staticCompositionLocalOf { false }
+
+/** Fond du thème effectif, lisible avant Compose : fond de la fenêtre au lancement. */
+fun themeBackground(context: Context): Color {
+    val uiMode = context.resources.configuration.uiMode
+    val systemDark = uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+    val night = NightThemeStore.load(context).isNightActive(LocalTime.now(), systemDark)
+    return (if (night) NightColors else DayColors).background
+}
+
+/** Couleurs de la carte de la fenêtre de sommeil : bleu nuit le jour, braise la nuit. */
+data class WindowCardColors(
+    val container: Color,
+    val content: Color,
+    val muted: Color,
+    val icon: Color,
+    /** Fond des tuiles horaires posées sur la carte. */
+    val tile: Color,
+    /** Fond de la pastille de durée. */
+    val badge: Color,
+)
+
+@Composable
+fun windowCardColors(): WindowCardColors {
+    val colors = MaterialTheme.colorScheme
+    return if (LocalSommelleNight.current) {
+        WindowCardColors(
+            container = colors.primaryContainer,
+            content = colors.onPrimaryContainer,
+            muted = colors.onSurfaceVariant,
+            icon = colors.secondary,
+            tile = colors.background,
+            badge = colors.background,
+        )
+    } else {
+        WindowCardColors(
+            container = colors.primary,
+            content = colors.onPrimary,
+            muted = SommelleColors.LavenderOnNight,
+            icon = SommelleColors.Moon,
+            tile = Color.White.copy(alpha = 0.12f),
+            badge = Color.White.copy(alpha = 0.16f),
+        )
+    }
+}
+
 @Composable
 fun SommelleTheme(
     night: Boolean? = null,
@@ -237,10 +287,12 @@ fun SommelleTheme(
             }
         }
     }
-    MaterialTheme(
-        colorScheme = if (effectiveNight) NightColors else DayColors,
-        typography = SommelleTypography,
-        shapes = SommelleShapes,
-        content = content,
-    )
+    CompositionLocalProvider(LocalSommelleNight provides effectiveNight) {
+        MaterialTheme(
+            colorScheme = if (effectiveNight) NightColors else DayColors,
+            typography = SommelleTypography,
+            shapes = SommelleShapes,
+            content = content,
+        )
+    }
 }

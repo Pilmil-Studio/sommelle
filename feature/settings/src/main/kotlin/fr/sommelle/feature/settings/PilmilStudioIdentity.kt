@@ -1,7 +1,6 @@
 package fr.sommelle.feature.settings
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import fr.sommelle.core.designsystem.LocalSommelleNight
 
 /**
  * Emblème « L'Îlot Hors-Ligne » de Pilmil Studio dessiné en vectoriel pur.
@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 fun PilmilStudioMark(
     modifier: Modifier = Modifier,
     size: Dp = 40.dp,
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = LocalSommelleNight.current,
 ) {
     val bgColor = if (darkTheme) Color(0xFF1E1D1A) else Color(0xFFFAF8F4)
     val inkColor = if (darkTheme) Color(0xFFF3EFE6) else Color(0xFF1E1D1A)

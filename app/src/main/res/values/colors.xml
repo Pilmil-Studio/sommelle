@@ -5,4 +5,9 @@
     <color name="sommelle_moon">#FFF2C27B</color>
     <!-- Fond de fenêtre en thème de nuit (valeur sombre dans values-night) ; défaut obligatoire pour lint. -->
     <color name="sommelle_ember">#FFF6F3EE</color>
+    <!-- Textes du widget : le thème est choisi par SommelleWidget, pas par un qualificatif -night. -->
+    <color name="widget_muted_day">#FFD6D8EC</color>
+    <color name="widget_text_day">#FFFBF8F3</color>
+    <color name="widget_muted_night">#FFA88E75</color>
+    <color name="widget_text_night">#FFC9A98A</color>
 </resources>

@@ -319,6 +319,12 @@ fun InfoLine(icon: ImageVector, text: String, modifier: Modifier = Modifier) {
     }
 }
 
+/** Repli pendant le chargement : le fond du thème en cours, sans aucune donnée. */
+@Composable
+fun ScreenPlaceholder(modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+}
+
 /**
  * Gabarit d'écran : contenu défilant (rien n'est coupé à 200 % de taille de texte),
  * actions principales toujours visibles en bas.

@@ -1,6 +1,7 @@
 package fr.sommelle.core.designsystem
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -18,6 +19,10 @@ class ContrastTest {
     }
 
     private val C = SommelleColors
+
+    /** Tuile horaire et pastille de durée de la carte de jour : blanc translucide sur Night. */
+    private val dayTile = Color.White.copy(alpha = 0.12f).compositeOver(C.Night)
+    private val dayBadge = Color.White.copy(alpha = 0.16f).compositeOver(C.Night)
 
     @Test
     fun `les paires texte et fond declarees atteignent 4,5 pour 1`() {
@@ -39,6 +44,12 @@ class ContrastTest {
             "SandMuted / EmberContainer" to (C.SandMuted to C.EmberContainer),
             "Ember / Sand" to (C.Ember to C.Sand),
             "Ember / AmberDim" to (C.Ember to C.AmberDim),
+            // Carte de la fenêtre de sommeil, de jour (icône comprise) puis de nuit.
+            "Moon / Night" to (C.Moon to C.Night),
+            "Cream / tuile de jour" to (C.Cream to dayTile),
+            "LavenderOnNight / tuile de jour" to (C.LavenderOnNight to dayTile),
+            "Cream / pastille de jour" to (C.Cream to dayBadge),
+            "AmberDim / EmberContainer" to (C.AmberDim to C.EmberContainer),
         )
         pairs.forEach { (name, p) -> assertTrue(ratio(p.first, p.second) >= 4.5, "$name : ${ratio(p.first, p.second)}") }
     }

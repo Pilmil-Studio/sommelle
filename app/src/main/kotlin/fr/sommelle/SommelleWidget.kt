@@ -6,6 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
+import fr.sommelle.core.designsystem.NightThemeStore
 import fr.sommelle.core.presentation.AppLinks
 import android.widget.RemoteViews
 import fr.sommelle.core.data.ProgramSnapshot
@@ -71,11 +73,24 @@ class SommelleWidget : AppWidgetProvider() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
+            // Zéro bleu la nuit : le widget suit le thème de l'appli à chacune de ses mises à jour.
+            val uiMode = context.resources.configuration.uiMode
+            val systemDark = uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+            val night = NightThemeStore.load(context).isNightActive(java.time.LocalTime.now(), systemDark)
+            val background = if (night) R.drawable.widget_bg_night else R.drawable.widget_bg
+            val mutedColor = context.getColor(if (night) R.color.widget_muted_night else R.color.widget_muted_day)
+            val textColor = context.getColor(if (night) R.color.widget_text_night else R.color.widget_text_day)
+
             for (id in ids) {
                 val views = RemoteViews(context.packageName, R.layout.sommelle_widget).apply {
                     setTextViewText(R.id.widget_title, context.getString(R.string.widget_window_title))
                     setTextViewText(R.id.widget_primary, primaryText)
                     setTextViewText(R.id.widget_secondary, context.getString(R.string.widget_tap_hint))
+                    // Les deux thèmes posent leurs couleurs : le lanceur peut réutiliser la vue précédente.
+                    setInt(R.id.widget_root, "setBackgroundResource", background)
+                    setTextColor(R.id.widget_title, mutedColor)
+                    setTextColor(R.id.widget_primary, textColor)
+                    setTextColor(R.id.widget_secondary, mutedColor)
                     setOnClickPendingIntent(R.id.widget_root, pendingIntent)
                 }
                 manager.updateAppWidget(id, views)

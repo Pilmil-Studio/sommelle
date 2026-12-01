@@ -29,6 +29,7 @@ import fr.sommelle.core.designsystem.BackPill
 import fr.sommelle.core.designsystem.ComparisonRow
 import fr.sommelle.core.designsystem.ComparisonTable
 import fr.sommelle.core.designsystem.InfoLine
+import fr.sommelle.core.designsystem.ScreenPlaceholder
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
 import fr.sommelle.core.designsystem.SommelleButton
@@ -67,7 +68,11 @@ class ExportViewModel(repository: SommelleRepository) : ViewModel() {
 fun ExportScreen(repository: SommelleRepository, onBack: () -> Unit) {
     val viewModel: ExportViewModel = viewModel { ExportViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val s = state ?: return
+    val s = state
+    if (s == null) {
+        ScreenPlaceholder()
+        return
+    }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var failed by remember { mutableStateOf(false) }
