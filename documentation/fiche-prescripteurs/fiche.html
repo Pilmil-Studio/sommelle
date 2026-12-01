@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- Source de docs/fiche-prescripteurs.pdf (une page A4). Les règles reprennent ProtocolConfig.kt,
+     ScreeningEvaluator.kt et docs/professionnels.html : à relire à chaque changement de protocole.
+     Production, depuis la racine du dépôt :
+     google-chrome --headless --no-pdf-header-footer --print-to-pdf=docs/fiche-prescripteurs.pdf documentation/fiche-prescripteurs/fiche.html -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sommelle : fiche pour les professionnels de santé</title>
+<style>
+@font-face{font-family:Atkinson;src:url('../../docs/fonts/atkinson-400.woff2');font-weight:400}
+@font-face{font-family:Atkinson;src:url('../../docs/fonts/atkinson-700.woff2');font-weight:700}
+@font-face{font-family:Bricolage;src:url('../../docs/pm-fonts/bricolage-grotesque-latin-wght-normal.woff2');font-weight:200 800}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:210mm;height:297mm;padding:11mm 13mm 9mm;display:flex;flex-direction:column;gap:3.6mm;font:9.4pt/1.36 Atkinson,sans-serif;color:#1c2033;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2{font-family:Bricolage,sans-serif;color:#2f3a6e;line-height:1.12}
+h1{font-size:19pt;font-weight:750}
+h2{font-size:11.5pt;font-weight:700;margin-bottom:1.4mm;border-bottom:.5mm solid #e0a14a;padding-bottom:.8mm}
+.surtitre{font-weight:700;color:#8a5a12;text-transform:uppercase;letter-spacing:.08em;font-size:8pt;margin-bottom:1mm}
+.chapo{margin-top:2mm;font-size:10.2pt}
+.statut{background:#eeeff8;border-left:1.2mm solid #2f3a6e;padding:2mm 3mm}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+ul{padding-left:4mm}
+li{margin-bottom:.6mm}
+table{width:100%;border-collapse:collapse;font-size:8.8pt}
+th,td{text-align:left;vertical-align:top;padding:.9mm 2mm .9mm 0;border-bottom:.2mm solid #cfd2e4}
+th{color:#2f3a6e}
+td:first-child{width:56%}
+.note{margin-top:1.4mm}
+.pied{margin-top:auto;display:grid;grid-template-columns:27mm 1fr;gap:5mm;align-items:center;border-top:.5mm solid #2f3a6e;padding-top:3mm}
+.pied img{width:27mm;height:27mm}
+.url{font-weight:700;font-size:11pt}
+.petit{font-size:7.8pt;color:#474c66;margin-top:1.2mm}
+</style>
+</head>
+<body>
+<header>
+  <p class="surtitre">Pour les professionnels de santé</p>
+  <h1>Sommelle : un accompagnement pour l’insomnie de l’adulte</h1>
+  <p class="chapo">Application Android gratuite et libre, qui reprend les composantes de la thérapie cognitivo-comportementale de l’insomnie (TCC-I), recommandée en première intention (recommandation européenne de 2023). Sept semaines : une d’observation, six de programme.</p>
+</header>
+
+<p class="statut"><strong>Statut.</strong> Outil d’accompagnement et d’éducation, pas un dispositif médical ; aucun effet thérapeutique revendiqué. Pas d’évaluation clinique de grande ampleur. La restriction du temps au lit est proposée sans suivi par un clinicien, alors que les recommandations la décrivent avec un suivi. Contenus relus face aux référentiels publiés, pas encore validés par un médecin du sommeil.</p>
+
+<div class="deux">
+  <section>
+    <h2>Le programme</h2>
+    <ul>
+      <li><strong>Semaine d’observation :</strong> agenda du sommeil quotidien (Consensus Sleep Diary, version Core) et éducation au sommeil.</li>
+      <li><strong>Semaine 1 :</strong> restriction du temps au lit (selon le parcours) et contrôle du stimulus.</li>
+      <li><strong>Semaines 2 à 5 :</strong> exercices cognitifs et de relâchement.</li>
+      <li><strong>Semaine 6 :</strong> bilan comparant l’observation aux 7 dernières nuits.</li>
+      <li>Résumé à montrer ou à partager en PDF, agenda complet en tableur. Données conservées sur le téléphone, sans compte ni accès à Internet.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Restriction du temps au lit</h2>
+    <ul>
+      <li>Au moins 5 nuits renseignées sur 7 pour calculer ou ajuster.</li>
+      <li>Fenêtre initiale : sommeil total moyen de l’observation, arrondi au quart d’heure supérieur.</li>
+      <li><strong>Plancher 6 h</strong>, plafond 9 h. Heure de lever fixe, 7 jours sur 7.</li>
+      <li>Efficacité hebdomadaire <strong>≥ 85 % : +15 min</strong> ; <strong>&lt; 80 % : −15 min</strong> ; entre les deux : inchangée.</li>
+      <li>À partir de 65 ans : seuils de 80 % et 75 %.</li>
+      <li>Somnolence involontaire déclarée en journée : pas de réduction cette semaine-là, invitation à en parler au médecin.</li>
+      <li>Seuils moins restrictifs que ceux des manuels (le plus souvent 90 % et 85 %).</li>
+    </ul>
+  </section>
+</div>
+
+<section>
+  <h2>Sécurité et orientation (questionnaire d’entrée)</h2>
+  <table>
+    <thead><tr><th>Situation déclarée</th><th>Conduite de l’application</th></tr></thead>
+    <tbody>
+      <tr><td>Ronflements avec pauses respiratoires, somnolence diurne marquée</td><td>Pas de restriction, orientation médicale</td></tr>
+      <tr><td>Trouble bipolaire, épilepsie</td><td>Pas de restriction, orientation vers le médecin traitant</td></tr>
+      <tr><td>Somnambulisme ou terreurs nocturnes, dépression ou trouble de l’humeur en cours, risque de chute ou somnifère le soir, maladie instable ou aggravée par le manque de sommeil</td><td>Pas de restriction, invitation à en parler à un médecin avant d’envisager de réduire le temps au lit</td></tr>
+      <tr><td>Grossesse</td><td>Pas de restriction</td></tr>
+      <tr><td>Conduite professionnelle, machines, métier de sécurité</td><td>Pas de restriction, invitation à en parler au médecin</td></tr>
+      <tr><td>Horaires très tardifs, sommeil normal une fois endormi</td><td>Pas de restriction, orientation (retard de phase possible)</td></tr>
+      <tr><td>Détresse exprimée</td><td>Mise en avant du 3114, pas de restriction, invitation à consulter</td></tr>
+      <tr><td>Moins de 18 ans, travail posté ou de nuit, nuits interrompues par un tiers</td><td>Hors du périmètre : orientation et contenu éducatif seulement</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Avertissement somnolence (conduite, machines) affiché avant la première fenêtre et rappelé aux trois premiers bilans ; la somnolence en journée est demandée chaque semaine.</p>
+</section>
+
+<footer class="pied">
+  <img src="qr-site.svg" alt="QR code vers le site de Sommelle">
+  <div>
+    <p>Pour l’installer, vos patients scannent ce code ou se rendent sur :</p>
+    <p class="url">pilmil-studio.github.io/sommelle</p>
+    <p>Android 8 ou plus. Vos remarques sur le protocole : pilmil.studio@proton.me</p>
+    <p class="petit">Règles détaillées et sources : pilmil-studio.github.io/sommelle/protocole.html. Pilmil Studio (France). Logiciel libre sous licence Mozilla Public License 2.0. Fiche de décembre 2026, protocole version 2.</p>
+  </div>
+</footer>
+</body>
+</html>
