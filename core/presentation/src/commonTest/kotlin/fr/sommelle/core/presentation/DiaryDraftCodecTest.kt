@@ -9,12 +9,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class DiaryDraftCodecTest {
-    private val night = LocalDate.of(2026, 11, 3)
+    private val night = LocalDate(2026, 11, 3)
 
     @Test
     fun `un brouillon fait l aller-retour`() {
         val draft = DiaryDraft.prefilled(night, null)
-            .withTime(TimeField.BED_TIME, LocalTime.of(23, 15))
+            .withTime(TimeField.BED_TIME, LocalTime(23, 15))
             .withSleepOnset(30)
             .withAwakeningCount(2)
             .withAwakeMinutes(20)
