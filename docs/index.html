@@ -10,23 +10,25 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pilmil-studio.github.io/sommelle/">
   <meta property="og:image" content="https://pilmil-studio.github.io/sommelle/marketing/out/fr/social.png">
-  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icone-128.png" type="image/png">
   <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="stylesheet" href="pilmil.css">
   <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://pilmil-studio.github.io/sommelle/">
 <script type="application/ld+json" data-ref="app">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Sommelle", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "description": "Appli Android gratuite qui accompagne pendant sept semaines les adultes ayant des difficultés de sommeil : agenda du matin, horaires ajustés chaque semaine, écran pour la nuit. Sans compte, sans publicité, sans Internet. Ne remplace pas un avis médical.", "url": "https://pilmil-studio.github.io/sommelle/", "inLanguage": "fr", "installUrl": "https://play.google.com/store/apps/details?id=fr.sommelle", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true, "license": "https://www.mozilla.org/MPL/2.0/", "author": {"@type": "Organization", "name": "Pilmil Studio", "url": "https://pilmil-studio.github.io/"}}</script>
 </head>
-<body>
+<body class="v2">
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="./">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#F2C27B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/><path d="M12 7v5l3.2 2.2"/></svg>
+        <img src="img/icone-128.png" alt="" width="32" height="32">
         Sommelle
       </a>
       <nav class="site-nav" aria-label="Navigation du site">
         <a href="#besoins">Ce que vous y trouvez</a>
+        <a href="#installer">Installer</a>
         <a href="guides.html">Guides</a>
         <a href="pourquoi.html">Pourquoi</a>
         <a href="professionnels.html">Professionnels de santé</a>
@@ -41,301 +43,188 @@
       <div class="wrap">
         <div>
           <h1>Un accompagnement pour mieux dormir, nuit après nuit.</h1>
-          <p class="lead">Sommelle est une appli Android pour les adultes qui dorment mal depuis un moment. Pendant sept semaines, elle vous guide pas à pas, avec une méthode qui s'appuie sur vos habitudes et vos pensées autour du sommeil. Gratuite, sans compte, sans Internet.</p>
-          <div class="actions">
-            <a class="btn btn-ghost" href="testeur.html">Google Play (test)</a>
-            <a class="btn btn-accent" href="https://github.com/Pilmil-Studio/sommelle/releases">Télécharger l'APK</a>
-            <a class="btn btn-ghost" href="#demarrer">Comment ça se passe</a>
+          <p class="lead">Sommelle est une appli Android pour les adultes qui dorment mal depuis un moment : pendant sept semaines (une semaine d'observation, puis six semaines de programme), elle vous guide pas à pas à partir de vos habitudes et de vos pensées autour du sommeil.</p>
+          <p class="pm-status">En test sur Google Play · APK sur GitHub</p>
+          <div class="pm-actions">
+            <a class="pm-btn" href="#installer">Installer Sommelle</a>
+            <a class="pm-btn pm-ghost" href="#demarrer">Comment ça se passe</a>
           </div>
-          <p class="note">Disponible en APK sur GitHub et en test sur Google Play (<a href="testeur.html">procédure en trois étapes pour accéder au test</a>). Portage iPhone en développement.</p>
+          <ul class="engagements" id="promesses" aria-label="En bref">
+            <li>Gratuite</li>
+            <li>Sans publicité</li>
+            <li>Sans compte</li>
+            <li>Sans Internet</li>
+          </ul>
         </div>
-        <div class="phones">
-          <img src="captures/accueil.png" width="461" height="1000" alt="Écran d'accueil de Sommelle : la fenêtre de sommeil du soir, coucher à 0 h 30 et lever à 6 h 45, et le bouton Remplir ma nuit.">
-          <img src="captures/agenda_heure.png" width="461" height="1000" alt="Agenda du matin : l'heure du coucher en très grand, avec deux gros boutons pour avancer ou reculer de 15 minutes.">
-        </div>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="promesses">
-      <div class="wrap">
-        <h2 id="promesses" class="sr">En bref</h2>
-        <ul class="rules">
-          <li><strong>Gratuite</strong><span>Pas d'abonnement, pas d'achat caché.</span></li>
-          <li><strong>Sans publicité</strong><span>Rien ne vient vous distraire.</span></li>
-          <li><strong>Sans compte</strong><span>Vous ouvrez, vous commencez.</span></li>
-          <li><strong>Sans Internet</strong><span>Vos données restent sur votre téléphone.</span></li>
-        </ul>
-        <div class="callout">
-          <p><strong>Sommelle ne remplace pas un avis médical.</strong> C'est un outil d'accompagnement et d'information, pas un dispositif médical. Si votre sommeil vous inquiète, parlez-en à un médecin ou à un pharmacien.</p>
+        <div class="hero-visual" id="simulateur">
+          <div class="pm-daynight" role="group" aria-label="Écran d'accueil en thème de jour ou de nuit">
+            <input type="radio" name="theme" id="theme-j" checked><label for="theme-j">Jour</label>
+            <input type="radio" name="theme" id="theme-n"><label for="theme-n">Nuit</label>
+            <figure class="pm-phone">
+              <img class="pm-day" src="captures/accueil.png" width="461" height="1000" alt="Écran d'accueil de Sommelle en thème clair : la fenêtre de sommeil du soir, coucher à 0 h 30 et lever à 6 h 45, le bouton Remplir ma nuit et le bouton Je n'arrive pas à dormir.">
+              <img class="pm-night" src="captures/accueil_nuit.png" width="461" height="1000" alt="Le même écran d'accueil en thème de nuit : fond sombre et tons chauds, avec la fenêtre de sommeil du soir.">
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="block alt" id="besoins">
-      <div class="wrap">
-        <h2>Ce dont vous avez besoin, Sommelle s'en occupe</h2>
-        <p class="section-intro">Voici ce que l'on se dit souvent quand le sommeil est difficile, et ce que fait concrètement l'appli.</p>
-
-        <article class="need">
-          <div><p class="num">Besoin n° 1</p><h3>« Je ne sais pas si cette appli est faite pour moi. »</h3></div>
-          <div class="body">
-            <p>Au début, quelques questions simples permettent de voir si le programme vous convient. Certaines situations demandent l'avis d'un médecin avant de commencer, et l'appli vous le dit.</p>
-            <ul>
-              <li><strong>Un questionnaire d'entrée</strong> d'environ deux à trois minutes, avec de grands boutons Oui et Non.</li>
-              <li><strong>Une orientation vers un médecin</strong> dans certains cas, par exemple en cas de ronflements forts avec arrêts de la respiration, d'endormissements involontaires dans la journée, de travail de nuit, de grossesse ou d'autres situations listées par l'appli.</li>
-              <li><strong>Les trois étapes du programme expliquées dès le départ</strong>, pour savoir où vous allez.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="need">
-          <div><p class="num">Besoin n° 2</p><h3>« Le matin, je suis fatigué·e : je ne veux pas d'un carnet compliqué. »</h3></div>
-          <div class="body">
-            <p>L'agenda du matin se remplit en quelques gestes, sans clavier, même mal réveillé. Il sert de base à tout le reste.</p>
-            <ul>
-              <li><strong>Grands caractères et gros boutons</strong>, sans jargon.</li>
-              <li><strong>Des estimations simples</strong> (« 15 min », « 30 min ») : inutile d'être précis, et inutile de regarder l'heure la nuit.</li>
-              <li><strong>Pas de note sur 100, pas de série à maintenir</strong> : une mauvaise nuit sert à ajuster vos horaires, pas à vous juger.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="need">
-          <div><p class="num">Besoin n° 3</p><h3>« Je voudrais des horaires clairs, adaptés à mes vraies nuits. »</h3></div>
-          <div class="body">
-            <p>Après une semaine où vous notez vos nuits sans rien changer, Sommelle vous propose une heure de coucher et une heure de lever, appelées « fenêtre de sommeil ». Elle les revoit ensuite chaque semaine d'après vos nuits.</p>
-            <ul>
-              <li><strong>Un bilan chaque semaine</strong>, avec une phrase de synthèse et un graphique du temps passé au lit et du temps dormi.</li>
-              <li><strong>Des repères pour le soir</strong> : un moment calme avant le coucher, une heure limite pour le café ou le thé.</li>
-              <li><strong>Un rappel du matin et un rappel du soir</strong>, si vous les souhaitez, et un petit widget sur l'écran d'accueil qui affiche la fenêtre du soir.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="need">
-          <div><p class="num">Besoin n° 4</p><h3>« Je me réveille la nuit et je ne sais plus quoi faire. »</h3></div>
-          <div class="body">
-            <p>Un écran presque noir, aux tons chauds, vous rappelle quoi faire sans vous éblouir. Il n'affiche pas l'heure, parce que regarder l'horloge a tendance à entretenir l'inquiétude.</p>
-            <ul>
-              <li><strong>Trois consignes courtes</strong> et un seul bouton.</li>
-              <li><strong>Un repère sonore doux à 20 minutes</strong>, sans décompte à l'écran, si vous le demandez.</li>
-              <li><strong>Un thème de nuit</strong> pour toute l'appli : horaires automatiques réglables, toujours clair, toujours sombre, ou celui du téléphone.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="need">
-          <div><p class="num">Besoin n° 5</p><h3>« Au moment de me coucher, mes pensées tournent. »</h3></div>
-          <div class="body">
-            <p>Au fil des semaines, cinq exercices se débloquent, avec des habitudes de chambre et de soirée à cocher. Ils s'inspirent de ce que proposent les thérapeutes du sommeil. Ils ne remplacent pas un suivi si vous en avez besoin.</p>
-            <ul>
-              <li><strong>Cinq exercices</strong> : les idées reçues sur le sommeil, poser la journée dans un carnet du soir, prendre le contre-pied de l'effort pour s'endormir, relativiser les pensées inquiétantes, se relaxer.</li>
-              <li><strong>À écouter les yeux fermés</strong> : une voix lente, produite par le téléphone sans connexion, et une cloche douce.</li>
-              <li><strong>Cinq habitudes à cocher</strong> pour la chambre et la soirée.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="need">
-          <div><p class="num">Besoin n° 6</p><h3>« Je veux pouvoir en parler à mon médecin, et garder mes données chez moi. »</h3></div>
-          <div class="body">
-            <p>Tout ce que vous notez reste sur votre téléphone. Quand vous le décidez, vous pouvez en tirer un document à montrer ou à envoyer.</p>
-            <ul>
-              <li><strong>Un résumé pour le médecin</strong> : à montrer à l'écran, ou à partager en PDF ou en tableur.</li>
-              <li><strong>Un bilan avant/après</strong> qui compare la semaine d'observation et les dernières nuits, et <strong>un guide pour la suite</strong> si une mauvaise nuit revient plus tard.</li>
-              <li><strong>Une sauvegarde chiffrée par mot de passe</strong>, pour changer de téléphone, et la reprise d'un ancien agenda au format CSV.</li>
-              <li><strong>Disponible en six langues</strong> : français, anglais, espagnol, allemand, polonais et ukrainien.</li>
-            </ul>
-          </div>
-        </article>
+    <div class="pm-wrap">
+      <div class="callout">
+        <p><strong>Sommelle ne remplace pas un avis médical.</strong> C'est un outil d'accompagnement et d'information, pas un dispositif médical. Si votre sommeil vous inquiète, parlez-en à un médecin ou à un pharmacien.</p>
       </div>
+    </div>
+
+    <section class="pm-section pm-wrap" id="besoins">
+      <h2>Ce dont vous avez besoin au fil des nuits</h2>
+      <p class="pm-sub">Voici ce que l'on se dit souvent quand le sommeil est difficile, et ce que fait concrètement l'appli.</p>
+
+      <article class="pm-seq">
+        <div>
+          <h3>« Le matin, je suis fatigué·e : je ne veux pas d'un carnet compliqué. »</h3>
+          <p>L'agenda du matin se remplit en quelques gestes, sans clavier, même mal réveillé. Il sert de base à tout le reste.</p>
+          <ul>
+            <li><strong>Grands caractères et gros boutons</strong>, sans jargon.</li>
+            <li><strong>Des estimations simples</strong> (« 15 min », « 30 min ») : inutile d'être précis, et inutile de regarder l'heure la nuit.</li>
+            <li><strong>Pas de note sur 100, pas de série à maintenir</strong> : une mauvaise nuit sert à ajuster vos horaires, pas à vous juger.</li>
+          </ul>
+        </div>
+        <div class="pm-seq-visual"><figure class="pm-phone"><img src="captures/agenda_heure.png" width="461" height="1000" loading="lazy" alt="Agenda du matin : l'heure du coucher en très grand, 23 h 15, avec de gros boutons pour avancer ou reculer de 15 minutes ou d'une heure."></figure></div>
+      </article>
+
+      <article class="pm-seq">
+        <div>
+          <h3>« Je voudrais des horaires clairs, adaptés à mes vraies nuits. »</h3>
+          <p>Après une semaine où vous notez vos nuits sans rien changer, Sommelle vous propose une heure de coucher et une heure de lever, appelées « fenêtre de sommeil ». Elle les revoit ensuite chaque semaine d'après vos nuits.</p>
+          <ul>
+            <li><strong>Un bilan chaque semaine</strong>, avec une phrase de synthèse et un graphique du temps passé au lit et du temps dormi.</li>
+            <li><strong>Des repères pour le soir</strong> : un moment calme avant le coucher, une heure limite pour le café ou le thé.</li>
+            <li><strong>Un rappel du matin et un rappel du soir</strong>, si vous les souhaitez, et un petit widget sur l'écran d'accueil qui affiche la fenêtre du soir.</li>
+          </ul>
+        </div>
+        <div class="pm-seq-visual"><figure class="pm-phone"><img src="captures/bilan.png" width="461" height="1000" loading="lazy" alt="Bilan de la semaine : la phrase « Vos nuits sont plus pleines », la fenêtre actuelle avec coucher à 0 h 15 et lever à 6 h 45, et un graphique du temps passé au lit et du temps dormi."></figure></div>
+      </article>
+
+      <article class="pm-seq">
+        <div>
+          <h3>« Je me réveille la nuit et je ne sais plus quoi faire. »</h3>
+          <p>Un écran presque noir, aux tons chauds, vous rappelle quoi faire sans vous éblouir. Il n'affiche pas l'heure, parce que regarder l'horloge a tendance à entretenir l'inquiétude.</p>
+          <ul>
+            <li><strong>Trois consignes courtes</strong> et un seul bouton.</li>
+            <li><strong>Un repère sonore doux à 20 minutes</strong>, sans décompte à l'écran, si vous le demandez.</li>
+          </ul>
+        </div>
+        <div class="pm-seq-visual"><figure class="pm-phone"><img src="captures/nuit.png" width="461" height="1000" loading="lazy" alt="Écran de nuit presque noir, aux tons chauds : « Vous ne dormez pas. Ça arrive, et ce n'est pas grave. », trois consignes et le bouton D'accord, je me lève."></figure></div>
+      </article>
+
+      <article class="pm-seq">
+        <div>
+          <h3>« Au moment de me coucher, mes pensées tournent. »</h3>
+          <p>Au fil des semaines, cinq exercices se débloquent, avec des habitudes de chambre et de soirée à cocher. Ils s'inspirent de ce que proposent les thérapeutes du sommeil. Ils ne remplacent pas un suivi si vous en avez besoin.</p>
+          <ul>
+            <li><strong>Cinq exercices</strong> : les idées reçues sur le sommeil, poser la journée dans un carnet du soir, prendre le contre-pied de l'effort pour s'endormir, relativiser les pensées inquiétantes, se relaxer.</li>
+            <li><strong>À écouter les yeux fermés</strong> : une voix lente, produite par le téléphone sans connexion, et une cloche douce.</li>
+            <li><strong>Cinq habitudes à cocher</strong> pour la chambre et la soirée.</li>
+          </ul>
+        </div>
+        <div class="pm-seq-visual"><figure class="pm-phone"><img src="captures/exercices.png" width="461" height="1000" loading="lazy" alt="Liste des exercices : Les idées sur le sommeil, marqué comme fait, puis Mettre sa journée au repos et Arrêter de chercher le sommeil, à faire."></figure></div>
+      </article>
+
+      <h3>Et aussi</h3>
+      <ul class="aussi">
+        <li><strong>Un questionnaire d'entrée</strong> avant de commencer, qui oriente vers un médecin dans certains cas.</li>
+        <li><strong>Un résumé pour le médecin</strong> : à montrer à l'écran, ou à partager en PDF ou en tableur.</li>
+        <li><strong>Un bilan avant/après</strong> qui compare la semaine d'observation et les dernières nuits, et <strong>un guide pour la suite</strong> si une mauvaise nuit revient plus tard.</li>
+        <li><strong>Un thème de nuit</strong> pour toute l'appli : horaires automatiques réglables, toujours clair, toujours sombre, ou celui du téléphone.</li>
+        <li><strong>Une sauvegarde chiffrée par mot de passe</strong>, pour changer de téléphone, et la reprise d'un ancien agenda au format CSV.</li>
+        <li><strong>Six langues</strong> : français, anglais, espagnol, allemand, polonais et ukrainien.</li>
+      </ul>
     </section>
 
-    <section class="block" id="demarrer"><span id="methode"></span>
-      <div class="wrap">
+    <section class="band" id="demarrer"><span id="methode"></span>
+      <div class="pm-section pm-wrap">
         <h2>Comment ça se passe</h2>
-        <p class="section-intro">Sept semaines au total, au rythme d'un geste par jour.</p>
+        <p class="pm-sub">Sept semaines (une semaine d'observation, puis six semaines de programme), au rythme d'un geste par jour.</p>
         <ol class="steps">
-          <li><h3>Répondez aux questions de départ</h3><p>Deux à trois minutes pour vérifier que le programme vous convient et comprendre ses trois étapes.</p></li>
+          <li><h3>Répondez aux questions de départ</h3><p>Deux à trois minutes, avec de grands boutons Oui et Non, pour vérifier que le programme vous convient et comprendre ses trois étapes. L'appli vous oriente vers un médecin dans certains cas, par exemple en cas de ronflements forts avec arrêts de la respiration, d'endormissements involontaires dans la journée, de travail de nuit, de grossesse ou d'autres situations qu'elle liste.</p></li>
           <li><h3>Observez vos nuits (1 semaine)</h3><p>Chaque matin, vous notez votre nuit sans rien changer encore à vos horaires.</p></li>
           <li><h3>Suivez votre fenêtre de sommeil (6 semaines)</h3><p>Sommelle propose des heures de coucher et de lever, puis les élargit de 15 minutes par semaine quand le sommeil devient plus continu.</p></li>
           <li><h3>Faites le point</h3><p>Un bilan avant/après, un résumé à montrer à votre médecin si vous le souhaitez, et des repères pour la suite.</p></li>
         </ol>
-        <p class="doc-link"><a href="pourquoi.html">Pourquoi chaque étape, et ce que dit la recherche</a></p>
       </div>
     </section>
 
-    <section class="block alt" id="simulateur">
-      <div class="wrap">
-        <h2>Essayer l'application en direct</h2>
-        <p class="section-intro">Parcourez les écrans de Sommelle et testez la bascule entre le thème jour et l'écran de nuit sans lumière bleue. Les valeurs affichées sont des exemples.</p>
-        <div style="display:flex;justify-content:center">
-          <div id="so-phone" style="width:min(340px,100%);border:8px solid #1e2233;border-radius:32px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.22);font-size:14px">
-            <div id="so-top" style="padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700">
-              <span>Sommelle</span>
-              <button type="button" id="so-night" style="border:1px solid currentColor;border-radius:999px;padding:0 12px;min-height:44px;background:none;color:inherit;font-size:12px;cursor:pointer">Mode nuit</button>
-            </div>
-            <div id="so-screen" style="padding:14px;min-height:350px;display:grid;gap:10px;align-content:start"></div>
-            <div id="so-bar" style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(128,128,128,.25)">
-              <button type="button" class="so-tab" data-tab="home" style="padding:0 4px;min-height:44px;border:0;background:none;font:inherit;cursor:pointer">Accueil</button>
-              <button type="button" class="so-tab" data-tab="diary" style="padding:0 4px;min-height:44px;border:0;background:none;font:inherit;cursor:pointer">Agenda</button>
-              <button type="button" class="so-tab" data-tab="week" style="padding:0 4px;min-height:44px;border:0;background:none;font:inherit;cursor:pointer">Bilan</button>
-            </div>
+    <section class="pm-section pm-wrap" id="installer">
+      <h2>Installer Sommelle</h2>
+      <p class="pm-sub">Deux voies pour un téléphone Android (version 8 ou plus).</p>
+      <div class="pm-install pm-with-qr">
+          <div class="pm-way">
+            <h3>Essai Google Play</h3>
+            <p>Sommelle est en phase de test sur Google Play. Il faut d'abord rejoindre le groupe de testeurs « testeurs-pilmil » : la marche à suivre est expliquée pas à pas.</p>
+            <div class="pm-actions"><a class="pm-btn" href="testeur.html">Voir les trois étapes</a></div>
+          </div>
+          <div class="pm-way">
+            <h3>Installation directe (APK)</h3>
+            <p>Téléchargez le fichier APK signé depuis GitHub Releases, puis ouvrez-le sur votre téléphone.</p>
+            <p>Android vous demandera d'autoriser l'installation depuis votre navigateur ou votre gestionnaire de fichiers : c'est l'avertissement habituel pour une appli installée hors du Play Store.</p>
+            <div class="pm-actions"><a class="pm-btn pm-ghost" href="https://github.com/Pilmil-Studio/sommelle/releases/latest">Télécharger l'APK</a></div>
+          </div>
+          <figure class="pm-qr">
+            <img src="qr-installer.svg" width="150" height="150" loading="lazy" alt="Code QR vers la page d'installation de Sommelle">
+            <figcaption>Sur ordinateur : scannez pour installer depuis votre téléphone.</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="band" id="aller-plus-loin">
+      <div class="pm-section pm-wrap">
+        <h2>Pour aller plus loin</h2>
+        <div class="pm-deeper">
+          <div class="pm-card">
+            <h3>Ce que disent les études, et les limites</h3>
+            <p>La méthode vient de la thérapie cognitivo-comportementale de l'insomnie. L'efficacité de Sommelle elle-même n'a pas été évaluée dans une étude clinique, et son contenu n'a pas encore été validé par un médecin du sommeil.</p>
+            <ul>
+              <li><a href="pourquoi.html">Pourquoi chaque étape, et ce que dit la recherche</a></li>
+              <li><a href="protocole.html">Le dossier scientifique : règles, sources et limites</a></li>
+            </ul>
+          </div>
+          <div class="pm-card">
+            <h3>Pour les professionnels</h3>
+            <p>Médecins, pharmaciens, psychologues : le contenu du programme, les règles de sécurité et d'orientation.</p>
+            <ul>
+              <li><a href="professionnels.html">La page des professionnels de santé</a></li>
+              <li><a href="fiche-prescripteurs.pdf">La fiche à imprimer (PDF)</a></li>
+            </ul>
+          </div>
+          <div class="pm-card">
+            <h3>Sous le capot</h3>
+            <p>Ce que vous notez reste sur votre téléphone : pas de compte, pas de suivi, pas de publicité. L'appli ne demande pas l'autorisation d'accéder à Internet.</p>
+            <details>
+              <summary>Les autorisations Android</summary>
+              <p>Les notifications ne sont demandées que si vous activez un rappel. Les autres autorisations viennent de composants utilisés par l'appli : vibrer, garder le téléphone éveillé le temps d'une tâche, reprogrammer les rappels après un redémarrage, exécuter une tâche en arrière-plan et consulter l'état du réseau (ce qui ne permet pas d'envoyer des données).</p>
+              <p>Noms techniques. Déclarée par les rappels : <code>POST_NOTIFICATIONS</code>. Ajoutée par le socle commun Pilmil : <code>VIBRATE</code>. Ajoutées par la bibliothèque Android WorkManager : <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE</code>, <code>ACCESS_NETWORK_STATE</code>. Aucune autorisation <code>INTERNET</code>.</p>
+            </details>
+            <details>
+              <summary>Sauvegarde et transfert</summary>
+              <p>Vos données sont exclues de la sauvegarde Android dans le cloud. Vous pouvez les faire passer vous-même d'un téléphone à l'autre.</p>
+              <p>Le fichier de sauvegarde <code>.pilmil</code> contient l'agenda, le programme, les fenêtres de sommeil, les bilans, les rappels et les exercices terminés. Il est chiffré en AES-256-GCM, avec une clé tirée de votre mot de passe (PBKDF2-HMAC-SHA256, 600 000 itérations). Sans ce mot de passe, rien ne peut être récupéré.</p>
+              <p>L'export en tableur (CSV), lui, n'est pas chiffré : rangez-le comme un document de santé.</p>
+            </details>
+            <ul>
+              <li><a href="https://github.com/Pilmil-Studio/sommelle">Code source, sous licence libre MPL-2.0</a></li>
+              <li><a href="confidentialite.html">La page de confidentialité</a></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
-    <script>
-    (function(){
-      let tab = "home", night = false, bed = 23.5, wake = 6.75;
-      function fmtH(v) {
-        const h = Math.floor(v) % 24, m = Math.round((v - Math.floor(v)) * 60);
-        return `${String(h).padStart(2,"0")}h${String(m).padStart(2,"0")}`;
-      }
-      function render() {
-        const bg = night ? "#120d0a" : "#f6f3ee";
-        const card = night ? "#1e1611" : "#fffdf9";
-        const fg = night ? "#c9a98a" : "#1e2233";
-        const accent = night ? "#b9853a" : "#2f3a6b";
-        const border = night ? "#3a2c22" : "#e2ddd3";
-        const phone = document.getElementById("so-phone");
-        phone.style.background = bg; phone.style.color = fg;
-        document.getElementById("so-top").style.background = night ? "#1e1611" : "#2f3a6b";
-        document.getElementById("so-top").style.color = night ? "#c9a98a" : "#fff";
-        document.getElementById("so-night").textContent = night ? "Mode jour" : "Mode nuit";
-        document.getElementById("so-bar").style.background = card;
-        document.querySelectorAll(".so-tab").forEach(b => {
-          const act = b.dataset.tab === tab;
-          b.style.color = act ? accent : (night ? "#9c8169" : "#4a4f63");
-          b.style.fontWeight = act ? "700" : "500";
-        });
-        const scr = document.getElementById("so-screen");
-        if (tab === "home") {
-          scr.innerHTML = `
-            <div style="font-size:12px;opacity:.8">Programme · Semaine 3</div>
-            <div style="background:${night?'#2a2019':'#2f3a6b'};color:${night?'#c9a98a':'#fff'};border-radius:16px;padding:14px">
-              <div style="font-size:12px;opacity:.85">Fenêtre de sommeil</div>
-              <div style="font-size:22px;font-weight:800;margin-top:4px">${fmtH(bed)} → ${fmtH(wake)}</div>
-            </div>
-            <div style="background:${card};border:1px solid ${border};border-radius:14px;padding:12px;font-size:13px">
-              <strong>Nuit dernière</strong> : 6h30 dormi · Sommeil sur temps au lit : 90 %
-            </div>
-            <div style="background:${card};border:1px solid ${border};border-radius:14px;padding:12px;font-size:13px">
-              Exercice du soir : <em>Relaxation guidée à la voix (5 min)</em>
-            </div>
-          `;
-        } else if (tab === "diary") {
-          const dur = (wake + 24 - bed).toFixed(1);
-          scr.innerHTML = `
-            <div style="font-weight:800;font-size:16px">Agenda du matin</div>
-            <label style="font-size:12px">Couché : <strong>${fmtH(bed)}</strong>
-              <input id="so-bed" type="range" min="21" max="25" step="0.25" value="${bed}" style="width:100%">
-            </label>
-            <label style="font-size:12px">Levé : <strong>${fmtH(wake)}</strong>
-              <input id="so-wake" type="range" min="5" max="9" step="0.25" value="${wake}" style="width:100%">
-            </label>
-            <div style="background:${card};border:1px solid ${border};border-radius:12px;padding:10px;font-size:13px">Temps au lit estimé : <strong>${dur} h</strong></div>
-          `;
-        } else {
-          scr.innerHTML = `
-            <div style="font-weight:800;font-size:16px">Bilan hebdomadaire</div>
-            <div style="background:${card};border:1px solid ${border};border-radius:14px;padding:12px;font-size:13px;display:grid;gap:6px">
-              <div>Semaine 1 : <strong>76 %</strong> du temps au lit dormi</div>
-              <div>Semaine 3 : <strong>89 %</strong> du temps au lit dormi</div>
-              <div style="font-size:12px;opacity:.8">Export PDF prêt pour votre médecin.</div>
-            </div>
-          `;
-        }
-      }
-      document.getElementById("simulateur").addEventListener("click", (e) => {
-        if (e.target.id === "so-night") { night = !night; render(); return; }
-        const t = e.target.closest(".so-tab"); if (t) { tab = t.dataset.tab; render(); }
-      });
-      document.getElementById("simulateur").addEventListener("input", (e) => {
-        if (e.target.id === "so-bed") { bed = parseFloat(e.target.value); render(); }
-        if (e.target.id === "so-wake") { wake = parseFloat(e.target.value); render(); }
-      });
-      render();
-    })();
-    </script>
 
-    <section class="block">
-      <div class="wrap">
-        <h2>Ce que Sommelle ne fait jamais</h2>
-        <ul class="rules">
-          <li><strong>Pas de compte</strong><span>Vous ouvrez l'appli, vous commencez.</span></li>
-          <li><strong>Pas de publicité</strong><span>Ni abonnement, ni fonction payante.</span></li>
-          <li><strong>Pas de suivi</strong><span>Aucune donnée ne quitte votre téléphone.</span></li>
-          <li><strong>Pas de connexion</strong><span>L'appli n'a pas l'autorisation d'accéder à Internet.</span></li>
-          <li><strong>Pas de culpabilisation</strong><span>Pas de score quotidien, pas de rouge.</span></li>
-          <li><strong>Pas de boîte noire</strong><span>Le code est ouvert, sous licence libre.</span></li>
-        </ul>
-        <p class="note"><a href="confidentialite.html">Lire la page de confidentialité</a></p>
-      </div>
-    </section>
-
-    <section class="block alt" id="bientot">
-      <div class="wrap">
-        <h2>Bientôt</h2>
-        <p class="section-intro">Voici ce qui se prépare, sans date annoncée.</p>
-        <ul class="soon">
-          <li>Une relecture du contenu par un médecin du sommeil.</li>
-          <li>La publication sur Google Play pour tout le monde, et sur F-Droid.</li>
-          <li>Une version pour iPhone, actuellement en développement.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block" id="questions">
-      <div class="wrap">
-        <h2>Questions fréquentes</h2>
-        <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, entièrement : pas d'abonnement, pas d'achat intégré, pas de publicité. Sommelle est un logiciel libre sous licence MPL-2.0.</p></details>
-        <details><summary>Que deviennent mes données ?</summary><p>Elles restent sur votre téléphone. Sommelle ne demande aucun compte et n'a pas accès à Internet. Elles sont exclues de la sauvegarde Android dans le cloud, et vous pouvez les faire passer vous-même d'un téléphone à l'autre.</p></details>
-        <details><summary>D'où vient la méthode ?</summary><p>Elle s'inspire de la thérapie cognitivo-comportementale de l'insomnie, que les recommandations européennes et américaines placent en premier choix. Cette thérapie travaille sur les habitudes et les pensées autour du sommeil. Sommelle en reprend les étapes sous forme d'appli : ce n'est pas une thérapie menée par un soignant. Les règles, leurs sources et leurs limites sont détaillées dans le <a href="protocole.html">dossier scientifique</a>.</p></details>
-        <details><summary>Pour qui n'est-elle pas adaptée ?</summary><p>Parlez-en plutôt à votre médecin si vous ronflez fort avec des arrêts de la respiration, si vous vous endormez sans le vouloir dans la journée, ou si vous travaillez de nuit ou en horaires décalés. Le questionnaire de départ repère ces situations et vous oriente. Sommelle est destinée aux adultes.</p></details>
-        <details><summary>Combien de temps faut-il y consacrer ?</summary><p>Quelques instants chaque matin pour l'agenda, et quelques minutes par semaine pour le bilan. Le programme dure sept semaines : une semaine d'observation, puis six semaines de programme.</p></details>
-        <details><summary>Comment l'installer ?</summary><p>Sommelle est en phase de test sur Google Play : l'accès demande de rejoindre un groupe de testeurs, ce qui est expliqué <a href="testeur.html">pas à pas ici</a>. Vous pouvez aussi télécharger l'APK signé depuis <a href="https://github.com/Pilmil-Studio/sommelle/releases">GitHub</a>. La version iPhone est en développement.</p></details>
-        <details><summary>Je suis médecin ou pharmacien, comment la recommander ?</summary><p>Tout est sur la page <a href="professionnels.html">professionnels de santé</a>, avec une fiche à imprimer.</p></details>
-        <p class="doc-link">Pour les curieux : <a href="pourquoi.html">pourquoi Sommelle est faite comme ça</a>, le <a href="protocole.html">dossier scientifique</a> et <a href="https://github.com/Pilmil-Studio/sommelle">le code source</a>.</p>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="wrap">
-        <h2>Du même atelier (Pilmil Studio)</h2>
-        <p class="section-intro">Cinq autres applications Android libres, gratuites et sans accès à Internet.</p>
-        <div class="cards">
-          <div class="card">
-            <h3>Lunaison : suivre son cycle en toute intimité</h3>
-            <p>Suivi du cycle menstruel, prévisions honnêtes, fiches médicales sourcées, bilan de consultation et partage partenaire hors-ligne.</p>
-            <p style="margin-top: 12px"><a href="https://pilmil-studio.github.io/lunaison/">Découvrir Lunaison</a></p>
-          </div>
-          <div class="card">
-            <h3>Respire : une pause avant d'ouvrir par réflexe</h3>
-            <p>Une courte respiration avant les applications à défilement infini (particulièrement utile le soir avant le coucher) et un filtre des Reels et Shorts.</p>
-            <p style="margin-top: 12px"><a href="https://pilmil-studio.github.io/respire/">Découvrir Respire</a></p>
-          </div>
-          <div class="card">
-            <h3>Sauve : les gestes d'urgence sans réseau</h3>
-            <p>Guide de premiers secours hors-ligne, métronome interactif de réanimation cardio-pulmonaire (RCP) et annonces vocales guidées.</p>
-            <p style="margin-top: 12px"><a href="https://pilmil-studio.github.io/sauve/">Découvrir Sauve</a></p>
-          </div>
-          <div class="card">
-            <h3>Sillon : potager et diagnostic foliaire</h3>
-            <p>Calendrier de semis adapté aux gelées locales, projection du jardin et diagnostic embarqué des maladies et ravageurs du feuillage.</p>
-            <p style="margin-top: 12px"><a href="https://pilmil-studio.github.io/sillon/">Découvrir Sillon</a></p>
-          </div>
-          <div class="card">
-            <h3>Fredonne : saisie mélodique et transposition</h3>
-            <p>Saisie d'une mélodie au clavier ou à la portée, lecture MIDI immédiate, transposition (Si&#9837;, Mi&#9837;, Fa) et import/export MusicXML et MIDI.</p>
-            <p style="margin-top: 12px"><a href="https://pilmil-studio.github.io/fredonne/">Découvrir Fredonne</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="wrap" style="margin-top:24px;margin-bottom:24px">
-      <h2>Proposer un besoin d'application hors-ligne</h2>
-      <p>Un outil du quotidien vous manque sans pub, sans compte et sans connexion ? Écrivez à <a href="mailto:pilmil.studio@proton.me?subject=Id%C3%A9e%20d%27application%20hors-ligne">pilmil.studio@proton.me</a> en précisant la situation concrète, les applis existantes qui posent problème et, si possible, des sources de référence.</p>
+    <section class="pm-section pm-wrap" id="questions">
+      <h2>Questions fréquentes</h2>
+      <details><summary>D'où vient la méthode ?</summary><p>Elle s'inspire de la thérapie cognitivo-comportementale de l'insomnie, que les recommandations européennes et américaines placent en premier choix. Cette thérapie travaille sur les habitudes et les pensées autour du sommeil. Sommelle en reprend les étapes sous forme d'appli : ce n'est pas une thérapie menée par un soignant. Les règles, leurs sources et leurs limites sont détaillées dans le <a href="protocole.html">dossier scientifique</a>.</p></details>
+      <details><summary>Pour qui n'est-elle pas adaptée ?</summary><p>Parlez-en plutôt à votre médecin si vous ronflez fort avec des arrêts de la respiration, si vous vous endormez sans le vouloir dans la journée, ou si vous travaillez de nuit ou en horaires décalés. Le questionnaire de départ repère ces situations et vous oriente. Sommelle est destinée aux adultes.</p></details>
+      <details><summary>Combien de temps faut-il y consacrer ?</summary><p>Quelques instants chaque matin pour l'agenda, et quelques minutes par semaine pour le bilan. Le programme dure sept semaines : une semaine d'observation, puis six semaines de programme.</p></details>
+      <details id="bientot"><summary>Qu'est-ce qui se prépare ?</summary><p>Sans date annoncée : une relecture du contenu par un médecin du sommeil, la publication sur Google Play pour tout le monde et sur F-Droid, et une version pour iPhone, actuellement en développement.</p></details>
     </section>
   </main>
 
@@ -351,7 +240,13 @@
         <a href="https://github.com/Pilmil-Studio/sommelle">Code source</a>
         <a href="mailto:pilmil.studio@proton.me">Contact</a>
       </div>
-      <p><img class="footer-logo" src="img/pilmil-logo.svg" alt="" width="18" height="18"><a href="https://pilmil-studio.github.io/"><strong>Pilmil Studio</strong></a> (France) · Sommelle est un logiciel libre distribué sous licence Mozilla Public License 2.0 (MPL-2.0). Ce n'est pas un dispositif médical.</p>
+      <p>Le soir avant le coucher, <a href="https://pilmil-studio.github.io/respire/fr/">Respire</a>, une autre appli Pilmil Studio, propose une courte respiration avant les applications à défilement infini, et un filtre des Reels et Shorts.</p>
+      <p>Un outil du quotidien vous manque, sans publicité, sans compte et sans connexion ? <a href="mailto:pilmil.studio@proton.me?subject=Id%C3%A9e%20d%27application%20hors-ligne">Proposez une idée d'application</a> en précisant la situation concrète, les applis existantes qui posent problème et, si possible, des sources de référence.</p>
+      <p><strong>Pilmil Studio</strong> (France) · Sommelle est un logiciel libre distribué sous licence Mozilla Public License 2.0 (MPL-2.0). Ce n'est pas un dispositif médical.</p>
+      <div class="pm-brand">
+        <p><img src="img/pilmil-logo.svg" alt="" width="22" height="22"> Une application Pilmil Studio</p>
+        <a href="https://pilmil-studio.github.io/">Découvrir toutes nos applications hors ligne →</a>
+      </div>
     </div>
   </footer>
 </body>
