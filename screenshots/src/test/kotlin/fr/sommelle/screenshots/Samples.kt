@@ -16,7 +16,7 @@ import fr.sommelle.core.presentation.Texts
 import fr.sommelle.core.presentation.ReportTone
 import fr.sommelle.core.presentation.ScreeningFlow
 import fr.sommelle.core.presentation.TimeField
-import fr.sommelle.core.presentation.WeekBadge
+import fr.sommelle.core.presentation.ProgramPhase
 import fr.sommelle.core.presentation.WeekChart
 import fr.sommelle.core.presentation.WeeklyReport
 import fr.sommelle.core.presentation.WindowStep
@@ -72,10 +72,10 @@ object Samples {
     }
 
     @Composable
-    fun Home() = home(WindowStep.Current(window), WeekBadge.PROGRAM_WEEK, 2)
+    fun Home() = home(WindowStep.Current(window), ProgramPhase.PROGRAM_WEEK, 2)
 
     @Composable
-    fun HomeObservation() = home(WindowStep.Baseline(daysLeft = 4, loggedNights = 3), WeekBadge.OBSERVATION, 0)
+    fun HomeObservation() = home(WindowStep.Baseline(daysLeft = 4, loggedNights = 3), ProgramPhase.OBSERVATION, 0)
 
     @Composable
     fun WakeTime() = WakeTimeContent(LocalTime.of(6, 45), suggested = true, onMinus = {}, onPlus = {}, onConfirm = {}, onBack = {})
@@ -126,7 +126,7 @@ object Samples {
     fun HomeWithQuestion() = HomeContent(
         s = HomeState(
             date = Texts.current().longDate(tuesday),
-            badge = WeekBadge.OBSERVATION,
+            phase = ProgramPhase.OBSERVATION,
             week = 0,
             pathway = Pathway.FULL,
             step = WindowStep.Baseline(daysLeft = 7, loggedNights = 0),
@@ -223,12 +223,12 @@ object Samples {
         OnboardingContent(state, onStart = {}, onChooseAge = {}, onAnswer = {}, onBack = {}, onConfirm = {})
 
     @Composable
-    private fun home(step: WindowStep, badge: WeekBadge, week: Int): Unit {
+    private fun home(step: WindowStep, phase: ProgramPhase, week: Int): Unit {
         val count = if (step is WindowStep.Baseline) step.loggedNights else 6
         HomeContent(
             s = HomeState(
                 date = Texts.current().longDate(tuesday),
-                badge = badge,
+                phase = phase,
                 week = week,
                 pathway = Pathway.FULL,
                 step = step,

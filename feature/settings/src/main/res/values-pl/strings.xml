@@ -26,7 +26,7 @@
     <string name="settings_help">Jeśli przeżywasz trudny okres, możesz bezpłatnie skorzystać z telefonu zaufania.</string>
     <string name="settings_call_3114">Zadzwoń pod 116 123 (Polska)</string>
     <string name="settings_contact">Napisz do nas</string>
-    <string name="settings_contact_hint">Masz pytanie o aplikację, problem lub sugestię? Napisz do nas. W sprawach zdrowotnych skonsultuj się z lekarzem.</string>
+    <string name="settings_contact_hint">Masz pytanie o aplikację, problem lub sugestię? Napisz do nas. W sprawach zdrowotnych skonsultuj się z lekarzem. Wysłanie wiadomości jest dobrowolne. Dziennik nie jest dołączany. Nie podawaj danych dotyczących zdrowia.</string>
     <string name="settings_contact_button">Wyślij e-mail</string>
     <string name="settings_on">Włączone</string>
     <string name="settings_off">Wyłączone</string>

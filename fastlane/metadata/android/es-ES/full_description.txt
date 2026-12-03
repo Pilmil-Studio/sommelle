@@ -2,7 +2,7 @@ Sommelle es una herramienta de acompañamiento, no un producto sanitario. Está 
 
 Totalmente libre (MPL-2.0), gratuita, sin publicidad, sin suscripción, sin cuenta y 100 % sin conexión: ni siquiera solicita el permiso de acceso a Internet. Tus datos de sueño nunca salen de tu teléfono.
 
-UN PROGRAMA DE 6 SEMANAS
+UNA SEMANA DE OBSERVACIÓN Y DESPUÉS SEIS SEMANAS DE PROGRAMA
 • Preguntas iniciales: la app comprueba si reducir tu tiempo en la cama es adecuado para tu situación (posible apnea del sueño, trastorno bipolar, epilepsia, embarazo, trabajos que exigen una vigilancia constante, trabajo nocturno o a turnos, malestar anímico) y te orienta hacia un recorrido adaptado o hacia un médico.
 • Una semana de observación: un diario del sueño que rellenas cada mañana, sin teclado, para conocer tu punto de partida (tiempo en la cama, tiempo dormido, parte del tiempo en la cama que pasas durmiendo).
 • Una etapa de transición: tus cifras de partida y la explicación del método antes de empezar.

@@ -4,7 +4,7 @@
     <string name="export_intro">Ви можете показати цей екран своєму лікарю або надіслати йому підсумок. Він не містить вашого імені чи персональних ідентифікаторів.</string>
     <string name="export_share_pdf">Поділитися звітом (PDF)</string>
     <string name="export_share_csv">Поділитися всім щоденником (таблиця)</string>
-    <string name="export_share_hint">Файл створюється на вашому телефоні. Ви самі обираєте, кому його надіслати.</string>
+    <string name="export_share_hint">Файл створюється на вашому телефоні. Ви самі обираєте, кому його надіслати. Файл CSV не зашифровано. Перед надсиланням перевірте, хто його отримає.</string>
     <string name="export_chooser">Поділитися через…</string>
     <string name="export_program">Програма</string>
     <string name="export_started">Початок: %1$s</string>

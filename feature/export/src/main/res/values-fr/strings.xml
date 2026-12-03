@@ -4,7 +4,7 @@
     <string name="export_intro">Vous pouvez montrer cet écran à votre médecin, ou lui transmettre le résumé. Il ne contient ni votre nom ni rien qui vous identifie.</string>
     <string name="export_share_pdf">Partager le résumé (PDF)</string>
     <string name="export_share_csv">Partager l\'agenda complet (tableur)</string>
-    <string name="export_share_hint">Le fichier est créé sur votre téléphone. Vous choisissez à qui l\'envoyer.</string>
+    <string name="export_share_hint">Le fichier est créé sur votre téléphone. Vous choisissez à qui l\'envoyer. Le CSV n\'est pas chiffré. Vérifiez le destinataire avant de le partager.</string>
     <string name="export_chooser">Partager avec…</string>
     <string name="export_program">Programme</string>
     <string name="export_started">Début : %1$s</string>

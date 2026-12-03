@@ -2,6 +2,8 @@
 
 Les retours, signalements et propositions sont les bienvenus, en particulier de la part de professionnels du sommeil et de personnes qui utilisent l'appli. Pour un changement de règle clinique, merci de citer la source sur laquelle il s'appuie.
 
+Le [guide des retours volontaires](documentation/retours.md) décrit quoi envoyer et comment proposer un test de prise en main.
+
 ## Compiler et tester
 
 ```bash

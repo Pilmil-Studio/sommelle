@@ -5,7 +5,6 @@
     <string name="cog_locked_all">Перші вправи з\'являться на 2-му тижні, коли закріпиться новий графік сну.</string>
     <string name="cog_next">Наступна вправа: тиждень %1$d</string>
     <string name="cog_done">Виконано</string>
-    <string name="cog_todo">До виконання</string>
     <string name="cog_open">Відкрити</string>
     <string name="cog_finish">Я завершив(ла) цю вправу</string>
     <string name="cog_finished">Вправу завершено. Ви можете повертатися до неї в будь-який час.</string>

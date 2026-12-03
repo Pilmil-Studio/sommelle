@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_hello">Вітаємо</string>
-    <string name="home_badge_observation">Тиждень спостереження</string>
-    <string name="home_badge_week">Тиждень %1$d з 6</string>
-    <string name="home_badge_maintenance">Підтримка</string>
+    <string name="home_phase_observation">Тиждень спостереження</string>
+    <string name="home_phase_week">Тиждень %1$d з 6</string>
+    <string name="home_phase_maintenance">Підтримка</string>
     <string name="home_window_title">Ваше вікно сну</string>
     <string name="home_bedtime">Сон</string>
     <string name="home_waketime">Підйом</string>

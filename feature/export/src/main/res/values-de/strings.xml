@@ -4,7 +4,7 @@
     <string name="export_intro">Du kannst diesen Bildschirm in der Arztpraxis vorzeigen oder den Bericht teilen. Er enthält weder deinen Namen noch andere identifizierende Daten.</string>
     <string name="export_share_pdf">Bericht teilen (PDF)</string>
     <string name="export_share_csv">Vollständiges Tagebuch teilen (Tabelle)</string>
-    <string name="export_share_hint">Die Datei wird lokal auf deinem Handy erstellt. Du entscheidest, an wen du sie sendest.</string>
+    <string name="export_share_hint">Die Datei wird lokal auf deinem Handy erstellt. Du entscheidest, an wen du sie sendest. Die CSV-Datei ist unverschlüsselt. Prüfe vor dem Teilen, wer sie erhält.</string>
     <string name="export_chooser">Teilen mit…</string>
     <string name="export_program">Programm</string>
     <string name="export_started">Beginn: %1$s</string>

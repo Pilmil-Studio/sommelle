@@ -46,7 +46,7 @@
 
 ## 5. Retours utilisateurs et évaluation
 
-- [ ] Mettre en place un canal de retour volontaire et discret, distinct de l’agenda et sans transmission automatique de données de santé.
+- [ ] Faire connaître le [canal de retour volontaire](documentation/retours.md), distinct de l’agenda et sans transmission automatique de données de santé.
 - [ ] Séparer les retours sur l’ergonomie, la compréhension du programme, la confidentialité et les effets ressentis ; informer clairement les participants de l’usage de leurs réponses.
 - [ ] Organiser un test de faisabilité avec des utilisateurs et des professionnels : facilité de saisie, compréhension des horaires, points d’abandon, acceptabilité des consignes et retours de sécurité.
 - [ ] Avec des partenaires de recherche, définir les étapes d’une évaluation de l’application ; publier les résultats et les limites sans prétendre à une efficacité avant d’avoir les preuves correspondantes.
@@ -79,7 +79,8 @@
 
 ## 9. Évolutions à ne pas prioriser sans preuve de besoin
 
-- Pas de scores quotidiens, classements, séries culpabilisantes ou affichage de l’heure sur l’écran de nuit.
+- Aucune gamification dans le programme : badges, séries, récompenses, classements, points et scores de performance sont exclus. Les repères de semaine, les étapes d’un exercice et les données de l’agenda restent descriptifs.
+- Garder l’écran de nuit sans affichage de l’heure.
 - Pas de compte obligatoire, de synchronisation automatique ou de partage de données par défaut.
 - Pas de promesse de diagnostic, de traitement ou de résultat garanti.
 - Pas d’abonnement grand public ni de fonctions de santé essentielles payantes sans réévaluation explicite de la mission et de l’impact sur la confiance.

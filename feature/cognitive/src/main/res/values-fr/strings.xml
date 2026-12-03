@@ -5,7 +5,6 @@
     <string name="cog_locked_all">Les premiers exercices arrivent en semaine 2, une fois vos nouveaux horaires installés.</string>
     <string name="cog_next">Prochain exercice : semaine %1$d</string>
     <string name="cog_done">Fait</string>
-    <string name="cog_todo">À faire</string>
     <string name="cog_open">Ouvrir</string>
     <string name="cog_finish">J\'ai terminé cet exercice</string>
     <string name="cog_finished">Exercice terminé. Vous pouvez y revenir quand vous voulez.</string>

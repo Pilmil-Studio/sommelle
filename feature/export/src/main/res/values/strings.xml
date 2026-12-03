@@ -4,7 +4,7 @@
     <string name="export_intro">You can show this screen to your doctor, or send them the summary. It contains neither your name nor anything that identifies you.</string>
     <string name="export_share_pdf">Share the summary (PDF)</string>
     <string name="export_share_csv">Share the full diary (spreadsheet)</string>
-    <string name="export_share_hint">The file is created on your phone. You choose who to send it to.</string>
+    <string name="export_share_hint">The file is created on your phone. You choose who to send it to. The CSV is not encrypted. Check who will receive it before sharing.</string>
     <string name="export_chooser">Share with…</string>
     <string name="export_program">Program</string>
     <string name="export_started">Started: %1$s</string>

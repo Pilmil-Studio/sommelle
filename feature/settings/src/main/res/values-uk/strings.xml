@@ -26,7 +26,7 @@
     <string name="settings_help">Якщо ви переживаєте кризовий стан, цілодобово доступні безкоштовні лінії психологічної підтримки.</string>
     <string name="settings_call_3114">Зателефонувати на 7333 (Україна)</string>
     <string name="settings_contact">Зв\'язатися з нами</string>
-    <string name="settings_contact_hint">Маєте запитання про застосунок, труднощі чи пропозиції? Напишіть нам. Із медичних питань зверніться до лікаря.</string>
+    <string name="settings_contact_hint">Маєте запитання про застосунок, труднощі чи пропозиції? Напишіть нам. Із медичних питань зверніться до лікаря. Відгук добровільний. Ваш щоденник не додається до листа. Не вказуйте відомості про здоров’я.</string>
     <string name="settings_contact_button">Надіслати листа</string>
     <string name="settings_on">Увімкнено</string>
     <string name="settings_off">Вимкнено</string>

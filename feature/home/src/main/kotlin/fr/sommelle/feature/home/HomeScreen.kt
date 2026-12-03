@@ -68,7 +68,7 @@ import fr.sommelle.core.model.SleepWindow
 import fr.sommelle.core.presentation.DaytimeImpact
 import fr.sommelle.core.presentation.RecentNightUi
 import fr.sommelle.core.presentation.Texts
-import fr.sommelle.core.presentation.WeekBadge
+import fr.sommelle.core.presentation.ProgramPhase
 import fr.sommelle.core.presentation.WindowStep
 import kotlinx.datetime.LocalDate
 import androidx.compose.ui.text.AnnotatedString
@@ -173,26 +173,20 @@ private fun ReminderPromptCard(onEnable: () -> Unit, onDismiss: () -> Unit) {
 @Composable
 private fun Header(s: HomeState) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                s.date,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f),
-            )
-            Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.primaryContainer) {
-                Text(
-                    text = when (s.badge) {
-                        WeekBadge.OBSERVATION -> stringResource(R.string.home_badge_observation)
-                        WeekBadge.PROGRAM_WEEK -> stringResource(R.string.home_badge_week, s.week)
-                        WeekBadge.MAINTENANCE -> stringResource(R.string.home_badge_maintenance)
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                )
-            }
-        }
+        Text(
+            s.date,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = when (s.phase) {
+                ProgramPhase.OBSERVATION -> stringResource(R.string.home_phase_observation)
+                ProgramPhase.PROGRAM_WEEK -> stringResource(R.string.home_phase_week, s.week)
+                ProgramPhase.MAINTENANCE -> stringResource(R.string.home_phase_maintenance)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Text(
             stringResource(R.string.home_hello),
             style = MaterialTheme.typography.headlineLarge,
@@ -205,7 +199,7 @@ private fun Header(s: HomeState) {
 @Composable
 private fun ProgramCard(s: HomeState, onChooseWakeTime: () -> Unit) {
     when (val step = s.step) {
-        is WindowStep.Current -> WindowCard(step.window, s.badge, s.week)
+        is WindowStep.Current -> WindowCard(step.window, s.phase, s.week)
         is WindowStep.Baseline -> InfoCard(
             title = stringResource(R.string.home_baseline_title),
             text = pluralStringResource(R.plurals.home_baseline_text, step.daysLeft, step.daysLeft),
@@ -229,7 +223,7 @@ private fun ProgramCard(s: HomeState, onChooseWakeTime: () -> Unit) {
 
 /** Carte bleu nuit de la maquette : coucher et lever en grand, et la raison en une phrase. */
 @Composable
-private fun WindowCard(window: SleepWindow, badge: WeekBadge, week: Int) {
+private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
     val bed = Texts.current().time(window.bedTime)
     Surface(shape = MaterialTheme.shapes.large, color = SommelleColors.Night, contentColor = SommelleColors.Cream) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -268,13 +262,13 @@ private fun WindowCard(window: SleepWindow, badge: WeekBadge, week: Int) {
                 style = MaterialTheme.typography.bodySmall,
                 color = SommelleColors.LavenderOnNight,
             )
-            if (badge == WeekBadge.PROGRAM_WEEK && week == 1) {
+            if (phase == ProgramPhase.PROGRAM_WEEK && week == 1) {
                 Text(
                     stringResource(R.string.home_window_week1),
                     style = MaterialTheme.typography.bodySmall,
                     color = SommelleColors.LavenderOnNight,
                 )
-            } else if (badge == WeekBadge.MAINTENANCE) {
+            } else if (phase == ProgramPhase.MAINTENANCE) {
                 Text(
                     stringResource(R.string.home_window_maintenance),
                     style = MaterialTheme.typography.bodySmall,

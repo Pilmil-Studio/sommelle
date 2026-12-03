@@ -26,7 +26,7 @@
     <string name="settings_help">Wenn du eine schwere Zeit durchmachst, ist die TelefonSeelsorge rund um die Uhr kostenlos erreichbar.</string>
     <string name="settings_call_3114">0800 111 0 111 anrufen (D)</string>
     <string name="settings_contact">Kontakt</string>
-    <string name="settings_contact_hint">Fragen zur App, Probleme oder Feedback? Schreibe uns. Bei gesundheitlichen Fragen wende dich bitte an medizinisches Fachpersonal.</string>
+    <string name="settings_contact_hint">Fragen zur App, Probleme oder Feedback? Schreibe uns. Bei gesundheitlichen Fragen wende dich bitte an medizinisches Fachpersonal. Deine Rückmeldung ist freiwillig. Dein Tagebuch wird nicht angehängt. Bitte gib keine Gesundheitsdaten an.</string>
     <string name="settings_contact_button">E-Mail schreiben</string>
     <string name="settings_on">Ein</string>
     <string name="settings_off">Aus</string>

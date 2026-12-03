@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_hello">Hallo</string>
-    <string name="home_badge_observation">Beobachtungswoche</string>
-    <string name="home_badge_week">Woche %1$d von 6</string>
-    <string name="home_badge_maintenance">Erhaltungsphase</string>
+    <string name="home_phase_observation">Beobachtungswoche</string>
+    <string name="home_phase_week">Woche %1$d von 6</string>
+    <string name="home_phase_maintenance">Erhaltungsphase</string>
     <string name="home_window_title">Dein Schlaffenster</string>
     <string name="home_bedtime">Bettzeit</string>
     <string name="home_waketime">Aufstehen</string>

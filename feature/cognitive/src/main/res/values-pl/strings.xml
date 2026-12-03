@@ -2,10 +2,9 @@
 <resources>
     <string name="cog_title">Ćwiczenia</string>
     <string name="cog_intro">Krótkie ćwiczenia pomagające wyciszyć myśli podtrzymujące bezsenność. Przeznacz na każde około 5 minut.</string>
-    <string name="cog_locked_all">Pierwsze ćwiczenia odblokują się w 2. tygodniu, po ustabilizowaniu nowych godzin snu.</string>
+    <string name="cog_locked_all">Pierwsze ćwiczenia będą dostępne w 2. tygodniu, po ustabilizowaniu nowych godzin snu.</string>
     <string name="cog_next">Kolejne ćwiczenie: tydzień %1$d</string>
     <string name="cog_done">Zrobione</string>
-    <string name="cog_todo">Do zrobienia</string>
     <string name="cog_open">Otwórz</string>
     <string name="cog_finish">Ukończyłem to ćwiczenie</string>
     <string name="cog_finished">Ćwiczenie zakończone. Możesz do niego wrócić w dowolnym momencie.</string>

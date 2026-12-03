@@ -61,10 +61,10 @@ object ProgramHistory {
 }
 
 /** Libellé de la semaine du programme, pour la pastille de l'accueil. */
-enum class WeekBadge { OBSERVATION, PROGRAM_WEEK, MAINTENANCE }
+enum class ProgramPhase { OBSERVATION, PROGRAM_WEEK, MAINTENANCE }
 
-fun weekBadge(programWeek: Int?, programLengthWeeks: Int = 6): Pair<WeekBadge, Int> = when {
-    programWeek == null || programWeek == 0 -> WeekBadge.OBSERVATION to 0
-    programWeek > programLengthWeeks -> WeekBadge.MAINTENANCE to programWeek
-    else -> WeekBadge.PROGRAM_WEEK to programWeek
+fun programPhase(programWeek: Int?, programLengthWeeks: Int = 6): Pair<ProgramPhase, Int> = when {
+    programWeek == null || programWeek == 0 -> ProgramPhase.OBSERVATION to 0
+    programWeek > programLengthWeeks -> ProgramPhase.MAINTENANCE to programWeek
+    else -> ProgramPhase.PROGRAM_WEEK to programWeek
 }

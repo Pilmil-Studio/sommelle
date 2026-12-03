@@ -2,10 +2,9 @@
 <resources>
     <string name="cog_title">Ejercicios</string>
     <string name="cog_intro">Ejercicios breves para calmar los pensamientos que alimentan el insomnio. Unos cinco minutos cada uno.</string>
-    <string name="cog_locked_all">Los primeros ejercicios se desbloquean en la semana 2, una vez fijados tus nuevos horarios.</string>
+    <string name="cog_locked_all">Los primeros ejercicios están disponibles en la semana 2, una vez fijados tus nuevos horarios.</string>
     <string name="cog_next">Próximo ejercicio: semana %1$d</string>
     <string name="cog_done">Hecho</string>
-    <string name="cog_todo">Por hacer</string>
     <string name="cog_open">Abrir</string>
     <string name="cog_finish">He terminado este ejercicio</string>
     <string name="cog_finished">Ejercicio terminado. Puedes volver a consultarlo cuando quieras.</string>

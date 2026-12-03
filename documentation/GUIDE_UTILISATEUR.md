@@ -18,7 +18,7 @@ Un parcours en **5 étapes** sécurise la prise en charge avant de démarrer :
 ## 2. Navigation principale (4 onglets dans `SommelleApp`)
 
 ### 1. Accueil (`home`)
-- Badge de la **semaine de programme** en cours.
+- Indication de la **semaine de programme** en cours.
 - **Impact diurne** (`DaytimeImpactCard`) : suivi de la fatigue et de la somnolence en journée.
 - **Fenêtre de sommeil** (`WindowCard`) : affiche les heures cibles de coucher et de lever (ou indique les **7 nuits d'observation** initiales avant le calcul de la première fenêtre).
 - **Dernières nuits** (`RecentNightsStrip`) : aperçu rapide des saisies récentes.
@@ -31,13 +31,13 @@ Un parcours en **5 étapes** sécurise la prise en charge avant de démarrer :
 - **Tableau comparatif** (`ComparisonTable`) et **graphique en barres horizontal** accessible.
 
 ### 3. Exercices (`cognitive`)
-- **5 modules psycho-éducatifs et cognitifs** débloqués semaine après semaine.
+- **5 modules psycho-éducatifs et cognitifs** proposés semaine après semaine.
 - **Guidage audio hors-ligne** : lecture vocale locale ralentie (**0,86x**) et gong sonore à **432 Hz**.
 - **Carnet de soucis du soir** : espace de décharge mentale avant le coucher pour ne pas ruminer au lit.
 
 ### 4. Réglages (`settings`)
 - Configuration des **rappels** et de la plage horaire du **thème nuit**.
-- Accès au **Bilan clinicien** (`ExportScreen`) : export **PDF A4** (`PdfReport`) et **CSV** (`sommelle-agenda.csv`), **sauvegarde chiffrée (`.pilmil`)**, ainsi qu'**import CSV / `.pilmil`**.
+- Accès au **Bilan clinicien** (`ExportScreen`) : export **PDF A4** (`PdfReport`) et **CSV** (`sommelle-agenda.csv`), **sauvegarde chiffrée (`.pilmil`)**, ainsi qu'**import CSV / `.pilmil`**. Le CSV est lisible en clair : vérifiez à qui vous l’envoyez. La sauvegarde `.pilmil` est chiffrée et sa phrase secrète est nécessaire pour la restaurer.
 - **Effacement complet** des données locales, raccourci d'aide **3114**, présentation de la suite Pilmil et page **À propos**.
 
 ---

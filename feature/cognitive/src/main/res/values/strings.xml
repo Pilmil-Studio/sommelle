@@ -5,7 +5,6 @@
     <string name="cog_locked_all">The first exercises arrive in week 2, once your new schedule is in place.</string>
     <string name="cog_next">Next exercise: week %1$d</string>
     <string name="cog_done">Done</string>
-    <string name="cog_todo">To do</string>
     <string name="cog_open">Open</string>
     <string name="cog_finish">I have finished this exercise</string>
     <string name="cog_finished">Exercise finished. You can come back to it whenever you like.</string>

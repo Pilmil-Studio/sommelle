@@ -8,13 +8,13 @@ import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.model.Pathway
 import fr.sommelle.core.presentation.Texts
 import fr.sommelle.core.presentation.ProgramOutcome
-import fr.sommelle.core.presentation.WeekBadge
+import fr.sommelle.core.presentation.ProgramPhase
 import fr.sommelle.core.presentation.WindowStep
 import fr.sommelle.core.presentation.RecentNightUi
 import fr.sommelle.core.presentation.ProgramEngine
 import fr.sommelle.core.presentation.nightsToFill
 import fr.sommelle.core.presentation.recentNights
-import fr.sommelle.core.presentation.weekBadge
+import fr.sommelle.core.presentation.programPhase
 import fr.sommelle.core.protocol.ProgramPlanner
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +26,7 @@ import kotlinx.datetime.LocalDate
 
 data class HomeState(
     val date: String,
-    val badge: WeekBadge,
+    val phase: ProgramPhase,
     val week: Int,
     val pathway: Pathway,
     val step: WindowStep?,
@@ -74,13 +74,13 @@ class HomeViewModel(private val repository: SommelleRepository) : ViewModel() {
             else -> rawStep
         }
         val programWeek = planner.programWeek(snapshot.program.startDate, today)
-        val (badge, week) = weekBadge(programWeek)
+        val (phase, week) = programPhase(programWeek)
         val endImpactDone = impacts.any { (planner.programWeek(snapshot.program.startDate, it.date) ?: 0) >= ProgramOutcome.AVAILABLE_FROM_WEEK }
         val inProgram = snapshot.program.screening.pathway != Pathway.OUT_OF_SCOPE
         val toFill = nightsToFill(today, snapshot.entries.map { it.nightOf }.toSet())
         HomeState(
             date = Texts.current().longDate(today),
-            badge = badge,
+            phase = phase,
             week = week,
             pathway = snapshot.program.screening.pathway,
             step = step,

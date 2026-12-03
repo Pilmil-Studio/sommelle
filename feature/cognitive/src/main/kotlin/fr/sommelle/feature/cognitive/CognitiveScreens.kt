@@ -8,7 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -188,7 +187,6 @@ private fun SleepHabitsCard() {
 
 @Composable
 private fun ModuleRow(module: CognitiveModule, done: Boolean, onClick: () -> Unit) {
-    val status = stringResource(if (done) R.string.cog_done else R.string.cog_todo)
     val colors = MaterialTheme.colorScheme
     Surface(
         shape = MaterialTheme.shapes.large,
@@ -207,14 +205,14 @@ private fun ModuleRow(module: CognitiveModule, done: Boolean, onClick: () -> Uni
         ) {
             Surface(
                 shape = CircleShape,
-                color = if (done) colors.primaryContainer else colors.secondary.copy(alpha = 0.16f),
+                color = colors.secondary.copy(alpha = 0.16f),
                 modifier = Modifier.size(44.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = module.icon(),
                         contentDescription = null,
-                        tint = if (done) colors.onPrimaryContainer else colors.primary,
+                        tint = colors.primary,
                         modifier = Modifier.size(22.dp),
                     )
                 }
@@ -223,25 +221,12 @@ private fun ModuleRow(module: CognitiveModule, done: Boolean, onClick: () -> Uni
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(stringResource(module.title()), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(module.summary()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = if (done) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                    border = if (done) BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)) else null,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                    ) {
-                        if (done) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(4.dp))
-                        }
-                        Text(
-                            status,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (done) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                if (done) {
+                    Text(
+                        stringResource(R.string.cog_done),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
                 }
             }
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)

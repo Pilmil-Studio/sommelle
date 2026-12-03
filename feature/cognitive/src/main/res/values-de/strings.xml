@@ -5,7 +5,6 @@
     <string name="cog_locked_all">Die ersten Übungen stehen ab Woche 2 bereit, sobald sich deine neuen Schlafzeiten eingespielt haben.</string>
     <string name="cog_next">Nächste Übung: Woche %1$d</string>
     <string name="cog_done">Erledigt</string>
-    <string name="cog_todo">Offen</string>
     <string name="cog_open">Öffnen</string>
     <string name="cog_finish">Übung beendet</string>
     <string name="cog_finished">Übung abgeschlossen. Du kannst jederzeit darauf zurückgreifen.</string>

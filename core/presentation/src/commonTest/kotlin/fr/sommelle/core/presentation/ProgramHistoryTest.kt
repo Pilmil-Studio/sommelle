@@ -65,8 +65,8 @@ class ProgramHistoryTest {
 
     @Test
     fun `pastille de semaine`() {
-        assertEquals(WeekBadge.OBSERVATION to 0, weekBadge(0))
-        assertEquals(WeekBadge.PROGRAM_WEEK to 3, weekBadge(3))
-        assertEquals(WeekBadge.MAINTENANCE to 7, weekBadge(7))
+        assertEquals(ProgramPhase.OBSERVATION to 0, programPhase(0))
+        assertEquals(ProgramPhase.PROGRAM_WEEK to 3, programPhase(3))
+        assertEquals(ProgramPhase.MAINTENANCE to 7, programPhase(7))
     }
 }

@@ -26,7 +26,7 @@
     <string name="settings_help">Si estás pasando por un momento difícil, dispones de líneas de apoyo telefónico gratuitas.</string>
     <string name="settings_call_3114">Llamar al 024 (España)</string>
     <string name="settings_contact">Escríbenos</string>
-    <string name="settings_contact_hint">¿Una duda sobre la app, una incidencia o sugerencia? Escríbenos. Para cuestiones de salud, consulta a tu médico.</string>
+    <string name="settings_contact_hint">¿Una duda sobre la app, una incidencia o sugerencia? Escríbenos. Para cuestiones de salud, consulta a tu médico. El envío es opcional. Tu diario no se adjunta. Evita incluir datos de salud.</string>
     <string name="settings_contact_button">Enviar un correo</string>
     <string name="settings_on">Activado</string>
     <string name="settings_off">Desactivado</string>

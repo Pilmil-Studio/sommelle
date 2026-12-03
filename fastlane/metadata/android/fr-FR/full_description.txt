@@ -2,7 +2,7 @@ Sommelle est un outil d'accompagnement, pas un dispositif médical. Elle est con
 
 Totalement libre (MPL-2.0), gratuite, sans publicité, sans abonnement, sans compte et 100 % hors ligne : elle ne demande même pas la permission d'accès à Internet. Vos données de sommeil ne quittent jamais votre téléphone.
 
-UN PROGRAMME EN 6 SEMAINES
+UNE SEMAINE D’OBSERVATION, PUIS SIX SEMAINES DE PROGRAMME
 • Questions de départ : l'appli vérifie si la réduction du temps passé au lit est adaptée à votre situation (apnée possible, trouble bipolaire, épilepsie, grossesse, métier exigeant une vigilance constante, travail de nuit ou en horaires décalés, détresse) et vous oriente vers un parcours adapté ou vers un médecin.
 • Une semaine d'observation : un agenda du sommeil à remplir chaque matin, sans clavier, pour connaître votre point de départ (temps au lit, temps dormi, part du temps au lit passée à dormir).
 • Une étape de transition : vos chiffres de départ et l'explication de la méthode, avant de commencer.

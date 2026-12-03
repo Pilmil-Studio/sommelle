@@ -4,7 +4,7 @@
     <string name="export_intro">Możesz pokazać ten ekran swojemu lekarzowi lub przekazać mu podsumowanie. Nie zawiera ono Twojego imienia ani żadnych danych identyfikacyjnych.</string>
     <string name="export_share_pdf">Udostępnij podsumowanie (PDF)</string>
     <string name="export_share_csv">Udostępnij cały dziennik (arkusz kalkulacyjny)</string>
-    <string name="export_share_hint">Plik jest tworzony na Twoim telefonie. Samodzielnie wybierasz odbiorcę.</string>
+    <string name="export_share_hint">Plik jest tworzony na Twoim telefonie. Samodzielnie wybierasz odbiorcę. Plik CSV nie jest szyfrowany. Przed udostępnieniem sprawdź, kto go otrzyma.</string>
     <string name="export_chooser">Udostępnij przez…</string>
     <string name="export_program">Program</string>
     <string name="export_started">Początek: %1$s</string>

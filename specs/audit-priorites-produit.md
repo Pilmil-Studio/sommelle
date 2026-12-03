@@ -2,6 +2,13 @@
 
 > État vérifié sur la branche `roadmap/priorites-p0-p1-p2-p3` le 3 décembre 2026. Ce document distingue les décisions déjà documentées des modifications effectivement livrées. Une case « à faire » ne doit pas être interprétée comme implémentée.
 
+## État après le correctif
+
+- L’accueil présente la phase en texte simple. La liste des exercices utilise un libellé discret pour les exercices déjà effectués. Le calendrier du programme et le calcul des bilans suivent les règles en vigueur.
+- Les fiches des six langues distinguent la semaine d’observation des six semaines de programme. Les textes des exercices décrivent leur disponibilité et le bilan signale que le CSV est lisible en clair.
+- Le [guide des retours](../documentation/retours.md) précise le canal volontaire et prépare l’essai sur agenda fictif. Le bouton de contact existant ouvre un e-mail avec pour seul contenu prérempli le sujet. L’avertissement figure dans les réglages. Les essais sur appareil et avec des participants restent à faire.
+- Les captures, la publication en boutique, la relecture clinique, le transfert Android sur appareil et les modalités de financement restent à vérifier ou à traiter.
+
 ## Résultat de vérification
 
 Le commit `a0c8e00591c1eaebc1340f4431e0965d50cd6a6e` ajoute un cadrage produit, mais **ne met pas à lui seul en œuvre les priorités P0/P1/P2/P3**. Le présent audit rend les écarts explicites pour éviter de présenter le plan comme une réalisation.
