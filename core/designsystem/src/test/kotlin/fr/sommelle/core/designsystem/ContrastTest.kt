@@ -65,4 +65,20 @@ class ContrastTest {
         )
         borders.forEach { (name, p) -> assertTrue(ratio(p.first, p.second) >= 3.0, "$name : ${ratio(p.first, p.second)}") }
     }
+
+    @Test
+    fun `aucun role du theme de nuit ne tire vers le bleu`() {
+        val n = NightColors
+        val roles = listOf(
+            n.primary, n.onPrimary, n.primaryContainer, n.onPrimaryContainer, n.inversePrimary,
+            n.secondary, n.onSecondary, n.secondaryContainer, n.onSecondaryContainer,
+            n.tertiary, n.onTertiary, n.tertiaryContainer, n.onTertiaryContainer,
+            n.background, n.onBackground, n.surface, n.onSurface, n.surfaceVariant, n.onSurfaceVariant,
+            n.surfaceTint, n.inverseSurface, n.inverseOnSurface,
+            n.error, n.onError, n.errorContainer, n.onErrorContainer, n.outline, n.outlineVariant, n.scrim,
+            n.surfaceBright, n.surfaceDim, n.surfaceContainer, n.surfaceContainerHigh,
+            n.surfaceContainerHighest, n.surfaceContainerLow, n.surfaceContainerLowest,
+        )
+        roles.forEach { assertTrue(it.blue <= it.red, "rôle bleuté : $it") }
+    }
 }

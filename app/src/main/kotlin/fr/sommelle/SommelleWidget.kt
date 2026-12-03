@@ -62,7 +62,8 @@ class SommelleWidget : AppWidgetProvider() {
             }
 
             // Nuit pas encore notée : le widget ouvre directement le journal, comme promis.
-            val nightFilled = snapshot?.entries?.any { it.nightOf == java.time.LocalDate.now() } ?: true
+            val today = (context.applicationContext as? SommelleRepositoryProvider)?.repository?.today()
+            val nightFilled = snapshot?.entries?.any { it.nightOf == today } ?: true
             val launchIntent = Intent(context, MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .apply { if (!nightFilled) putExtra(AppLinks.EXTRA_OPEN, AppLinks.DIARY) }

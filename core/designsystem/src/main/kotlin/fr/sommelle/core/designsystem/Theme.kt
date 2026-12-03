@@ -74,7 +74,8 @@ private val DayColors: ColorScheme = lightColorScheme(
     outlineVariant = SommelleColors.Line,
 )
 
-private val NightColors: ColorScheme = darkColorScheme(
+// Tous les rôles sont définis : les valeurs Material par défaut sont violacées, donc bleutées la nuit.
+internal val NightColors: ColorScheme = darkColorScheme(
     primary = SommelleColors.Sand,
     onPrimary = SommelleColors.Ember,
     primaryContainer = SommelleColors.EmberContainer,
@@ -89,6 +90,23 @@ private val NightColors: ColorScheme = darkColorScheme(
     onSurfaceVariant = SommelleColors.SandMuted,
     outline = SommelleColors.EmberOutline,
     outlineVariant = SommelleColors.EmberContainer,
+    inversePrimary = SommelleColors.EmberContainer,
+    secondaryContainer = SommelleColors.EmberContainer,
+    onSecondaryContainer = SommelleColors.Sand,
+    tertiary = SommelleColors.AmberDim,
+    onTertiary = SommelleColors.Ember,
+    tertiaryContainer = SommelleColors.EmberContainer,
+    onTertiaryContainer = SommelleColors.Sand,
+    surfaceTint = SommelleColors.Sand,
+    inverseSurface = SommelleColors.Sand,
+    inverseOnSurface = SommelleColors.Ember,
+    surfaceDim = SommelleColors.Ember,
+    surfaceBright = SommelleColors.EmberContainer,
+    surfaceContainerLowest = SommelleColors.Ember,
+    surfaceContainerLow = SommelleColors.EmberSurface,
+    surfaceContainer = SommelleColors.EmberSurface,
+    surfaceContainerHigh = SommelleColors.EmberContainer,
+    surfaceContainerHighest = SommelleColors.EmberContainer,
 )
 
 /** Atkinson Hyperlegible Next (Braille Institute, licence SIL OFL 1.1, voir FONT-LICENSE.txt). */
