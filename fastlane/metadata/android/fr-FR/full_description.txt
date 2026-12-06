@@ -17,8 +17,10 @@ UNE SEMAINE D’OBSERVATION, PUIS SIX SEMAINES DE PROGRAMME
 • Si vous prenez un somnifère ou un anxiolytique, ne l'arrêtez pas et ne changez pas la dose sans l'avis de votre médecin.
 
 OUTILS
-• Agenda du sommeil inspiré du Consensus Sleep Diary.
-• Écran de nuit « Je n'arrive pas à dormir », très peu lumineux.
-• Export PDF et CSV pour votre médecin.
-• Sauvegarde chiffrée de vos données, que vous gardez vous-même.
+• Agenda du sommeil sans clavier (inspiré du Consensus Sleep Diary), sans score sur 100 ni série punitive.
+• Écran de nuit « Je n'arrive pas à dormir », très peu lumineux et sans horloge visible (signal discret à 20 min en option).
+• Exercices cognitifs guidés à la voix hors ligne (yeux fermés) et bloc-notes du soir sur le téléphone.
+• Export PDF et CSV pour votre médecin, import CSV, et widget d'écran d'accueil.
+• Sauvegarde chiffrée (.pilmil) de vos données, que vous gardez vous-même.
+• Interface disponible en 6 langues (français, anglais, espagnol, allemand, polonais, ukrainien).
 • Aucun traceur, aucune revente de données.

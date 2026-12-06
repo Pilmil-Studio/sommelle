@@ -1,13 +1,15 @@
 # Sommelle
 
-Sommelle is a free, open-source CBT-I sleep support app for Android, with an iOS port in progress. It helps you log your nights and adjust your sleep schedule over a six-week program.
+**Français** · [English](README.en.md)
 
-Sommelle is an educational and self-help tool. It is not a medical device and does not replace medical advice.
+Sommelle est une application libre (MPL-2.0) et hors ligne d'accompagnement de l'insomnie pour Android (portage KMP/iOS en cours). Elle propose un agenda du sommeil sans clavier et un ajustement hebdomadaire de la fenêtre de sommeil sur sept semaines, inspirés de la TCC-I.
 
-- **English documentation:** [README.en.md](README.en.md)
-- **Website:** https://pilmil-studio.github.io/sommelle/en/
-- **Download:** [Latest APK](https://github.com/Pilmil-Studio/sommelle/releases/latest)
-- **Why and evidence:** [Why Sommelle](https://pilmil-studio.github.io/sommelle/en/why.html) · [Scientific protocol](https://pilmil-studio.github.io/sommelle/en/protocol.html)
-- **Build:** `./gradlew :app:assembleDebug`
+Sommelle est un outil éducatif et d'auto-accompagnement. Ce n'est pas un dispositif médical et elle ne remplace pas un avis médical.
 
-The app is offline, account-free and distributed under the Mozilla Public License 2.0 (MPL-2.0).
+- **Documentation complète (EN) :** [README.en.md](README.en.md)
+- **Site :** https://pilmil-studio.github.io/sommelle/
+- **Téléchargement :** [Dernier APK](https://github.com/Pilmil-Studio/sommelle/releases/latest)
+- **Sources et protocole :** [Pourquoi Sommelle](https://pilmil-studio.github.io/sommelle/pourquoi.html) · [Protocole scientifique](https://pilmil-studio.github.io/sommelle/protocole.html)
+- **Compilation :** `./gradlew :app:assembleDebug`
+
+Application gratuite, 100 % hors ligne (aucune permission réseau), sans compte, sans publicité ni traceur, disponible en 6 langues (`fr`, `en`, `es`, `de`, `pl`, `uk`).
