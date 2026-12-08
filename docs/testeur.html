@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Installer Sommelle en test sur Google Play</title>
+  <title>Installer Sommelle</title>
   <meta name="description" content="Comment installer Sommelle pendant la phase de test sur Google Play : rejoindre le groupe de testeurs, accepter le test, puis installer.">
-  <meta property="og:title" content="Installer Sommelle en test sur Google Play">
+  <meta property="og:title" content="Installer Sommelle sur Google Play">
   <meta property="og:description" content="Trois étapes : groupe de testeurs, lien d'adhésion, installation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pilmil-studio.github.io/sommelle/testeur.html">
@@ -37,62 +37,15 @@
   </header>
 
   <main id="contenu" class="wrap">
-    <article class="prose">
-      <h1 id="installer">Installer Sommelle en test sur Google Play</h1>
-      <p>Deux voies pour un téléphone Android : l'essai Google Play, en trois étapes, ou l'installation directe du fichier APK.</p>
-      <div class="pm-install pm-with-qr">
-          <div class="pm-way">
-            <h3>Essai Google Play</h3>
-            <p>Sommelle est en phase de test : rejoignez le groupe de testeurs « testeurs-pilmil », acceptez le test, puis installez.</p>
-            <div class="pm-actions"><a class="pm-btn" href="#essai">Suivre les trois étapes</a></div>
-          </div>
-          <div class="pm-way">
-            <h3>Installation directe (APK)</h3>
-            <p>Téléchargez le fichier APK signé depuis GitHub Releases, puis ouvrez-le sur votre téléphone.</p>
-            <p>Android vous demandera d'autoriser l'installation depuis votre navigateur ou votre gestionnaire de fichiers : c'est l'avertissement habituel pour une appli installée hors du Play Store.</p>
-            <div class="pm-actions"><a class="pm-btn pm-ghost" href="https://github.com/Pilmil-Studio/sommelle/releases/latest">Télécharger l'APK</a></div>
-          </div>
-          <figure class="pm-qr">
-            <img src="qr-installer.svg" width="150" height="150" loading="lazy" alt="Code QR vers la page d'installation de Sommelle">
-            <figcaption>Sur ordinateur : scannez pour installer depuis votre téléphone.</figcaption>
-          </figure>
-      </div>
-
-      <h2 id="essai">L'essai Google Play</h2>
-      <p>Sommelle est en phase de test fermé sur Google Play. Tant que la sortie publique n'a pas eu lieu, le bouton « Installer » du Play Store n'apparaît que si votre compte Google a été ajouté aux testeurs. Il faut donc suivre trois étapes, dans l'ordre.</p>
-
-      <h3>Avant de commencer</h3>
-      <ul>
-        <li>Un téléphone Android (version 8 ou plus) avec le Play Store.</li>
-        <li>Le compte Google <strong>déjà connecté au Play Store de ce téléphone</strong>. C'est ce compte qu'il faut utiliser aux étapes 1 et 2.</li>
-      </ul>
-
-      <h3>1. Rejoindre le groupe de testeurs</h3>
-      <p class="actions"><a class="btn btn-accent" href="https://groups.google.com/g/testeurs-pilmil">Rejoindre le groupe Google</a></p>
-      <p>Sur la page du groupe, cliquez sur <strong>« Rejoindre le groupe »</strong>, puis confirmez. Votre accès est activé tout de suite, mais la prise en compte par le Play Store peut prendre quelques minutes, voire une à deux heures.</p>
-
-      <h3>2. Accepter le test</h3>
-      <p class="actions"><a class="btn btn-accent" href="https://play.google.com/apps/testing/fr.sommelle">Devenir testeur ou testeuse</a></p>
-      <p>Ouvrez ce lien <strong>sur votre téléphone</strong> (ou sur un ordinateur, avec le même compte Google) et cliquez sur <strong>« Devenir testeur »</strong>. Si la page affiche une erreur, c'est que l'étape 1 n'est pas encore prise en compte : attendez un peu et réessayez.</p>
-
-      <h3>3. Installer depuis Google Play</h3>
-      <p class="actions"><a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=fr.sommelle">Ouvrir la fiche Google Play</a></p>
-      <p>Appuyez sur <strong>« Installer »</strong>, comme pour n'importe quelle application. Si le bouton n'apparaît pas, la fiche indique parfois « Introuvable » : revenez à l'étape 2 et vérifiez que vous utilisez bien le même compte.</p>
-
-      <h2>Ça ne marche pas ?</h2>
-      <ul>
-        <li>Vérifiez le compte Google actif dans le Play Store (icône de profil en haut à droite) : il doit être celui du groupe.</li>
-        <li>Si vous aviez installé l'APK de GitHub, désinstallez-le d'abord (en exportant vos données depuis les réglages si besoin) : les deux versions ne sont pas signées par la même clé.</li>
-        <li>Écrivez-moi à <a href="mailto:pilmil.studio@proton.me?subject=Tester%20Sommelle">pilmil.studio@proton.me</a> en indiquant l'étape où vous êtes bloqué·e.</li>
-      </ul>
-
-      <h2>Ce qu'il faut savoir</h2>
-      <ul>
-        <li>Votre adresse sert uniquement à vous ajouter au test. Elle n'est ni partagée ni utilisée pour autre chose.</li>
-        <li>Vos données de sommeil ne me parviennent jamais : la version de test est la même que la version finale, sans compte, sans traceur, sans accès à Internet.</li>
-      </ul>
-    </article>
-  </main>
+  <h1>Installer Sommelle</h1>
+  <p>Sommelle est disponible gratuitement sur Google Play et en fichier d'installation Android (APK) sur GitHub.</p>
+  <h2>Google Play</h2>
+  <p>La voie recommandée : les mises à jour se font automatiquement.</p>
+  <div class="pm-actions"><a class="pm-btn" href="https://play.google.com/store/apps/details?id=fr.sommelle">Ouvrir sur Google Play</a></div>
+  <h2 id="apk">Installation directe (APK)</h2>
+  <p>Sans passer par le Play Store, téléchargez le dernier fichier APK signé depuis GitHub.</p>
+  <div class="pm-actions"><a class="pm-btn" href="https://github.com/Pilmil-Studio/sommelle/releases/latest">Télécharger l'APK sur GitHub</a></div>
+</main>
 
   <footer class="site-footer">
     <div class="wrap">
