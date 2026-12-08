@@ -16,7 +16,7 @@
     <string name="settings_data_hint">Everything stays on your phone. Nothing is sent.</string>
     <string name="settings_import_csv">Import a CSV diary</string>
     <string name="settings_import_result">%1$d night(s) imported into your diary.</string>
-    <string name="settings_privacy_url">https://pilmil-studio.github.io/sommelle/en/privacy.html</string>
+    <string name="settings_privacy_url">https://sommelle.pilmil.org/en/privacy.html</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_erase">Erase all my data</string>
     <string name="settings_erase_title">Erase all your data?</string>
@@ -34,12 +34,6 @@
     <string name="settings_version" translatable="false">Sommelle %1$s</string>
     <string name="settings_commitment">100% offline • Zero trackers, zero account • Open and auditable source code</string>
     <string name="settings_source">Source code</string>
-    <string name="settings_suite_title">In the same spirit</string>
-    <string name="settings_suite_subtitle">Free, 100% offline apps that respect your health and attention.</string>
-    <string name="settings_app_respire_name">Respire</string>
-    <string name="settings_app_respire_desc">Breathing pause &amp; anti-doomscrolling, free and offline</string>
-    <string name="settings_app_lunaison_name">Lunaison</string>
-    <string name="settings_app_lunaison_desc">Menstrual cycle &amp; hormonal health tracking, free and offline</string>
     <string name="settings_replay_intro">Review the introduction</string>
     <string name="settings_legal_title">Pilmil Studio · Legal notice</string>
     <string name="settings_backup_export">Encrypted backup (.pilmil)</string>

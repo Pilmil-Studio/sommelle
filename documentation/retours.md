@@ -1,6 +1,6 @@
 # Retours volontaires et essais de prise en main
 
-Si vous souhaitez faire un retour, ouvrez « Nous écrire » dans les réglages ou contactez [Pilmil Studio](mailto:pilmil.studio@proton.me). Décrivez le parcours suivi, ce que vous attendiez et ce qui vous a arrêté. Vous pouvez préciser la version de Sommelle, la langue, le système et le réglage de taille de texte si cela aide à reproduire le problème. Évitez les pièces jointes contenant un agenda, un rapport, une sauvegarde ou des informations de santé.
+Si vous souhaitez faire un retour, ouvrez « Nous écrire » dans les réglages ou contactez [Pilmil Studio](mailto:contact@pilmil.org). Décrivez le parcours suivi, ce que vous attendiez et ce qui vous a arrêté. Vous pouvez préciser la version de Sommelle, la langue, le système et le réglage de taille de texte si cela aide à reproduire le problème. Évitez les pièces jointes contenant un agenda, un rapport, une sauvegarde ou des informations de santé.
 
 Votre message sert à comprendre le problème et, si nécessaire, à vous répondre. Indiquer un détail sur l’usage est facultatif. Pour un signalement public, utilisez un exemple fabriqué et retirez les données personnelles des captures.
 

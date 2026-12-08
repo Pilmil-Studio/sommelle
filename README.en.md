@@ -8,9 +8,9 @@ Log your nights in a few taps each morning: Sommelle adjusts your bedtime and ri
 
 Sommelle is a self-help and education tool. It is not a medical device and does not replace medical advice.
 
-**[Sommelle website](https://pilmil-studio.github.io/sommelle/en/)** · **Google Play** (soon) · **[Download APK](https://github.com/Pilmil-Studio/sommelle/releases/latest)** · [For health professionals](https://pilmil-studio.github.io/sommelle/en/professionals.html) · [Scientific dossier](https://pilmil-studio.github.io/sommelle/en/protocol.html) · [Privacy](https://pilmil-studio.github.io/sommelle/en/privacy.html)
+**[Sommelle website](https://sommelle.pilmil.org/en/)** · **Google Play** (soon) · **[Download APK](https://github.com/Pilmil-Studio/sommelle/releases/latest)** · [For health professionals](https://sommelle.pilmil.org/en/professionals.html) · [Scientific dossier](https://sommelle.pilmil.org/en/protocol.html) · [Privacy](https://sommelle.pilmil.org/en/privacy.html)
 
-**Before the Google Play release:** [join the internal test](https://play.google.com/apps/internaltest/4701568611212235635) (only for people already on the tester list: [ask for access by e-mail](mailto:pilmil.studio@proton.me?subject=Tester%20Sommelle)).
+**Before the Google Play release:** [join the internal test](https://play.google.com/apps/internaltest/4701568611212235635) (only for people already on the tester list: [ask for access by e-mail](mailto:contact@pilmil.org?subject=Tester%20Sommelle)).
 
 ## What the app does
 
@@ -67,11 +67,11 @@ Cognitive behavioral therapy for insomnia (CBT-I) is the recommended first-line 
 
 ## Principles
 
-- **Based on guidelines.** Consensus Sleep Diary, sleep restriction and stimulus control following European (2023) and American (2021) guidelines. The rules, thresholds and sources are described in the [scientific dossier](https://pilmil-studio.github.io/sommelle/en/protocol.html), with their limitations.
+- **Based on guidelines.** Consensus Sleep Diary, sleep restriction and stimulus control following European (2023) and American (2021) guidelines. The rules, thresholds and sources are described in the [scientific dossier](https://sommelle.pilmil.org/en/protocol.html), with their limitations.
 - **100% local.** No account, no server, no Internet permission, no trackers. Since the code is public, anyone can check.
 - **For everyone.** Designed for someone who is half awake, including older people or those less comfortable with technology: big buttons, no jargon, no hidden gestures, Atkinson Hyperlegible font, warm night theme. The choices are explained in the [interface principles](documentation/design.md) (in French).
 - **No guilt.** No daily score, no streak to keep up, no red.
-- **Only what is needed in the app, the explanations on the website.** The app sticks to what is needed to follow the program. The reason for each step, and what comes from a study versus a design choice, is on the [Why Sommelle works the way it does](https://pilmil-studio.github.io/sommelle/en/why.html) page.
+- **Only what is needed in the app, the explanations on the website.** The app sticks to what is needed to follow the program. The reason for each step, and what comes from a study versus a design choice, is on the [Why Sommelle works the way it does](https://sommelle.pilmil.org/en/why.html) page.
 
 ## Languages
 
@@ -92,7 +92,7 @@ The development APK for each change can also be downloaded from the Actions tab.
 
 ## Contact
 
-Questions, feedback, comments from health professionals: [pilmil.studio@proton.me](mailto:pilmil.studio@proton.me).
+Questions, feedback, comments from health professionals: [contact@pilmil.org](mailto:contact@pilmil.org).
 
 ## If you are in distress
 
