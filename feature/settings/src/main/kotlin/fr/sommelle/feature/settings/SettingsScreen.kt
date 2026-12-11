@@ -420,14 +420,12 @@ fun SettingsContent(
             InfoLine(SommelleIcons.History, stringResource(R.string.settings_data_hint))
             SommelleButton(stringResource(R.string.settings_backup_export), onExportPilmil, style = SommelleButtonStyle.Outlined)
             SommelleButton(stringResource(R.string.settings_backup_restore), onImportCsv, style = SommelleButtonStyle.Outlined)
-            SommelleButton(stringResource(R.string.settings_import_csv), onImportCsv, style = SommelleButtonStyle.Outlined)
             if (pilmilStatus != null) {
                 Text(pilmilStatus, style = MaterialTheme.typography.bodySmall)
             }
             if (importedCount != null) {
                 Text(stringResource(R.string.settings_import_result, importedCount), style = MaterialTheme.typography.bodySmall)
             }
-            SommelleButton(stringResource(R.string.settings_privacy), { uriHandler.openSafely(privacyUrl) }, style = SommelleButtonStyle.Quiet)
             SommelleButton(stringResource(R.string.settings_review_button), { openStore(context) }, style = SommelleButtonStyle.Quiet)
             SommelleButton(stringResource(R.string.settings_erase), { confirmErase = true }, style = SommelleButtonStyle.Quiet)
         }
@@ -606,6 +604,7 @@ private fun CompanionAppRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clip(MaterialTheme.shapes.medium)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 6.dp),

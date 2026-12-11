@@ -55,6 +55,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import fr.sommelle.core.designsystem.SommelleColors
 import fr.sommelle.core.designsystem.SommelleIcons
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -181,11 +182,17 @@ fun NightScreen(onClose: () -> Unit) {
                     }
                 }
                 BellState.ACTIVE -> {
-                    Text(
-                        stringResource(R.string.night_bell_active),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = SommelleColors.Sand,
-                    )
+                    TextButton(
+                        onClick = { bellState = BellState.IDLE },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            stringResource(R.string.night_bell_active),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = SommelleColors.Sand,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
                 BellState.DONE -> {
                     Text(
@@ -233,23 +240,24 @@ private fun NightStep(icon: ImageVector, text: String) {
     }
 }
 
-private fun playGentleNightChime() {
-    runCatching {
-        val sampleRate = 24_000
-        val durationSec = 1.6
-        val numSamples = (sampleRate * durationSec).toInt()
-        val samples = ShortArray(numSamples)
-        val fundamental = 432.0
-        val overtone = 648.0
-        for (i in 0 until numSamples) {
-            val t = i.toDouble() / sampleRate
-            val attack = (t / 0.05).coerceAtMost(1.0)
-            val decay = exp(-2.4 * t)
-            val wave = 0.75 * sin(2.0 * PI * fundamental * t) + 0.25 * sin(2.0 * PI * overtone * t)
-            val value = (wave * attack * decay * 0.20 * Short.MAX_VALUE).toInt()
-            samples[i] = value.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
-        }
-        val track = AudioTrack.Builder()
+private suspend fun playGentleNightChime() {
+    val sampleRate = 24_000
+    val durationSec = 1.6
+    val numSamples = (sampleRate * durationSec).toInt()
+    val samples = ShortArray(numSamples)
+    val fundamental = 432.0
+    val overtone = 648.0
+    for (i in 0 until numSamples) {
+        val t = i.toDouble() / sampleRate
+        val attack = (t / 0.05).coerceAtMost(1.0)
+        val decay = exp(-2.4 * t)
+        val wave = 0.75 * sin(2.0 * PI * fundamental * t) + 0.25 * sin(2.0 * PI * overtone * t)
+        val value = (wave * attack * decay * 0.20 * Short.MAX_VALUE).toInt()
+        samples[i] = value.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+    }
+    var track: AudioTrack? = null
+    try {
+        track = AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
@@ -268,8 +276,16 @@ private fun playGentleNightChime() {
             .build()
         track.write(samples, 0, samples.size)
         track.play()
-        Thread.sleep((durationSec * 1000).toLong() + 100L)
-        track.release()
+        delay((durationSec * 1000).toLong() + 100L)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Throwable) {
+        // Silence audio failures
+    } finally {
+        runCatching {
+            track?.stop()
+            track?.release()
+        }
     }
 }
 
