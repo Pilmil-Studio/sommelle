@@ -10,7 +10,7 @@
     <string name="home_window_reason">Pozostanie na nogach do %1$s pogłębia Twój sen.</string>
     <string name="home_window_landmarks">Wyciszenie od %1$s · Ostatnia kawa lub herbata przed %2$s</string>
     <string name="home_window_week1">Pierwszy tydzień bywa najbardziej męczący: to normalne i przejściowe. Twoje okno wydłuży się, gdy sen się skonsoliduje.</string>
-    <string name="home_window_maintenance">Program 6 tygodni został ukończony: możesz przestać wypełniać dziennik lub korzystać z niego w razie potrzeby.</string>
+    <string name="home_window_maintenance">Tydzień obserwacji i 6 tygodni programu zostały ukończone: możesz przestać wypełniać dziennik lub korzystać z niego w razie potrzeby.</string>
     <string name="home_baseline_title">Tydzień obserwacji</string>
     <plurals name="home_baseline_text">
         <item quantity="one">Po prostu wypełniaj dziennik każdego ranka. Twój harmonogram snu zostanie obliczony jutro.</item>

@@ -6,7 +6,7 @@
   <img src="docs/marketing/out/fr/readme_banner.png" alt="Sommelle — L'insomnie, méthode TCC-I. Sans compte, hors ligne." width="100%">
 </p>
 
-Sommelle est une application libre (MPL-2.0) et hors ligne d'accompagnement de l'insomnie pour Android (portage KMP/iOS en cours). Elle propose un agenda du sommeil sans clavier et un ajustement hebdomadaire de la fenêtre de sommeil sur sept semaines, inspirés de la TCC-I.
+Sommelle est une application libre (MPL-2.0) et hors ligne d'accompagnement de l'insomnie pour Android (portage KMP/iOS en cours). Elle propose un agenda du sommeil sans clavier et un ajustement hebdomadaire de la fenêtre de sommeil (1 semaine d'observation suivie de 6 semaines de programme), inspirés de la TCC-I.
 
 Sommelle est un outil éducatif et d'auto-accompagnement. Ce n'est pas un dispositif médical et elle ne remplace pas un avis médical.
 

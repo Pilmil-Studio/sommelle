@@ -10,7 +10,7 @@
     <string name="home_window_reason">Bis %1$s wach zu bleiben, vertieft deinen Schlaf.</string>
     <string name="home_window_landmarks">Ruhige Abendzeit ab %1$s · Letzter Kaffee oder Tee vor %2$s</string>
     <string name="home_window_week1">Die erste Woche ist oft die anstrengendste: Das ist normal und vergeht. Dein Fenster verlängert sich, sobald der Schlaf gefestigt ist.</string>
-    <string name="home_window_maintenance">Das 6-Wochen-Programm ist abgeschlossen: Du kannst das tägliche Tagebuch beenden oder es bei Bedarf weiterführen.</string>
+    <string name="home_window_maintenance">Die 1-wöchige Beobachtung und das 6-wöchige Programm sind abgeschlossen: Du kannst das tägliche Tagebuch beenden oder es bei Bedarf weiterführen.</string>
     <string name="home_baseline_title">Eine Woche beobachten</string>
     <plurals name="home_baseline_text">
         <item quantity="one">Fülle einfach jeden Morgen dein Tagebuch aus. Dein Schlafplan wird morgen berechnet.</item>

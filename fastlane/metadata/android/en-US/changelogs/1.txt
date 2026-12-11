@@ -1,5 +1,5 @@
 Initial release of Sommelle:
-• Complete 6-week CBT-I insomnia protocol
+• Complete CBT-I insomnia protocol: 1 observation week followed by 6 weeks of program
 • Consensus Sleep Diary with fast stepper inputs
 • Educational transition buffer between observation and restriction
 • Ultra-low brightness night stimulus control screen

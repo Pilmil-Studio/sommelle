@@ -1,5 +1,5 @@
 Première version de Sommelle :
-• Protocole complet de TCC-I en 6 semaines
+• Protocole complet de TCC-I : 1 semaine d'observation suivie de 6 semaines de programme
 • Agenda du sommeil sans clavier inspiré du Consensus Sleep Diary
 • Sas de transition pédagogique entre observation et restriction
 • Écran de nuit à ultra-faible luminosité pour le contrôle du stimulus

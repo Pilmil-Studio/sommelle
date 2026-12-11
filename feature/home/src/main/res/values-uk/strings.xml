@@ -10,7 +10,7 @@
     <string name="home_window_reason">Не лягати спати до %1$s — саме це робить сон глибшим.</string>
     <string name="home_window_landmarks">Спокійний відпочинок з %1$s · Остання кава або чай до %2$s</string>
     <string name="home_window_week1">Перший тиждень часто найважчий: це нормально і тимчасово. Ваше вікно збільшуватиметься зі зміцненням сну.</string>
-    <string name="home_window_maintenance">6-тижневу програму завершено: ви можете припинити вести щоденник або повертатися до нього за потреби.</string>
+    <string name="home_window_maintenance">Тиждень спостереження та 6 тижнів програми завершено: ви можете припинити вести щоденник або повертатися до нього за потреби.</string>
     <string name="home_baseline_title">Один тиждень спостереження</string>
     <plurals name="home_baseline_text">
         <item quantity="one">Просто заповнюйте щоденник щоранку. Ваш розклад сну буде розраховано завтра.</item>

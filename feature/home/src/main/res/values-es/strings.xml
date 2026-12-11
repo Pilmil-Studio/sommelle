@@ -10,7 +10,7 @@
     <string name="home_window_reason">Permanecer despierto hasta las %1$s es lo que hace que el sueño sea más profundo.</string>
     <string name="home_window_landmarks">Desconexión tranquila desde las %1$s · Último café o té antes de las %2$s</string>
     <string name="home_window_week1">La primera semana suele ser la más cansada: es normal y temporal, tu ventana se ampliará a medida que el sueño se consolide.</string>
-    <string name="home_window_maintenance">El programa de 6 semanas ha concluido: puedes dejar de rellenar el diario a diario o seguir usándolo cuando lo necesites.</string>
+    <string name="home_window_maintenance">La semana de observación y las 6 semanas de programa han concluido: puedes dejar de rellenar el diario a diario o seguir usándolo cuando lo necesites.</string>
     <string name="home_baseline_title">Una semana para observar</string>
     <plurals name="home_baseline_text">
         <item quantity="one">Basta con rellenar el diario cada mañana. Tu horario de sueño se calculará mañana.</item>
