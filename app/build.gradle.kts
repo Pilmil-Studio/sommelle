@@ -1,3 +1,5 @@
+import java.util.Properties
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -6,17 +8,26 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Version de référence (version.properties) ; la CI la remplace à partir de l'étiquette.
+val versionProps = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
+
 android {
     namespace = "fr.sommelle"
     compileSdk = 36
+
+    // Pas de bloc de dépendances chiffré dans la signature de l'APK (illisible hors Google, refusé par F-Droid).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 
     defaultConfig {
         applicationId = "fr.sommelle"
         minSdk = 26
         targetSdk = 36
         // En publication, la CI fournit le numéro et le nom de version (étiquette v1.2.3).
-        versionCode = System.getenv("SOMMELLE_VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = System.getenv("SOMMELLE_VERSION_NAME")?.removePrefix("v") ?: "0.1.0"
+        versionCode = System.getenv("SOMMELLE_VERSION_CODE")?.toIntOrNull() ?: versionProps.getProperty("versionCode").toInt()
+        versionName = System.getenv("SOMMELLE_VERSION_NAME")?.removePrefix("v") ?: versionProps.getProperty("versionName")
         manifestPlaceholders["allowAutoBackup"] =
             providers.gradleProperty("pilmil.allowAutoBackup").getOrElse("false")
     }
