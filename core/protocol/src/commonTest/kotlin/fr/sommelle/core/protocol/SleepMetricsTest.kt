@@ -3,6 +3,7 @@ package fr.sommelle.core.protocol
 import fr.sommelle.core.model.*
 
 import kotlin.time.Duration
+import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -53,5 +54,32 @@ class SleepMetricsTest {
     @Test
     fun `periode vide`() {
         assertNull(PeriodSummary.of(emptyList()))
+    }
+
+    @Test
+    fun `une nuit traversant minuit se mesure sur les heures saisies`() {
+        // Coucher et extinction 23:30, latence 20 min, éveils 10 min, réveil 07:15, lever 07:30.
+        val m = NightMetrics.of(
+            entry(bed = "23:30", lightsOut = "23:30", latencyMin = 20, awakenings = 1, wasoMin = 10, finalWake = "07:15", outOfBed = "07:30"),
+        )
+        assertEquals(Duration.ofMinutes(480), m.timeInBed)
+        assertEquals(Duration.ofMinutes(435), m.totalSleepTime)
+        assertEquals(435.0 / 480.0, m.sleepEfficiency, 1e-9)
+    }
+
+    @Test
+    fun `un soir de changement d heure la duree reste celle des heures saisies`() {
+        // Contrat actuel : durées civiles, sans fuseau enregistré. À Paris, la même saisie 23:30 → 07:30
+        // représente 420 min écoulées le 29 mars 2026 et 540 min le 25 octobre 2026. Toute évolution est
+        // une décision à valider, à consigner dans docs/protocole.html (qui ne traite pas encore le sujet).
+        // Ce test ne fixe pas de fuseau : il ne détecte un passage à l'heure locale que sur une machine
+        // dont le fuseau change d'heure à ces dates (pas sur un runner en UTC).
+        listOf(LocalDate.of(2026, 3, 29), LocalDate.of(2026, 10, 25)).forEach { nightOf ->
+            val m = NightMetrics.of(
+                entry(nightOf = nightOf, bed = "23:30", lightsOut = "23:30", latencyMin = 20, awakenings = 1, wasoMin = 10, finalWake = "07:30", outOfBed = "07:30"),
+            )
+            assertEquals(Duration.ofMinutes(480), m.timeInBed)
+            assertEquals(Duration.ofMinutes(450), m.totalSleepTime)
+        }
     }
 }
