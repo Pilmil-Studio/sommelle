@@ -49,4 +49,10 @@
     <string name="diary_issue_order">Die Uhrzeiten sind nicht in der richtigen Reihenfolge. Bitte prüfe Bettzeit, Aufwachen und Aufstehen.</string>
     <string name="diary_issue_ok">Richtig</string>
     <string name="diary_go_faster">Schneller vorankommen</string>
+    <string name="diary_frieze_description">Nachtverlauf von %1$s bis %2$s</string>
+    <string name="diary_frieze_bed_handle">Regler Bettzeit, %1$s</string>
+    <string name="diary_frieze_wake_handle">Regler Aufwachen, %1$s</string>
+    <string name="diary_frieze_minus_15">15 Minuten früher</string>
+    <string name="diary_frieze_plus_15">15 Minuten später</string>
+    <string name="diary_frieze_hint">Ziehe die Regler, um Bettzeit oder Aufwachen anzupassen.</string>
 </resources>

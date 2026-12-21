@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 
 enum class DiaryMode { GUIDED, SUMMARY }
 
@@ -35,6 +36,7 @@ data class DiaryState(
 /** Actions de l'agenda, séparées du ViewModel pour afficher l'écran sans données réelles. */
 interface DiaryActions {
     fun shift(field: TimeField, minutes: Long)
+    fun setTime(field: TimeField, value: LocalTime)
     fun sleepOnset(minutes: Long)
     fun awakeningCount(count: Int)
     fun awakeMinutes(minutes: Long)
@@ -85,6 +87,7 @@ class DiaryViewModel(
     }
 
     override fun shift(field: TimeField, minutes: Long) = edit { it.shift(field, minutes) }
+    override fun setTime(field: TimeField, value: LocalTime) = edit { it.withTime(field, value) }
     override fun sleepOnset(minutes: Long) = edit { it.withSleepOnset(minutes) }
     override fun awakeningCount(count: Int) = edit { it.withAwakeningCount(count) }
     override fun awakeMinutes(minutes: Long) = edit { it.withAwakeMinutes(minutes) }

@@ -49,4 +49,10 @@
     <string name="diary_issue_order">Las horas no están en orden cronológico. Revisa acostarse, despertar y levantarse.</string>
     <string name="diary_issue_ok">Correcto</string>
     <string name="diary_go_faster">Ir más rápido</string>
+    <string name="diary_frieze_description">Línea de tiempo de la noche, de %1$s a %2$s</string>
+    <string name="diary_frieze_bed_handle">Control de acostarse, %1$s</string>
+    <string name="diary_frieze_wake_handle">Control de despertar, %1$s</string>
+    <string name="diary_frieze_minus_15">15 minutos antes</string>
+    <string name="diary_frieze_plus_15">15 minutos después</string>
+    <string name="diary_frieze_hint">Desliza los controles para ajustar la hora de acostarse o despertar.</string>
 </resources>
