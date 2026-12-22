@@ -82,4 +82,44 @@ class DiaryDraftTest {
         assertEquals(listOf(tuesday.minusDays(1)), nightsToFill(tuesday, setOf(tuesday)))
         assertEquals(emptyList(), nightsToFill(tuesday, setOf(tuesday, tuesday.minusDays(1))))
     }
+
+    @Test
+    fun `une nuit de 23 h 30 a 7 h 30 traverse minuit puis le reveil se corrige et se relit`() {
+        val night = draft
+            .withTime(TimeField.BED_TIME, LocalTime.of(23, 30))
+            .withTime(TimeField.FINAL_WAKE, LocalTime.of(7, 30))
+        val entry = night.toEntry()
+        assertEquals(tuesday.minusDays(1).atTime(23, 30), entry.bedTime)
+        assertEquals(tuesday.atTime(7, 30), entry.finalWakeTime)
+        assertEquals(tuesday.atTime(7, 30), entry.outOfBedTime)
+
+        val corrected = night.shift(TimeField.FINAL_WAKE, -15)
+        assertEquals(LocalTime.of(7, 15), corrected.finalWake)
+        assertEquals(LocalTime.of(7, 30), corrected.outOfBed)
+        assertTrue(corrected.isSavable)
+
+        val reopened = DiaryDraft.decode(tuesday, corrected.encode())
+        assertEquals(corrected, reopened)
+        assertEquals(tuesday.atTime(7, 15), reopened?.toEntry()?.finalWakeTime)
+    }
+
+    @Test
+    fun `midi separe la veille du jour de la nuit`() {
+        val beforeNoon = draft.copy(finalWake = LocalTime.of(11, 45), outOfBed = LocalTime.of(11, 59))
+        assertEquals(tuesday.atTime(11, 59), beforeNoon.toEntry().outOfBedTime)
+
+        val atNoon = draft.copy(bedTime = LocalTime.of(12, 0), lightsOut = LocalTime.of(12, 0))
+        assertEquals(tuesday.minusDays(1).atTime(12, 0), atNoon.toEntry().bedTime)
+    }
+
+    @Test
+    fun `les nuits de changement d heure se datent comme les autres`() {
+        listOf(LocalDate.of(2026, 3, 29), LocalDate.of(2026, 10, 25)).forEach { nightOf ->
+            val night = DiaryDraft.prefilled(nightOf, previous = null)
+            val entry = night.toEntry()
+            assertEquals(nightOf.minusDays(1), entry.bedTime.toLocalDate())
+            assertEquals(nightOf, entry.finalWakeTime.toLocalDate())
+            assertTrue(night.isSavable)
+        }
+    }
 }
