@@ -194,6 +194,54 @@ class DiaryViewModelTest {
     }
 
     @Test
+    fun `setTime ajuste le coucher et le reveil en gardant l ordre et le brouillon`() = runTest {
+        val today = LocalDate.of(2026, 10, 21)
+        val dao = FakeDiaryDao()
+        val repo = SommelleRepository(dao, object : kotlinx.datetime.Clock {
+            override fun now() = today.atTime(9, 0).toInstant(kotlinx.datetime.TimeZone.currentSystemDefault())
+        })
+        val store = MemoryStore()
+        val vm = DiaryViewModel(repo, today, store)
+        vm.state.filterNotNull().first()
+
+        vm.setTime(TimeField.BED_TIME, kotlinx.datetime.LocalTime.of(23, 30))
+        vm.setTime(TimeField.FINAL_WAKE, kotlinx.datetime.LocalTime.of(7, 30))
+
+        val s = vm.state.value
+        assertNotNull(s)
+        assertEquals(kotlinx.datetime.LocalTime.of(23, 30), s.draft.bedTime)
+        assertEquals(kotlinx.datetime.LocalTime.of(23, 30), s.draft.lightsOut)
+        assertEquals(kotlinx.datetime.LocalTime.of(7, 30), s.draft.finalWake)
+        assertEquals(kotlinx.datetime.LocalTime.of(7, 30), s.draft.outOfBed)
+
+        val reloaded = DiaryViewModel(repo, today, store).state.filterNotNull().first()
+        assertEquals(kotlinx.datetime.LocalTime.of(23, 30), reloaded.draft.bedTime)
+        assertEquals(kotlinx.datetime.LocalTime.of(7, 30), reloaded.draft.finalWake)
+    }
+
+    @Test
+    fun `setTime accepte un coucher apres minuit et un reveil ramene sans decaler le lever`() = runTest {
+        val today = LocalDate.of(2026, 10, 22)
+        val dao = FakeDiaryDao()
+        val repo = SommelleRepository(dao, object : kotlinx.datetime.Clock {
+            override fun now() = today.atTime(9, 0).toInstant(kotlinx.datetime.TimeZone.currentSystemDefault())
+        })
+        val vm = DiaryViewModel(repo, today, MemoryStore())
+        vm.state.filterNotNull().first()
+
+        // Coucher après minuit, puis réveil ramené à 6 h 30 alors que le lever initial est à 7 h 00.
+        vm.setTime(TimeField.BED_TIME, kotlinx.datetime.LocalTime.of(0, 30))
+        vm.setTime(TimeField.FINAL_WAKE, kotlinx.datetime.LocalTime.of(6, 30))
+
+        val s = vm.state.value
+        assertNotNull(s)
+        assertEquals(kotlinx.datetime.LocalTime.of(0, 30), s.draft.bedTime)
+        assertEquals(kotlinx.datetime.LocalTime.of(0, 30), s.draft.lightsOut)
+        assertEquals(kotlinx.datetime.LocalTime.of(6, 30), s.draft.finalWake)
+        assertEquals(kotlinx.datetime.LocalTime.of(7, 0), s.draft.outOfBed)
+    }
+
+    @Test
     fun `une nuit traversant minuit se corrige puis se rouvre dans le resume`() = runTest {
         val today = LocalDate.of(2026, 10, 20)
         val dao = FakeDiaryDao()
