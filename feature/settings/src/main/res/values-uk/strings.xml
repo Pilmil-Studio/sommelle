@@ -16,7 +16,7 @@
     <string name="settings_data_hint">Усі дані залишаються на телефоні. Нічого нікуди не передається.</string>
     <string name="settings_import_csv">Імпортувати щоденник із CSV</string>
     <string name="settings_import_result">Імпортовано ночей: %1$d.</string>
-    <string name="settings_privacy_url">https://pilmil-studio.github.io/sommelle/confidentialite.html</string>
+    <string name="settings_privacy_url">https://sommelle.pilmil.org/confidentialite.html</string>
     <string name="settings_privacy">Політика конфіденційності</string>
     <string name="settings_erase">Видалити всі мої дані</string>
     <string name="settings_erase_title">Видалити всі дані?</string>
@@ -34,12 +34,6 @@
     <string name="settings_version" translatable="false">Sommelle %1$s</string>
     <string name="settings_commitment">100% офлайн • Без трекерів, без облікового запису • Відкритий вихідний код</string>
     <string name="settings_source">Вихідний код</string>
-    <string name="settings_suite_title">У тому ж дусі</string>
-    <string name="settings_suite_subtitle">Вільні, на 100% офлайн-програми, що поважають ваше здоров\'я та увагу.</string>
-    <string name="settings_app_respire_name">Respire</string>
-    <string name="settings_app_respire_desc">Дихальна пауза та захист від думскролінгу, вільна та офлайн</string>
-    <string name="settings_app_lunaison_name">Lunaison</string>
-    <string name="settings_app_lunaison_desc">Відстеження менструального циклу та гормональне здоров\'я, вільна та офлайн</string>
     <string name="settings_replay_intro">Переглянути вступ ще раз</string>
     <string name="settings_legal_title">Pilmil Studio · Правова інформація</string>
     <string name="settings_backup_export">Зашифрована копія (.pilmil)</string>

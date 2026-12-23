@@ -12,8 +12,8 @@ Categories:
   - Sports & Health
 License: MPL-2.0
 AuthorName: Pilmil Studio
-AuthorEmail: pilmil.studio@proton.me
-WebSite: https://pilmil-studio.github.io/sommelle/
+AuthorEmail: contact@pilmil.org
+WebSite: https://sommelle.pilmil.org/
 SourceCode: https://github.com/Pilmil-Studio/sommelle
 IssueTracker: https://github.com/Pilmil-Studio/sommelle/issues
 Changelog: https://github.com/Pilmil-Studio/sommelle/releases
@@ -42,5 +42,5 @@ CurrentVersionCode: 10200
 
 ## 2. Pages dédiées aux professionnels de santé
 
-- **Sommelle** : `https://pilmil-studio.github.io/sommelle/professionnels.html` (et `/en/professionals.html`) avec fiche PDF à imprimer (`fiche-prescripteurs.pdf`).
-- **Lunaison** : `https://pilmil-studio.github.io/lunaison/professionnels.html` (et `/en/professionals.html`).
+- **Sommelle** : `https://sommelle.pilmil.org/professionnels.html` (et `/en/professionals.html`) avec fiche PDF à imprimer (`fiche-prescripteurs.pdf`).
+- **Lunaison** : `https://lunaison.pilmil.org/professionnels.html` (et `/en/professionals.html`).

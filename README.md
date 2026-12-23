@@ -11,9 +11,9 @@ Sommelle est une application libre (MPL-2.0) et hors ligne d'accompagnement de l
 Sommelle est un outil éducatif et d'auto-accompagnement. Ce n'est pas un dispositif médical et elle ne remplace pas un avis médical.
 
 - **Documentation complète (EN) :** [README.en.md](README.en.md)
-- **Site :** https://pilmil-studio.github.io/sommelle/
+- **Site :** https://sommelle.pilmil.org/
 - **Téléchargement :** [Dernier APK](https://github.com/Pilmil-Studio/sommelle/releases/latest)
-- **Sources et protocole :** [Pourquoi Sommelle](https://pilmil-studio.github.io/sommelle/pourquoi.html) · [Protocole scientifique](https://pilmil-studio.github.io/sommelle/protocole.html)
+- **Sources et protocole :** [Pourquoi Sommelle](https://sommelle.pilmil.org/pourquoi.html) · [Protocole scientifique](https://sommelle.pilmil.org/protocole.html)
 - **Compilation :** `./gradlew :app:assembleDebug`
 
 Application gratuite, 100 % hors ligne (aucune permission réseau), sans compte, sans publicité ni traceur, disponible en 6 langues (`fr`, `en`, `es`, `de`, `pl`, `uk`).

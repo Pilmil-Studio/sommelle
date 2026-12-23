@@ -102,11 +102,8 @@ fun PilmilLegalBlock(modifier: Modifier = Modifier) {
             }
         }
         Text(
-            text = "Éditeur : Pilmil Studio (France).\n" +
-                "Confidentialité : 100 % hors-ligne, aucune permission réseau, aucun traceur, aucun compte.\n" +
-                "Licence : logiciel libre sous licence MPL-2.0.\n" +
-                "Contact : pilmil.studio@proton.me · https://pilmil-studio.github.io\n\n" +
-                "Un besoin d'outil hors-ligne sans pub ni suivi ? Écrivez-nous à pilmil.studio@proton.me.",
+            text = "Éditeur : Pilmil Studio (France), logiciel libre sous licence MPL-2.0.\n" +
+                "Contact : contact@pilmil.org · pilmil.org",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
