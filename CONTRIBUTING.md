@@ -21,7 +21,7 @@ Chaque envoi sur `main` et chaque pull request lancent le workflow **CI** :
 1. vérification du wrapper Gradle ;
 2. tests unitaires ;
 3. analyse Android ;
-4. construction de l'APK de développement, téléchargeable dans l'onglet Actions (artefact `sommelle-debug`, conservé 14 jours).
+4. construction de l'APK de développement, téléchargeable dans l'onglet Actions (artefact `sommelle-debug`, conservé 3 jours).
 
 En cas d'échec, les rapports de tests et d'analyse sont joints à l'exécution (artefact `rapports`), et les erreurs apparaissent en annotations.
 
