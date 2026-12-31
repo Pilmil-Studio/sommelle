@@ -7,7 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -49,8 +50,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.BackPill
+import fr.sommelle.core.designsystem.FlatSection
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
+import fr.sommelle.core.designsystem.SectionLabel
 import fr.sommelle.core.designsystem.SommelleButton
 import fr.sommelle.core.designsystem.SommelleButtonStyle
 import fr.sommelle.core.designsystem.SommelleIcons
@@ -93,23 +96,30 @@ class ModulesViewModel(private val repository: SommelleRepository) : ViewModel()
 }
 
 @Composable
-fun ModulesScreen(repository: SommelleRepository, onOpen: (CognitiveModule) -> Unit) {
+fun ModulesScreen(repository: SommelleRepository, onOpen: (CognitiveModule) -> Unit, onOpenReframe: () -> Unit = {}) {
     val viewModel: ModulesViewModel = viewModel { ModulesViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val s = state ?: return
-    ModulesContent(s, onOpen)
+    ModulesContent(s, onOpen, onOpenReframe)
 }
 
 /** Liste des exercices sans état ni dépendance : affichée telle quelle dans les captures. */
 @Composable
-fun ModulesContent(state: ModulesState, onOpen: (CognitiveModule) -> Unit) {
+fun ModulesContent(state: ModulesState, onOpen: (CognitiveModule) -> Unit, onOpenReframe: () -> Unit = {}) {
     ScreenScaffold {
         ScreenTitle(stringResource(R.string.cog_title))
         if (!state.inProgram) {
             Text(stringResource(R.string.cog_out_of_scope), style = MaterialTheme.typography.bodyLarge)
             return@ScreenScaffold
         }
-        Text(stringResource(R.string.cog_intro), style = MaterialTheme.typography.bodyLarge)
+        FlatSection(label = stringResource(R.string.reframe_entry_label)) {
+            Text(stringResource(R.string.reframe_entry_summary), style = MaterialTheme.typography.bodyMedium)
+            SommelleButton(
+                text = stringResource(R.string.cog_open),
+                onClick = onOpenReframe,
+                style = SommelleButtonStyle.Outlined,
+            )
+        }
         if (state.available.isEmpty()) {
             Text(stringResource(R.string.cog_locked_all), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -135,50 +145,47 @@ private fun SleepHabitsCard() {
         mutableStateOf(initial)
     }
 
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                stringResource(R.string.cog_habits_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                stringResource(R.string.cog_habits_subtitle),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            habits.forEachIndexed { index, habit ->
-                val checked = index in selected
-                Surface(
-                    shape = MaterialTheme.shapes.medium,
-                    color = if (checked) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .toggleable(value = checked, role = Role.Checkbox) {
-                                val next = if (checked) selected - index else selected + index
-                                selected = next
-                                prefs?.edit()?.putBoolean("habit_$index", !checked)?.apply()
-                            }
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (checked) {
-                            Icon(
-                                Icons.Filled.Check,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.size(20.dp),
-                            )
-                            Spacer(Modifier.width(10.dp))
+    FlatSection(label = stringResource(R.string.cog_habits_title)) {
+        Text(
+            stringResource(R.string.cog_habits_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        habits.forEachIndexed { index, habit ->
+            val checked = index in selected
+            Surface(
+                shape = RoundedCornerShape(4.dp),
+                color = if (checked) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, if (checked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+                shadowElevation = 0.dp,
+                tonalElevation = 0.dp,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .toggleable(value = checked, role = Role.Checkbox) {
+                            val next = if (checked) selected - index else selected + index
+                            selected = next
+                            prefs?.edit()?.putBoolean("habit_$index", !checked)?.apply()
                         }
-                        Text(
-                            habit,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = if (checked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (checked) {
+                        Icon(
+                            Icons.Filled.Check,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(20.dp),
                         )
+                        Spacer(Modifier.width(10.dp))
                     }
+                    Text(
+                        habit,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (checked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                    )
                 }
             }
         }
@@ -188,54 +195,53 @@ private fun SleepHabitsCard() {
 @Composable
 private fun ModuleRow(module: CognitiveModule, done: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = colors.surface,
-        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-        shadowElevation = 1.dp,
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 72.dp)
+                .heightIn(min = 68.dp)
                 .clickable(onClick = onClick)
                 .semantics { role = Role.Button }
-                .padding(horizontal = 18.dp, vertical = 16.dp),
+                .padding(vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                shape = CircleShape,
-                color = colors.secondary.copy(alpha = 0.16f),
-                modifier = Modifier.size(44.dp),
+                shape = RoundedCornerShape(4.dp),
+                color = colors.primaryContainer,
+                shadowElevation = 0.dp,
+                tonalElevation = 0.dp,
+                modifier = Modifier.size(40.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = module.icon(),
                         contentDescription = null,
-                        tint = colors.primary,
-                        modifier = Modifier.size(22.dp),
+                        tint = colors.onPrimaryContainer,
+                        modifier = Modifier.size(20.dp),
                     )
                 }
             }
             Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(module.title()), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(module.summary()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(module.summary()), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 if (done) {
-                    Text(
-                        stringResource(R.string.cog_done),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
+                    SectionLabel(stringResource(R.string.cog_done))
                 }
             }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = colors.primary)
         }
     }
 }
 
 @Composable
-fun ModuleScreen(repository: SommelleRepository, module: CognitiveModule, onBack: () -> Unit) {
+fun ModuleScreen(
+    repository: SommelleRepository,
+    module: CognitiveModule,
+    onBack: () -> Unit,
+    onOpenReframe: () -> Unit = {},
+) {
     val viewModel: ModulesViewModel = viewModel { ModulesViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -297,6 +303,7 @@ fun ModuleScreen(repository: SommelleRepository, module: CognitiveModule, onBack
             // Seulement l'inquiétude : les habitudes cochées sont dans le même fichier et doivent rester.
             prefs.edit().apply { EveningNotepad.WORRY_KEYS.forEach { remove(it) } }.apply()
         },
+        onOpenReframe = onOpenReframe,
     )
 }
 
@@ -316,6 +323,7 @@ fun ModuleContent(
     worryPutAway: Boolean = false,
     onPutAwayChange: (Boolean) -> Unit = {},
     onClearWorry: () -> Unit = {},
+    onOpenReframe: () -> Unit = {},
 ) {
     val steps = stringArrayResource(module.steps())
     ScreenScaffold(
@@ -339,16 +347,8 @@ fun ModuleContent(
         )
 
         steps.forEachIndexed { index, step ->
-            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        stringResource(R.string.cog_step, index + 1, steps.size),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Text(step, style = MaterialTheme.typography.bodyLarge)
-                }
+            FlatSection(label = stringResource(R.string.cog_step, index + 1, steps.size)) {
+                Text(step, style = MaterialTheme.typography.bodyLarge)
             }
         }
 
@@ -363,6 +363,16 @@ fun ModuleContent(
                 onClear = onClearWorry,
             )
         }
+        if (module == CognitiveModule.BELIEFS || module == CognitiveModule.DECATASTROPHIZING) {
+            FlatSection(label = stringResource(R.string.reframe_entry_label)) {
+                Text(stringResource(R.string.reframe_entry_summary), style = MaterialTheme.typography.bodyMedium)
+                SommelleButton(
+                    text = stringResource(R.string.cog_open),
+                    onClick = onOpenReframe,
+                    style = SommelleButtonStyle.Outlined,
+                )
+            }
+        }
     }
 }
 
@@ -376,47 +386,42 @@ private fun WorryNotepadCard(
     onPutAwayChange: (Boolean) -> Unit,
     onClear: () -> Unit,
 ) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                stringResource(R.string.cog_worry_card_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
+    FlatSection(label = stringResource(R.string.cog_worry_card_title)) {
+        if (putAway) {
+            Text(stringResource(R.string.cog_worry_stored), style = MaterialTheme.typography.bodyMedium)
+            SommelleButton(
+                text = stringResource(R.string.cog_worry_reopen),
+                onClick = { onPutAwayChange(false) },
+                style = SommelleButtonStyle.Quiet,
             )
-            if (putAway) {
-                Text(stringResource(R.string.cog_worry_stored), style = MaterialTheme.typography.bodyMedium)
+        } else {
+            OutlinedTextField(
+                value = worryText,
+                onValueChange = onWorryChange,
+                label = { Text(stringResource(R.string.cog_worry_field_label)) },
+                shape = RoundedCornerShape(4.dp),
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 2,
+            )
+            OutlinedTextField(
+                value = actionText,
+                onValueChange = onActionChange,
+                label = { Text(stringResource(R.string.cog_worry_action_label)) },
+                shape = RoundedCornerShape(4.dp),
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 1,
+            )
+            SommelleButton(
+                text = stringResource(R.string.cog_worry_put_away),
+                onClick = { onPutAwayChange(true) },
+                style = SommelleButtonStyle.Outlined,
+            )
+            if (worryText.isNotBlank() || actionText.isNotBlank()) {
                 SommelleButton(
-                    text = stringResource(R.string.cog_worry_reopen),
-                    onClick = { onPutAwayChange(false) },
+                    text = stringResource(R.string.cog_worry_clear),
+                    onClick = onClear,
                     style = SommelleButtonStyle.Quiet,
                 )
-            } else {
-                OutlinedTextField(
-                    value = worryText,
-                    onValueChange = onWorryChange,
-                    label = { Text(stringResource(R.string.cog_worry_field_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 2,
-                )
-                OutlinedTextField(
-                    value = actionText,
-                    onValueChange = onActionChange,
-                    label = { Text(stringResource(R.string.cog_worry_action_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 1,
-                )
-                SommelleButton(
-                    text = stringResource(R.string.cog_worry_put_away),
-                    onClick = { onPutAwayChange(true) },
-                    style = SommelleButtonStyle.Outlined,
-                )
-                if (worryText.isNotBlank() || actionText.isNotBlank()) {
-                    SommelleButton(
-                        text = stringResource(R.string.cog_worry_clear),
-                        onClick = onClear,
-                        style = SommelleButtonStyle.Quiet,
-                    )
-                }
             }
         }
     }

@@ -36,6 +36,7 @@ import fr.sommelle.core.designsystem.SommelleIcons
 import fr.sommelle.core.presentation.AppLinks
 import fr.sommelle.core.presentation.CognitiveModule
 import fr.sommelle.feature.cognitive.ModuleScreen
+import fr.sommelle.feature.cognitive.ThoughtReframingScreen
 import fr.sommelle.feature.cognitive.ModulesScreen
 import fr.sommelle.feature.diary.DiaryScreen
 import fr.sommelle.feature.export.ExportScreen
@@ -58,6 +59,7 @@ private object Routes {
     const val DIARY = "diary/{nightOf}"
     const val EXERCISES = "exercises"
     const val EXERCISE = "exercise/{module}"
+    const val REFRAME = "reframe"
     const val SETTINGS = "settings"
     const val REPORT = "report"
     const val INTRO = "intro"
@@ -114,6 +116,13 @@ fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHand
                     onFillNight = { navController.navigate(Routes.diary(it)) },
                     onChooseWakeTime = { navController.navigate(Routes.WAKE_TIME) },
                     onCantSleep = { navController.navigate(Routes.NIGHT) },
+                    onOpenWeek = {
+                        navController.navigate(Routes.WEEK) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
                 )
             }
             composable(Routes.WEEK) {
@@ -123,14 +132,28 @@ fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHand
                 )
             }
             composable(Routes.EXERCISES) {
-                ModulesScreen(repository, onOpen = { navController.navigate(Routes.exercise(it)) })
+                ModulesScreen(
+                    repository = repository,
+                    onOpen = { navController.navigate(Routes.exercise(it)) },
+                    onOpenReframe = { navController.navigate(Routes.REFRAME) },
+                )
             }
             composable(
                 route = Routes.EXERCISE,
                 arguments = listOf(navArgument("module") { type = NavType.StringType }),
             ) { entry ->
                 val module = CognitiveModule.entries.firstOrNull { it.name == entry.arguments?.getString("module") }
-                if (module != null) ModuleScreen(repository, module, onBack = { navController.popBackStack() })
+                if (module != null) {
+                    ModuleScreen(
+                        repository = repository,
+                        module = module,
+                        onBack = { navController.popBackStack() },
+                        onOpenReframe = { navController.navigate(Routes.REFRAME) },
+                    )
+                }
+            }
+            composable(Routes.REFRAME) {
+                ThoughtReframingScreen(repository = repository, onBack = { navController.popBackStack() })
             }
             composable(Routes.SETTINGS) {
                 SettingsScreen(

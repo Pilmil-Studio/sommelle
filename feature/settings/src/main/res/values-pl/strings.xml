@@ -25,9 +25,11 @@
     <string name="settings_erase_cancel">Anuluj</string>
     <string name="settings_help">Jeśli przeżywasz trudny okres, możesz bezpłatnie skorzystać z telefonu zaufania.</string>
     <string name="settings_call_3114">Zadzwoń pod 116 123 (Polska)</string>
-    <string name="settings_contact">Napisz do nas</string>
-    <string name="settings_contact_hint">Masz pytanie o aplikację, problem lub sugestię? Napisz do nas. W sprawach zdrowotnych skonsultuj się z lekarzem. Wysłanie wiadomości jest dobrowolne. Dziennik nie jest dołączany. Nie podawaj danych dotyczących zdrowia.</string>
-    <string name="settings_contact_button">Wyślij e-mail</string>
+    <string name="settings_contact">Dobrowolna opinia</string>
+    <string name="settings_contact_hint">Opcjonalna wiadomość o aplikacji, problemie lub propozycji. Dane o śnie nie są wypełniane ani załączane i nie ma telemetrii. Nie podawaj danych zdrowotnych; w sprawach zdrowia skonsultuj się z lekarzem.</string>
+    <string name="settings_contact_button">Napisz</string>
+    <string name="settings_feedback_subject">Sommelle - Dobrowolna opinia</string>
+    <string name="settings_backup_policy">Brak kopii w chmurze Google (wyłączona w manifeście). Bezpośredni transfer między telefonami (Android 12+) pozostaje opcjonalny podczas konfiguracji. Plik .pilmil jest szyfrowany lokalnie (AES-256-GCM): przechowuj hasło osobno. Eksport CSV nie jest szyfrowany.</string>
     <string name="settings_on">Włączone</string>
     <string name="settings_off">Wyłączone</string>
     <string name="settings_about">O aplikacji i podejściu</string>
@@ -42,7 +44,7 @@
     <string name="backup_password_confirm">Potwierdź</string>
     <string name="backup_cancel">Anuluj</string>
     <string name="backup_export_title">Szyfrowana kopia</string>
-    <string name="backup_export_text">To hasło zaszyfruje wszystkie Twoje dane: dziennik, program, okna snu, podsumowania tygodni, przypomnienia i ukończone ćwiczenia. Zachowaj je: bez niego nic nie da się odzyskać.</string>
+    <string name="backup_export_text">To hasło (fraza) zaszyfruje lokalnie (AES-256-GCM) wszystkie Twoje dane: dziennik, program, okna snu, podsumowania, przypomnienia, ukończone ćwiczenia i motyw nocny. Przechowuj je oddzielnie od pliku .pilmil: bez niego nic nie da się odzyskać.</string>
     <string name="backup_export_confirm">Eksportuj</string>
     <string name="backup_saved">Szyfrowana kopia zapisana.</string>
     <string name="backup_save_failed">Nie udało się zapisać kopii.</string>

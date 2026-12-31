@@ -22,6 +22,8 @@ import fr.sommelle.core.protocol.ProtocolConfig
 import fr.sommelle.core.protocol.RestrictionProfile
 import fr.sommelle.core.protocol.ScreeningEvaluator
 import fr.sommelle.core.protocol.SleepWindowCalculator
+import fr.sommelle.core.protocol.WindowChange
+import fr.sommelle.core.protocol.WindowDecision
 import fr.sommelle.core.model.DiaryEntry
 import fr.sommelle.core.model.ScreeningAnswers
 import fr.sommelle.core.model.ScreeningResult
@@ -153,10 +155,11 @@ class SommelleRepository(
     }
 
     /**
-     * Enregistre les fenêtres dues (initiale et ajustements hebdomadaires, y compris en rattrapage
-     * après plusieurs semaines sans ouvrir l'appli), puis renvoie l'étape en cours.
+     * Enregistre les fenêtres dues (fenêtre initiale et, si [autoApplyWeekly] vaut true, ajustements
+     * hebdomadaires), puis renvoie l'étape en cours. Les écrans passent false afin d'exiger une
+     * validation manuelle explicite de toute nouvelle fenêtre hebdomadaire.
      */
-    suspend fun synchronize(): WindowStep? {
+    suspend fun synchronize(autoApplyWeekly: Boolean = true): WindowStep? {
         val program = dao.programOnce() ?: return null
         val screening = evaluator.evaluate(program.answers())
         repeat(MAX_CATCH_UP_WEEKS) {
@@ -171,20 +174,35 @@ class SommelleRepository(
             )
             when (step) {
                 is WindowStep.NewInitialWindow -> dao.upsertWindow(step.window.toEntity(change = null))
-                is WindowStep.NewWeeklyDecision -> dao.upsertWindow(step.decision.window.toEntity(step.decision.change))
+                is WindowStep.NewWeeklyDecision -> if (autoApplyWeekly) {
+                    dao.upsertWindow(step.decision.window.toEntity(step.decision.change))
+                } else {
+                    return step
+                }
                 else -> return step
             }
         }
         return null
     }
 
+    /** Valide manuellement la fenêtre hebdomadaire proposée par le moteur. */
+    suspend fun confirmWeeklyWindow(decision: WindowDecision) {
+        dao.upsertWindow(decision.window.toEntity(decision.change))
+    }
+
+    /** Maintient manuellement la fenêtre actuelle pour la nouvelle semaine (sans appliquer la proposition). */
+    suspend fun keepCurrentWindowForWeek(current: SleepWindow, effectiveFrom: LocalDate) {
+        val kept = current.copy(effectiveFrom = effectiveFrom)
+        dao.upsertWindow(kept.toEntity(WindowChange.UNCHANGED_IN_TARGET_RANGE))
+    }
+
     /**
-     * Enregistre la réponse à la question hebdomadaire sur la somnolence, puis calcule le bilan en attente :
+     * Enregistre la réponse à la question hebdomadaire sur la somnolence, puis calcule l'étape en attente :
      * avec « oui », la fenêtre n'est pas réduite cette semaine-là.
      */
-    suspend fun answerSleepinessCheck(reviewDate: LocalDate, sleepinessReported: Boolean) {
+    suspend fun answerSleepinessCheck(reviewDate: LocalDate, sleepinessReported: Boolean, autoApplyWeekly: Boolean = true) {
         dao.upsertWeeklyCheck(WeeklyCheckEntity(reviewDate, sleepinessReported))
-        synchronize()
+        synchronize(autoApplyWeekly = autoApplyWeekly)
     }
 
     // Réglages des rappels

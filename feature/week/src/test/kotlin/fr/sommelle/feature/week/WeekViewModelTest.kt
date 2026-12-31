@@ -116,6 +116,28 @@ class WeekViewModelTest {
 
         job.cancel()
     }
+
+    @Test
+    fun `expose la proposition manuelle et les 7 nuits justificatives`() = runTest {
+        val start = LocalDate.of(2026, 10, 1)
+        val today = start.plusDays(14)
+        val dao = FakeWeekDao()
+        dao.upsertProgram(ScreeningAnswers(ageBand = AgeBand.FROM_25_TO_44).toEntity(start, LocalTime.of(7, 0)))
+        (0L..13L).forEach { dao.upsertEntry(entry(start.plusDays(it)).toEntity()) }
+        dao.upsertWindow(SleepWindowEntity(start.plusDays(7), LocalTime.of(23, 30), LocalTime.of(7, 0), 450L, 2, null))
+        dao.upsertWeeklyCheck(WeeklyCheckEntity(start.plusDays(14), sleepinessReported = false))
+
+        val vm = WeekViewModel(SommelleRepository(dao, clockAt(today)))
+        val job = backgroundScope.launch(testDispatcher) { vm.state.collect {} }
+
+        val state = vm.state.filterNotNull().first()
+        assertNotNull(state.pendingProposal)
+        assertEquals(7, state.motivatingNights.size)
+        assertNotNull(state.insights)
+        assertTrue(state.insights!!.hasEnoughDataForFactors)
+
+        job.cancel()
+    }
 }
 
 private class FakeWeekDao : SommelleDao {

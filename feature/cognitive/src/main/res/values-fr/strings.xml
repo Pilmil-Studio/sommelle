@@ -86,4 +86,37 @@
         <item>Le ventre et le dos : rentrez le ventre et redressez le dos, puis relâchez en respirant lentement.</item>
         <item>Les jambes et les pieds : tendez les jambes et pointez les pieds, puis relâchez. Restez quelques instants dans cette détente.</item>
     </string-array>
+
+    <!-- Restructuration cognitive guidée -->
+    <string name="reframe_entry_label">Recadrage cognitif</string>
+    <string name="reframe_entry_summary">Prendre du recul sur une pensée anxieuse liée au sommeil, en local et en quatre étapes.</string>
+    <string name="reframe_title">Recadrer une pensée</string>
+    <string name="reframe_next">Suivant</string>
+    <string name="reframe_prev">Précédent</string>
+    <string name="reframe_save">Enregistrer</string>
+    <string name="reframe_saved">Enregistré sur ce téléphone.</string>
+    <string name="reframe_step_1_label">Étape 1 · Pensée automatique</string>
+    <string name="reframe_step_1_prompt">Quelle pensée vous tend ce soir ?</string>
+    <string name="reframe_examples_label">Exemples fréquents</string>
+    <string-array name="reframe_examples">
+        <item>Si je ne dors pas maintenant, ma journée de demain est fichue.</item>
+        <item>Je n\'ai plus aucun contrôle sur mon sommeil.</item>
+        <item>Une mauvaise nuit annonce une mauvaise semaine.</item>
+    </string-array>
+    <string name="reframe_step_2_label">Étape 2 · Piège de pensée (optionnel)</string>
+    <string name="reframe_step_2_prompt">Choisissez le biais qui correspond le mieux, ou passez.</string>
+    <string name="reframe_dist_catastrophizing">Imaginer le pire</string>
+    <string name="reframe_dist_all_or_nothing">Tout ou rien</string>
+    <string name="reframe_dist_fortune_telling">Prédire le lendemain</string>
+    <string name="reframe_dist_loss_of_control">Sentiment d\'impuissance</string>
+    <string name="reframe_dist_overgeneralization">Généralisation</string>
+    <string name="reframe_step_3_label">Étape 3 · Faits</string>
+    <string name="reframe_step_3_prompt">Que s\'est-il réellement passé après une mauvaise nuit ?</string>
+    <string name="reframe_step_4_label">Étape 4 · Pensée nuancée</string>
+    <string name="reframe_step_4_prompt">Formulez une pensée plus réaliste et apaisée.</string>
+    <string name="reframe_history_title">Notes locales</string>
+    <string name="reframe_clear">Effacer</string>
+    <string name="reframe_clear_title">Effacer les fiches ?</string>
+    <string name="reframe_clear_text">Toutes les fiches de recadrage seront supprimées de ce téléphone.</string>
+    <string name="reframe_cancel">Annuler</string>
 </resources>

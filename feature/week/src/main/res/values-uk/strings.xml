@@ -43,4 +43,26 @@
     <string name="week_summary_mid">Цього тижня ви проспали більшу частину часу, проведеного в ліжку (%1$s).</string>
     <string name="week_summary_low">Цього тижня ви проспали лише частину часу, проведеного в ліжку (%1$s).</string>
     <string name="week_variability">Сон сильно змінюється від ночі до ночі, і це нормально: важить лише тенденція за тиждень.</string>
+    <string name="week_proposal_title">Пропонована зміна</string>
+    <string name="week_proposal_increase">Пропозиція: подовжити на 15 хв</string>
+    <string name="week_proposal_decrease">Пропозиція: скоротити на 15 хв</string>
+    <string name="week_proposal_floor">Пропозиція: скоротити до мінімуму 6 год</string>
+    <string name="week_proposal_sleepiness">Скорочення призупинено: зазначено сонливість удень</string>
+    <string name="week_proposal_at_floor">Пропозиція: залишити на мінімумі 6 год</string>
+    <string name="week_proposal_at_max">Пропозиція: залишити на максимумі</string>
+    <string name="week_proposal_insufficient">Пропозиція: залишити (бракує ночей)</string>
+    <string name="week_proposal_keep">Пропозиція: залишити поточне вікно</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Ефективність тижня: %1$s</string>
+    <string name="week_proposal_manual_note">Нічого не застосовується без вашого ручного підтвердження.</string>
+    <string name="week_proposal_confirm">Підтвердити</string>
+    <string name="week_proposal_keep_button">Залишити</string>
+    <string name="week_last_7_title">Останні 7 ночей</string>
+    <string name="week_factors_title">Спостережувані чинники</string>
+    <string name="week_factors_pending">Доступно від %2$d ночей (%1$d/%2$d записано).</string>
+    <string name="week_factors_smoothed">Згладжена ефективність: %1$s</string>
+    <string name="week_factors_none">Немає чіткого зв\'язку за %1$d ночей.</string>
+    <string name="week_factor_wake_variability">Змінний час підйому (&gt; 60 хв): %1$d/%2$d складніших ночей</string>
+    <string name="week_factor_pre_sleep">Неспання в ліжку до вимкнення світла: %1$d/%2$d складніших ночей</string>
+    <string name="week_factor_morning_linger">Перебування в ліжку після пробудження: %1$d/%2$d менш ефективних ночей</string>
 </resources>

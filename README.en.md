@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Pilmil-Studio/sommelle/actions/workflows/ci.yml/badge.svg)](https://github.com/Pilmil-Studio/sommelle/actions/workflows/ci.yml)
 
-Log your nights in a few taps each morning: Sommelle adjusts your bedtime and rise time every week based on how you actually sleep, over a six-week program. The app (Android, KMP/iOS port in progress) is inspired by CBT-I (cognitive behavioral therapy for insomnia), the first-line treatment recommended by European and American guidelines. Free, available in 6 languages (`fr`, `en`, `es`, `de`, `pl`, `uk`), no account and no ads. No data leaves the phone.
+Log your nights in a few taps each morning: Sommelle adjusts your bedtime and rise time every week based on how you actually sleep, over seven weeks (one observation week, then six weeks of program). The app (Android, KMP/iOS port in progress) is inspired by CBT-I (cognitive behavioral therapy for insomnia), the first-line treatment recommended by European and American guidelines. Free, available in 6 languages (`fr`, `en`, `es`, `de`, `pl`, `uk`), no account and no ads. No data leaves the phone.
 
 Sommelle is a self-help and education tool. It is not a medical device and does not replace medical advice.
 
@@ -16,7 +16,7 @@ Sommelle is a self-help and education tool. It is not a medical device and does 
 
 Over seven weeks (one observation week, then six weeks of program):
 
-- **An entry questionnaire and clear 6-week roadmap** rule out sleep restriction when it is not advised (possible apnea, bipolar disorder, epilepsy, parasomnias, depression, fall risk or an evening sleeping pill, an unstable condition, pregnancy, safety-critical job), explain the three stages of the program upfront, and point to a doctor when needed.
+- **An entry questionnaire and clear seven-week roadmap (one observation week, then six weeks of program)** rule out sleep restriction when it is not advised (possible apnea, bipolar disorder, epilepsy, parasomnias, depression, fall risk or an evening sleeping pill, an unstable condition, pregnancy, safety-critical job), explain the three stages of the program upfront, and point to a doctor when needed.
 - **A sleep diary** is filled in each morning in a few taps, without a keyboard, with reassuring guidance during the first week of sleep restriction.
 - **A sleep window** (bedtime and rise time) is calculated after an observation week, then adjusted each week based on your nights, with evening landmarks (a quiet wind-down before bed, a cut-off time for caffeine).
 - **A night screen**, almost black and clock-free, reminds you what to do when sleep does not come and offers an optional **20-minute gentle chime** (stimulus control rule without a visible countdown).
@@ -51,7 +51,7 @@ Screenshots are generated from the screen code on every change.
 
 - **No morning score out of 100**: a hard night is information used to adjust your weekly schedule, not a failure to grade.
 - **No clock or countdown at night**: watching a clock while trying to sleep increases worry and makes falling asleep seem longer (Tang et al., 2007). The night screen hides the status bar clock and offers a gentle 20-minute chime with no numbers on screen.
-- **No Internet permission or subscription**: the full 6-to-8-week program works offline and for free.
+- **No Internet permission or subscription**: the full seven-week journey (one observation week, then six weeks of program) works offline and for free.
 
 ## From the same studio (Pilmil Studio)
 

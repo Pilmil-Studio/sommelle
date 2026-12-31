@@ -86,4 +86,36 @@ Eine verständliche Sorge, aber nächtliches Grübeln darüber verlängert das W
         <item>Bauch und Rücken: Bauch leicht einziehen, Rücken strecken, dann mit ruhigem Atem loslassen.</item>
         <item>Beine und Füße: Beine strecken und Zehen anziehen, dann vollkommen entspannen. Verweile noch einen Moment in diesem gelösten Zustand.</item>
     </string-array>
+
+    <string name="reframe_entry_label">Gedanken prüfen</string>
+    <string name="reframe_entry_summary">Einen sorgenvollen Schlafgedanken lokal in vier kurzen Schritten einordnen.</string>
+    <string name="reframe_title">Gedanken umformulieren</string>
+    <string name="reframe_next">Weiter</string>
+    <string name="reframe_prev">Zurück</string>
+    <string name="reframe_save">Speichern</string>
+    <string name="reframe_saved">Auf diesem Gerät gespeichert.</string>
+    <string name="reframe_step_1_label">Schritt 1 · Automatischer Gedanke</string>
+    <string name="reframe_step_1_prompt">Welcher Gedanke setzt dich heute Abend unter Druck?</string>
+    <string name="reframe_examples_label">Häufige Beispiele</string>
+    <string-array name="reframe_examples">
+        <item>Wenn ich jetzt nicht schlafe, ist morgen alles ruiniert.</item>
+        <item>Ich habe jede Kontrolle über meinen Schlaf verloren.</item>
+        <item>Eine schlechte Nacht bedeutet eine schlechte Woche.</item>
+    </string-array>
+    <string name="reframe_step_2_label">Schritt 2 · Denkmuster (optional)</string>
+    <string name="reframe_step_2_prompt">Wähle das passende Muster oder gehe weiter.</string>
+    <string name="reframe_dist_catastrophizing">Das Schlimmste erwarten</string>
+    <string name="reframe_dist_all_or_nothing">Alles oder nichts</string>
+    <string name="reframe_dist_fortune_telling">Morgen vorhersagen</string>
+    <string name="reframe_dist_loss_of_control">Gefühl der Ohnmacht</string>
+    <string name="reframe_dist_overgeneralization">Verallgemeinerung</string>
+    <string name="reframe_step_3_label">Schritt 3 · Fakten</string>
+    <string name="reframe_step_3_prompt">Was ist nach früheren schwierigen Nächten tatsächlich passiert?</string>
+    <string name="reframe_step_4_label">Schritt 4 · Realistischer Blick</string>
+    <string name="reframe_step_4_prompt">Formuliere einen ruhigeren, realistischeren Gedanken.</string>
+    <string name="reframe_history_title">Lokal gespeichert</string>
+    <string name="reframe_clear">Löschen</string>
+    <string name="reframe_clear_title">Einträge löschen?</string>
+    <string name="reframe_clear_text">Alle Einträge zum Umformulieren werden von diesem Gerät entfernt.</string>
+    <string name="reframe_cancel">Abbrechen</string>
 </resources>

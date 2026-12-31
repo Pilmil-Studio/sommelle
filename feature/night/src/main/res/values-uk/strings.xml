@@ -10,4 +10,25 @@
     <string name="night_bell_done">Дзвіночок пролунав: якщо повіки важчають, можете повертатися в ліжко.</string>
     <string name="night_ok">Добре, я підводжуся</string>
     <string name="night_auto_close">Цей екран закриється автоматично.</string>
+    <string name="night_tool_stimulus">Поради</string>
+    <string name="night_tool_breathing">Дихання</string>
+    <string name="night_tool_pmr">Релаксація</string>
+    <string name="night_tool_shuffle">Слова</string>
+    <string name="night_breath_inhale">Вдих</string>
+    <string name="night_breath_exhale">Видих</string>
+    <string name="night_breath_hint">Спокійно стежте за колом, роблячи видих довшим за вдих.</string>
+    <string name="night_pmr_intro">М\'яко напружте ділянку на мить, а потім повністю розслабте. Зупиніться, якщо є біль.</string>
+    <string-array name="night_pmr_steps">
+        <item>Кисті та передпліччя: м\'яко стисніть кулаки й відпустіть.</item>
+        <item>Руки: злегка зігніть лікті, затримайтеся на мить і опустіть руки.</item>
+        <item>Плечі та шия: трохи підніміть плечі й дозвольте їм опуститися.</item>
+        <item>Обличчя: розслабте лоб, повіки та щелепу.</item>
+        <item>Живіт і спина: трохи підтягніть живіт, потім відпустіть із довгим видихом.</item>
+        <item>Ноги та стопи: м\'яко витягніть ноги й відпустіть напругу.</item>
+    </string-array>
+    <string name="night_pmr_prev">Назад</string>
+    <string name="night_pmr_next">Далі</string>
+    <string name="night_shuffle_intro">Спокійно уявляйте предмети, що починаються з показаної літери.</string>
+    <string name="night_shuffle_next_letter">Літера</string>
+    <string name="night_shuffle_new_word">Нове слово</string>
 </resources>

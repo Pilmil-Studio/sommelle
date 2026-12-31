@@ -43,4 +43,26 @@
     <string name="week_summary_mid">Diese Woche hast du einen großen Teil der Zeit im Bett geschlafen (%1$s).</string>
     <string name="week_summary_low">Diese Woche hast du nur einen Teil der Zeit im Bett geschlafen (%1$s).</string>
     <string name="week_variability">Der Schlaf schwankt von Nacht zu Nacht stark, das ist normal: Nur der Trend der Woche zählt.</string>
+    <string name="week_proposal_title">Vorgeschlagene Anpassung</string>
+    <string name="week_proposal_increase">Vorschlag: 15 Min. verlängern</string>
+    <string name="week_proposal_decrease">Vorschlag: 15 Min. verkürzen</string>
+    <string name="week_proposal_floor">Vorschlag: auf 6 Std. Untergrenze kürzen</string>
+    <string name="week_proposal_sleepiness">Verkürzung pausiert: Tagesschläfrigkeit gemeldet</string>
+    <string name="week_proposal_at_floor">Vorschlag: bei 6 Std. Untergrenze halten</string>
+    <string name="week_proposal_at_max">Vorschlag: bei Höchstdauer halten</string>
+    <string name="week_proposal_insufficient">Vorschlag: halten (fehlende Nächte)</string>
+    <string name="week_proposal_keep">Vorschlag: Fenster beibehalten</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Wocheneffizienz: %1$s</string>
+    <string name="week_proposal_manual_note">Nichts wird ohne deine manuelle Bestätigung übernommen.</string>
+    <string name="week_proposal_confirm">Bestätigen</string>
+    <string name="week_proposal_keep_button">Behalten</string>
+    <string name="week_last_7_title">Letzte 7 Nächte</string>
+    <string name="week_factors_title">Beobachtete Faktoren</string>
+    <string name="week_factors_pending">Ab %2$d Nächten verfügbar (%1$d/%2$d erfasst).</string>
+    <string name="week_factors_smoothed">Geglättete Effizienz: %1$s</string>
+    <string name="week_factors_none">Kein klares Muster über %1$d Nächte.</string>
+    <string name="week_factor_wake_variability">Schwankende Aufstehzeit (&gt; 60 Min.): %1$d/%2$d schwierige Nächte</string>
+    <string name="week_factor_pre_sleep">Wach im Bett vor dem Lichtausmachen: %1$d/%2$d schwierige Nächte</string>
+    <string name="week_factor_morning_linger">Liegenbleiben nach dem Aufwachen: %1$d/%2$d weniger effiziente Nächte</string>
 </resources>

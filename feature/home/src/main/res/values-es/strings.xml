@@ -10,7 +10,7 @@
     <string name="home_window_reason">Permanecer despierto hasta las %1$s es lo que hace que el sueño sea más profundo.</string>
     <string name="home_window_landmarks">Desconexión tranquila desde las %1$s · Último café o té antes de las %2$s</string>
     <string name="home_window_week1">La primera semana suele ser la más cansada: es normal y temporal, tu ventana se ampliará a medida que el sueño se consolide.</string>
-    <string name="home_window_maintenance">El programa de 6 semanas ha concluido: puedes dejar de rellenar el diario a diario o seguir usándolo cuando lo necesites.</string>
+    <string name="home_window_maintenance">La semana de observación y las 6 semanas de programa han concluido (7 semanas en total): puedes dejar de rellenar el diario a diario o seguir usándolo cuando lo necesites.</string>
     <string name="home_baseline_title">Una semana para observar</string>
     <plurals name="home_baseline_text">
         <item quantity="one">Basta con rellenar el diario cada mañana. Tu horario de sueño se calculará mañana.</item>
@@ -56,7 +56,10 @@
     <string name="wake_drowsiness_warning">Durante las primeras semanas, la somnolencia puede aumentar. Si te cuesta mantenerte despierto, no conduzcas ni uses maquinaria peligrosa.</string>
     <string name="home_sleepiness_title">Balance de la semana</string>
     <string name="home_sleepiness_question">Esta semana, ¿te has quedado dormido sin querer durante el día, o has estado a punto?</string>
-    <string name="home_sleepiness_hint">Tu ventana semanal se ajusta en cuanto respondas.</string>
+    <string name="home_sleepiness_hint">Tras responder, aparecerá una propuesta en tu balance para confirmación manual.</string>
+    <string name="home_proposal_title">Propuesta lista</string>
+    <string name="home_proposal_text">Revisa las últimas 7 noches en el balance para validar o mantener tu horario actual.</string>
+    <string name="home_proposal_button">Ver</string>
     <string name="home_night_desc_missing">%1$s, noche por rellenar</string>
     <string name="home_night_desc_filled">%1$s, noche rellenada</string>
     <string name="home_impact_later">Más tarde</string>

@@ -41,6 +41,10 @@ data class SleepInsightsReport(
     val efficiencyTrend: EfficiencyTrend?,
     val factors: List<SleepFactorObservation>,
     val windowDecision: WindowDecision? = null,
+    /** Efficacité lissée (fenêtre glissante pondérée + amortissement d'une nuit isolée). */
+    val smoothedEfficiency: Double? = null,
+    /** Jusqu'à 7 dernières nuits motivant l'observation et l'ajustement proposé. */
+    val motivatingNights: List<DiaryEntry> = emptyList(),
 )
 
 /**
@@ -60,6 +64,7 @@ class SleepInsightsAnalyzer(
         private const val MIN_AFFECTED_NIGHTS = 2
         private const val MIN_RATE_LIFT = 0.25
         private const val TREND_DELTA = 0.03
+        private const val OUTLIER_MAX_DROP = 0.15
     }
 
     fun analyze(
@@ -78,9 +83,11 @@ class SleepInsightsAnalyzer(
 
         val recentSummary = PeriodSummary.of(last7)
         val prevSummary = PeriodSummary.of(prev7)
+        val smoothedRecent = smoothedEfficiency(last7)
+        val smoothedPrev = smoothedEfficiency(prev7)
 
-        val trend = if (recentSummary != null && prevSummary != null) {
-            val delta = recentSummary.sleepEfficiency - prevSummary.sleepEfficiency
+        val trend = if (smoothedRecent != null && smoothedPrev != null) {
+            val delta = smoothedRecent - smoothedPrev
             when {
                 delta >= TREND_DELTA -> EfficiencyTrend.IMPROVING
                 delta <= -TREND_DELTA -> EfficiencyTrend.DECLINING
@@ -105,6 +112,8 @@ class SleepInsightsAnalyzer(
                 efficiencyTrend = trend,
                 factors = emptyList(),
                 windowDecision = windowDecision,
+                smoothedEfficiency = smoothedRecent,
+                motivatingNights = last7,
             )
         }
 
@@ -156,7 +165,26 @@ class SleepInsightsAnalyzer(
             efficiencyTrend = trend,
             factors = observations,
             windowDecision = windowDecision,
+            smoothedEfficiency = smoothedRecent,
+            motivatingNights = last7,
         )
+    }
+
+    /**
+     * Moyenne exponentiellement lissée bornée autour de la médiane pour éviter qu'une seule
+     * mauvaise nuit isolée ne fasse basculer l'indicateur de tendance (biais de récence).
+     */
+    private fun smoothedEfficiency(nights: List<DiaryEntry>): Double? {
+        if (nights.isEmpty()) return null
+        val values = nights.map { NightMetrics.of(it).sleepEfficiency }
+        val sorted = values.sorted()
+        val median = sorted[sorted.size / 2]
+        val winsorized = values.map { it.coerceIn(median - OUTLIER_MAX_DROP, median + OUTLIER_MAX_DROP) }
+        var acc = winsorized.first()
+        for (i in 1 until winsorized.size) {
+            acc = 0.65 * acc + 0.35 * winsorized[i]
+        }
+        return acc
     }
 
     private fun evaluateFactor(

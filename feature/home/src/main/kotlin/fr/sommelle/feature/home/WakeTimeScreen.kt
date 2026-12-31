@@ -2,12 +2,14 @@ package fr.sommelle.feature.home
 
 import fr.sommelle.core.model.*
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -28,11 +30,11 @@ import androidx.compose.ui.unit.dp
 import fr.sommelle.core.data.BaselineTransitionInfo
 import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.BackPill
+import fr.sommelle.core.designsystem.FlatSection
 import fr.sommelle.core.designsystem.InfoLine
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
 import fr.sommelle.core.designsystem.SommelleButton
-import fr.sommelle.core.designsystem.SommelleColors
 import fr.sommelle.core.designsystem.SommelleIcons
 import fr.sommelle.core.designsystem.TimeStepper
 import fr.sommelle.core.presentation.DiaryChoices
@@ -98,33 +100,20 @@ fun WakeTimeContent(
         BackPill(onBack)
 
         if (transitionInfo != null) {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        stringResource(R.string.wake_baseline_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceAround,
-                    ) {
-                        MetricPill(stringResource(R.string.wake_baseline_in_bed), Texts.current().duration(transitionInfo.summary.meanTimeInBed))
-                        MetricPill(stringResource(R.string.wake_baseline_sleep), Texts.current().duration(transitionInfo.summary.meanTotalSleepTime))
-                        MetricPill(stringResource(R.string.wake_baseline_efficiency), Texts.current().percent(transitionInfo.summary.sleepEfficiency))
-                    }
-                    Text(
-                        stringResource(R.string.wake_baseline_explanation),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+            FlatSection(label = stringResource(R.string.wake_baseline_title)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceAround,
+                ) {
+                    MetricPill(stringResource(R.string.wake_baseline_in_bed), Texts.current().duration(transitionInfo.summary.meanTimeInBed))
+                    MetricPill(stringResource(R.string.wake_baseline_sleep), Texts.current().duration(transitionInfo.summary.meanTotalSleepTime))
+                    MetricPill(stringResource(R.string.wake_baseline_efficiency), Texts.current().percent(transitionInfo.summary.sleepEfficiency))
                 }
+                Text(
+                    stringResource(R.string.wake_baseline_explanation),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
 
@@ -145,10 +134,14 @@ fun WakeTimeContent(
 
         if (transitionInfo != null) {
             val bedTime = time.minus(transitionInfo.prescribedDuration)
+            val colors = MaterialTheme.colorScheme
             Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = SommelleColors.Night,
-                contentColor = SommelleColors.Cream,
+                shape = RoundedCornerShape(4.dp),
+                color = colors.primaryContainer,
+                contentColor = colors.onPrimaryContainer,
+                border = BorderStroke(1.dp, colors.outlineVariant),
+                shadowElevation = 0.dp,
+                tonalElevation = 0.dp,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -156,7 +149,7 @@ fun WakeTimeContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Icon(SommelleIcons.Moon, contentDescription = null, tint = SommelleColors.Moon, modifier = Modifier.size(22.dp))
+                    Icon(SommelleIcons.Moon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
                     Text(
                         stringResource(
                             R.string.wake_projected_window,
@@ -164,8 +157,8 @@ fun WakeTimeContent(
                             Texts.current().time(time),
                             Texts.current().duration(transitionInfo.prescribedDuration),
                         ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onPrimaryContainer,
                     )
                 }
             }
@@ -179,7 +172,7 @@ fun WakeTimeContent(
 @Composable
 private fun MetricPill(label: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

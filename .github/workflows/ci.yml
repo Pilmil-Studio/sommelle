@@ -43,6 +43,11 @@ jobs:
           set -o pipefail
           ./gradlew :app:lintDebug 2>&1 | tee -a gradle.log
 
+      - name: Analyse Kotlin (detekt + ktlint)
+        run: |
+          set -o pipefail
+          ./gradlew detekt 2>&1 | tee -a gradle.log
+
       - name: APK de développement
         run: |
           set -o pipefail

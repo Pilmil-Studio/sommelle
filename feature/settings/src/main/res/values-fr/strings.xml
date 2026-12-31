@@ -25,9 +25,11 @@
     <string name="settings_erase_cancel">Annuler</string>
     <string name="settings_help">Si vous traversez un moment difficile, le 3114 est joignable gratuitement, jour et nuit.</string>
     <string name="settings_call_3114">Appeler le 3114</string>
-    <string name="settings_contact">Nous écrire</string>
-    <string name="settings_contact_hint">Une question sur l\'appli, une difficulté, une suggestion\u00A0? Écrivez-nous. Pour une question sur votre santé, adressez-vous à votre médecin. Ce retour est facultatif. Votre agenda n’est pas joint. Évitez les informations de santé.</string>
-    <string name="settings_contact_button">Écrire un e-mail</string>
+    <string name="settings_contact">Retour volontaire</string>
+    <string name="settings_contact_hint">Retour facultatif sur l\'application, une difficulté ou une suggestion. Aucune donnée de sommeil n\'est préremplie ni jointe, et aucune télémétrie n\'existe. Évitez les informations de santé ; pour votre santé, parlez-en à un médecin.</string>
+    <string name="settings_contact_button">Écrire</string>
+    <string name="settings_feedback_subject">Sommelle - Retour volontaire</string>
+    <string name="settings_backup_policy">Aucune sauvegarde cloud Google (désactivée dans le manifeste). Le transfert direct entre téléphones (Android 12+) reste optionnel à la configuration. Le fichier .pilmil est chiffré localement (AES-256-GCM) : rangez sa phrase secrète séparément. L\'export CSV n\'est pas chiffré.</string>
     <string name="settings_on">Activé</string>
     <string name="settings_off">Désactivé</string>
     <string name="settings_about">À propos &amp; démarche</string>
@@ -42,7 +44,7 @@
     <string name="backup_password_confirm">Confirmer</string>
     <string name="backup_cancel">Annuler</string>
     <string name="backup_export_title">Sauvegarde chiffrée</string>
-    <string name="backup_export_text">Ce mot de passe chiffrera toutes vos données : agenda, programme, fenêtres de sommeil, bilans, rappels et exercices terminés. Conservez-le précieusement : sans lui, rien ne peut être récupéré.</string>
+    <string name="backup_export_text">Cette phrase secrète chiffrera localement (AES-256-GCM) toutes vos données : agenda, programme, fenêtres de sommeil, bilans, rappels, exercices terminés et thème de nuit. Rangez-la séparément du fichier .pilmil : sans elle, aucune récupération n\'est possible.</string>
     <string name="backup_export_confirm">Exporter</string>
     <string name="backup_saved">Sauvegarde chiffrée enregistrée.</string>
     <string name="backup_save_failed">La sauvegarde n\'a pas pu être enregistrée.</string>

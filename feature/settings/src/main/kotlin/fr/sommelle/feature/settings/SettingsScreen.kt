@@ -14,6 +14,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
@@ -49,7 +50,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import fr.sommelle.core.designsystem.openSafely
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -60,6 +60,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.sommelle.core.data.SommelleRepository
+import fr.sommelle.core.designsystem.FlatSection
 import fr.sommelle.core.designsystem.InfoLine
 import fr.sommelle.core.designsystem.NightThemeMode
 import fr.sommelle.core.designsystem.NightThemeStore
@@ -81,7 +82,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalTime
 
-private const val CONTACT_EMAIL = "contact@pilmil.org"
+private const val THOUGHT_RECORDS_PREFS = "sommelle_thought_records"
 
 data class SettingsState(
     val reminders: ReminderSettings,
@@ -215,7 +216,10 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
         },
         pilmilStatus = backupMessage?.let { stringResource(it) },
         importedCount = importedCount,
-        onErase = { viewModel.erase(onErased) },
+        onErase = {
+            context.getSharedPreferences(THOUGHT_RECORDS_PREFS, Context.MODE_PRIVATE).edit().clear().apply()
+            viewModel.erase(onErased)
+        },
     )
 
     if (showExportDialog) {
@@ -413,6 +417,7 @@ fun SettingsContent(
         val privacyUrl = stringResource(R.string.settings_privacy_url)
         Section(stringResource(R.string.settings_data)) {
             InfoLine(SommelleIcons.History, stringResource(R.string.settings_data_hint))
+            Text(stringResource(R.string.settings_backup_policy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             SommelleButton(stringResource(R.string.settings_backup_export), onExportPilmil, style = SommelleButtonStyle.Outlined)
             SommelleButton(stringResource(R.string.settings_backup_restore), onImportCsv, style = SommelleButtonStyle.Outlined)
             SommelleButton(stringResource(R.string.settings_import_csv), onImportCsv, style = SommelleButtonStyle.Outlined)
@@ -427,12 +432,13 @@ fun SettingsContent(
             SommelleButton(stringResource(R.string.settings_erase), { confirmErase = true }, style = SommelleButtonStyle.Quiet)
         }
 
+        val feedbackSubject = stringResource(R.string.settings_feedback_subject)
         Section(stringResource(R.string.settings_contact)) {
             Text(stringResource(R.string.settings_contact_hint), style = MaterialTheme.typography.bodyMedium)
-            Text(CONTACT_EMAIL, style = MaterialTheme.typography.titleSmall)
+            Text(FeedbackMailto.RECIPIENT, style = MaterialTheme.typography.labelMedium)
             SommelleButton(
                 stringResource(R.string.settings_contact_button),
-                { uriHandler.openSafely("mailto:$CONTACT_EMAIL?subject=Sommelle") },
+                { uriHandler.openSafely(FeedbackMailto.buildUri(feedbackSubject)) },
                 style = SommelleButtonStyle.Outlined,
             )
         }
@@ -494,13 +500,15 @@ private fun NightAppearanceSection() {
             modes.forEach { (mode, label) ->
                 val selected = nightConfig.mode == mode
                 Surface(
-                    shape = MaterialTheme.shapes.small,
+                    shape = RoundedCornerShape(4.dp),
                     color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
+                    shadowElevation = 0.dp,
+                    tonalElevation = 0.dp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .clip(MaterialTheme.shapes.small)
+                        .heightIn(min = 52.dp)
+                        .clip(RoundedCornerShape(4.dp))
                         .selectable(selected = selected, role = Role.RadioButton) {
                             NightThemeStore.update(context) { it.copy(mode = mode) }
                         },
@@ -547,11 +555,8 @@ private fun HourRow(label: String, onEarlier: () -> Unit, onLater: () -> Unit) {
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            content()
-        }
+    FlatSection(label = title) {
+        content()
     }
 }
 

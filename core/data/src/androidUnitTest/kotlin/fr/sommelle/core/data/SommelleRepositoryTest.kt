@@ -361,6 +361,40 @@ class SommelleRepositoryTest {
         assertNull(repo.snapshot.first())
         assertTrue(repo.daytimeImpactsOnce().isEmpty())
     }
+
+    @Test
+    fun `validation manuelle hebdomadaire n applique pas la fenetre sans confirmation`() = runTest {
+        val dao = FakeSommelleDao()
+        val start = LocalDate.of(2026, 10, 1)
+        programWithWeek(dao, start)
+        SommelleRepository(dao, clockAt(start.plusDays(7))).synchronize(autoApplyWeekly = false)
+        assertEquals(1, dao.windowsOnce().size)
+
+        val repo = SommelleRepository(dao, clockAt(start.plusDays(14)))
+        repo.answerSleepinessCheck(start.plusDays(14), sleepinessReported = false, autoApplyWeekly = false)
+        assertEquals(1, dao.windowsOnce().size, "la fenêtre ne doit pas être imposée silencieusement")
+
+        val pending = assertIs<WindowStep.NewWeeklyDecision>(repo.synchronize(autoApplyWeekly = false))
+        repo.confirmWeeklyWindow(pending.decision)
+        assertEquals(2, dao.windowsOnce().size)
+        assertEquals(pending.decision.window.duration.inWholeMinutes, dao.windowsOnce().last().durationMinutes)
+    }
+
+    @Test
+    fun `garder la fenetre actuelle enregistre le maintien manuel`() = runTest {
+        val dao = FakeSommelleDao()
+        val start = LocalDate.of(2026, 10, 1)
+        programWithWeek(dao, start)
+        SommelleRepository(dao, clockAt(start.plusDays(7))).synchronize(autoApplyWeekly = false)
+        val initial = dao.windowsOnce().single()
+
+        val repo = SommelleRepository(dao, clockAt(start.plusDays(14)))
+        repo.keepCurrentWindowForWeek(initial.toModel().window, start.plusDays(14))
+
+        assertEquals(2, dao.windowsOnce().size)
+        assertEquals(initial.durationMinutes, dao.windowsOnce().last().durationMinutes)
+        assertEquals("UNCHANGED_IN_TARGET_RANGE", dao.windowsOnce().last().change)
+    }
 }
 
 private class FakeSommelleDao : SommelleDao {

@@ -50,4 +50,26 @@
     <string name="week_summary_mid">Cette semaine, vous avez dormi une grande partie du temps passé au lit (%1$s).</string>
     <string name="week_summary_low">Cette semaine, vous avez dormi une partie seulement du temps passé au lit (%1$s).</string>
     <string name="week_variability">D\'une nuit à l\'autre, le sommeil varie beaucoup, c\'est normal : seule la tendance sur la semaine compte.</string>
+    <string name="week_proposal_title">Ajustement proposé</string>
+    <string name="week_proposal_increase">Proposition : allonger de 15 min</string>
+    <string name="week_proposal_decrease">Proposition : resserrer de 15 min</string>
+    <string name="week_proposal_floor">Proposition : resserrer au plancher de 6 h</string>
+    <string name="week_proposal_sleepiness">Réduction suspendue : somnolence déclarée</string>
+    <string name="week_proposal_at_floor">Proposition : maintenir au plancher de 6 h</string>
+    <string name="week_proposal_at_max">Proposition : maintenir à la durée maximale</string>
+    <string name="week_proposal_insufficient">Proposition : maintenir (nuits manquantes)</string>
+    <string name="week_proposal_keep">Proposition : maintenir la fenêtre</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Efficacité de la semaine : %1$s</string>
+    <string name="week_proposal_manual_note">Rien n\'est appliqué sans votre validation manuelle.</string>
+    <string name="week_proposal_confirm">Valider</string>
+    <string name="week_proposal_keep_button">Garder</string>
+    <string name="week_last_7_title">7 dernières nuits</string>
+    <string name="week_factors_title">Facteurs observés</string>
+    <string name="week_factors_pending">Disponible à partir de %2$d nuits (%1$d/%2$d saisies).</string>
+    <string name="week_factors_smoothed">Efficacité lissée : %1$s</string>
+    <string name="week_factors_none">Aucun facteur net observé sur %1$d nuits.</string>
+    <string name="week_factor_wake_variability">Lever variable (&gt; 60 min) : %1$d/%2$d nuits difficiles</string>
+    <string name="week_factor_pre_sleep">Éveil au lit avant extinction : %1$d/%2$d nuits difficiles</string>
+    <string name="week_factor_morning_linger">Temps au lit après réveil : %1$d/%2$d nuits moins efficaces</string>
 </resources>

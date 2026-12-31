@@ -43,4 +43,26 @@
     <string name="week_summary_mid">W tym tygodniu przespałeś(-aś) dużą część czasu spędzonego w łóżku (%1$s).</string>
     <string name="week_summary_low">W tym tygodniu przespałeś(-aś) tylko część czasu spędzonego w łóżku (%1$s).</string>
     <string name="week_variability">Sen bardzo się zmienia z nocy na noc i to normalne: liczy się tylko trend z całego tygodnia.</string>
+    <string name="week_proposal_title">Proponowana zmiana</string>
+    <string name="week_proposal_increase">Propozycja: wydłużyć o 15 min</string>
+    <string name="week_proposal_decrease">Propozycja: skrócić o 15 min</string>
+    <string name="week_proposal_floor">Propozycja: skrócić do minimum 6 godz.</string>
+    <string name="week_proposal_sleepiness">Skrócenie wstrzymane: zgłoszona senność w dzień</string>
+    <string name="week_proposal_at_floor">Propozycja: utrzymać minimum 6 godz.</string>
+    <string name="week_proposal_at_max">Propozycja: utrzymać maksimum</string>
+    <string name="week_proposal_insufficient">Propozycja: utrzymać (brakuje nocy)</string>
+    <string name="week_proposal_keep">Propozycja: utrzymać obecne okno</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Efektywność tygodnia: %1$s</string>
+    <string name="week_proposal_manual_note">Nic nie jest stosowane bez Twojego ręcznego zatwierdzenia.</string>
+    <string name="week_proposal_confirm">Zatwierdź</string>
+    <string name="week_proposal_keep_button">Zachowaj</string>
+    <string name="week_last_7_title">Ostatnie 7 nocy</string>
+    <string name="week_factors_title">Obserwowane czynniki</string>
+    <string name="week_factors_pending">Dostępne od %2$d nocy (%1$d/%2$d zapisanych).</string>
+    <string name="week_factors_smoothed">Wygładzona efektywność: %1$s</string>
+    <string name="week_factors_none">Brak wyraźnego wzorca w %1$d nocach.</string>
+    <string name="week_factor_wake_variability">Zmienna pora wstawania (&gt; 60 min): %1$d/%2$d trudniejszych nocy</string>
+    <string name="week_factor_pre_sleep">Czuwanie w łóżku przed zgaszeniem światła: %1$d/%2$d trudniejszych nocy</string>
+    <string name="week_factor_morning_linger">Pozostawanie w łóżku po przebudzeniu: %1$d/%2$d mniej efektywnych nocy</string>
 </resources>

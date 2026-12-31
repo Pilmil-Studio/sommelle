@@ -41,4 +41,13 @@
     <string name="export_pdf_page">Sommelle · página %1$d</string>
     <string name="export_error">No se pudo crear o compartir el archivo. Inténtalo de nuevo en un momento.</string>
     <string name="export_nothing">Aún no hay nada que exportar: rellena primero algunas noches en tu diario.</string>
+    <string name="export_non_diagnostic_banner">Autoobservación del sueño — documento no diagnóstico</string>
+    <string name="export_csv_warning_title">Archivo CSV sin cifrar</string>
+    <string name="export_csv_warning_text">Este archivo CSV se puede leer en texto claro por quien lo reciba o abra. Verifica el destinatario antes de compartirlo. Para guardarlo de forma privada, usa la copia cifrada .pilmil en Ajustes.</string>
+    <string name="export_csv_warning_confirm">Compartir</string>
+    <string name="export_csv_warning_cancel">Cancelar</string>
+    <string name="export_factors_title">Factores observados localmente</string>
+    <string name="export_factor_wake_variability">Hora de levantarse variable (&gt; 60 min): %1$d/%2$d noches difíciles</string>
+    <string name="export_factor_pre_sleep">Despierto en la cama antes de apagar: %1$d/%2$d noches difíciles</string>
+    <string name="export_factor_morning_linger">Permanecer en cama tras despertar: %1$d/%2$d noches menos eficaces</string>
 </resources>

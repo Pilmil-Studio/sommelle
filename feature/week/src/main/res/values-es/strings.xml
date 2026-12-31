@@ -43,4 +43,26 @@
     <string name="week_summary_mid">Esta semana has dormido buena parte del tiempo que has pasado en la cama (%1$s).</string>
     <string name="week_summary_low">Esta semana has dormido solo una parte del tiempo que has pasado en la cama (%1$s).</string>
     <string name="week_variability">El sueño varía mucho de una noche a otra, y es normal: solo cuenta la tendencia de la semana.</string>
+    <string name="week_proposal_title">Ajuste propuesto</string>
+    <string name="week_proposal_increase">Propuesta: ampliar 15 min</string>
+    <string name="week_proposal_decrease">Propuesta: reducir 15 min</string>
+    <string name="week_proposal_floor">Propuesta: ajustar al mínimo de 6 h</string>
+    <string name="week_proposal_sleepiness">Reducción detenida: somnolencia declarada</string>
+    <string name="week_proposal_at_floor">Propuesta: mantener en el mínimo de 6 h</string>
+    <string name="week_proposal_at_max">Propuesta: mantener en el máximo</string>
+    <string name="week_proposal_insufficient">Propuesta: mantener (faltan noches)</string>
+    <string name="week_proposal_keep">Propuesta: mantener la ventana</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Eficiencia semanal: %1$s</string>
+    <string name="week_proposal_manual_note">No se aplica nada sin tu confirmación manual.</string>
+    <string name="week_proposal_confirm">Validar</string>
+    <string name="week_proposal_keep_button">Mantener</string>
+    <string name="week_last_7_title">Últimas 7 noches</string>
+    <string name="week_factors_title">Factores observados</string>
+    <string name="week_factors_pending">Disponible desde %2$d noches (%1$d/%2$d registradas).</string>
+    <string name="week_factors_smoothed">Eficiencia suavizada: %1$s</string>
+    <string name="week_factors_none">Sin patrón claro en %1$d noches.</string>
+    <string name="week_factor_wake_variability">Hora de levantarse variable (&gt; 60 min): %1$d/%2$d noches difíciles</string>
+    <string name="week_factor_pre_sleep">Despierto en la cama antes de apagar: %1$d/%2$d noches difíciles</string>
+    <string name="week_factor_morning_linger">Permanecer en cama tras despertar: %1$d/%2$d noches menos eficaces</string>
 </resources>

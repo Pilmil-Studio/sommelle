@@ -11,7 +11,7 @@
     <string name="home_window_reason">Staying up until %1$s is what makes sleep deeper.</string>
     <string name="home_window_landmarks">Quiet wind-down from %1$s · Last coffee or tea before %2$s</string>
     <string name="home_window_week1">The first week is often the most tiring: this is normal and temporary, your window will lengthen as your sleep becomes more consolidated.</string>
-    <string name="home_window_maintenance">The 6-week program is complete: you can stop filling in the daily diary, or keep using it whenever you need.</string>
+    <string name="home_window_maintenance">The observation week and 6 weeks of program are complete (7 weeks total): you can stop filling in the daily diary, or keep using it whenever you need.</string>
 
     <string name="home_baseline_title">One week to observe</string>
     <plurals name="home_baseline_text">
@@ -61,7 +61,10 @@
     <string name="wake_drowsiness_warning">During the first weeks, sleepiness may increase. If you have trouble staying awake, do not drive and do not use dangerous machinery.</string>
     <string name="home_sleepiness_title">Weekly review</string>
     <string name="home_sleepiness_question">This week, did you fall asleep unintentionally during the day, or nearly do so?</string>
-    <string name="home_sleepiness_hint">Your weekly window is adjusted as soon as you answer.</string>
+    <string name="home_sleepiness_hint">Once you answer, a proposal will appear in your weekly review for manual confirmation.</string>
+    <string name="home_proposal_title">Window proposal ready</string>
+    <string name="home_proposal_text">Review the last 7 nights in your weekly review before confirming or keeping your current schedule.</string>
+    <string name="home_proposal_button">Review</string>
     <string name="home_night_desc_missing">%1$s, night to fill in</string>
     <string name="home_night_desc_filled">%1$s, night filled in</string>
     <string name="home_impact_later">Later</string>

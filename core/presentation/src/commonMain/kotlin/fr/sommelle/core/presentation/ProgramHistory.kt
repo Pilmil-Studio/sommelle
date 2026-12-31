@@ -60,7 +60,7 @@ object ProgramHistory {
         entries.filter { it.nightOf >= from && it.nightOf <= to }
 }
 
-/** Libellé de la semaine du programme, pour la pastille de l'accueil. */
+/** Libellé de la semaine du programme, pour le repère de phase de l'accueil. */
 enum class ProgramPhase { OBSERVATION, PROGRAM_WEEK, MAINTENANCE }
 
 fun programPhase(programWeek: Int?, programLengthWeeks: Int = 6): Pair<ProgramPhase, Int> = when {

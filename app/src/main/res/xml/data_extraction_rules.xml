@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Rien n'est sauvegardé dans le nuage : les données ne passent jamais par un serveur de Google.
-    Le transfert direct vers un nouveau téléphone (câble ou sans fil, au moment de sa configuration)
-    reste possible : la personne le choisit, et les données vont d'un appareil à l'autre.
-    Ces règles s'appliquent à partir d'Android 12. Avant, android:fullBackupContent="false" coupe toute sauvegarde.
+    Politique unique de sauvegarde de Sommelle :
+    1. Sauvegarde cloud Google toujours exclue (android:allowBackup="false", fullBackupContent="false", exclusions ci-dessous).
+    2. Transfert direct vers un nouveau téléphone (Android 12+, câble ou sans fil) possible à l'initiative de la personne, décochable pendant l'assistant système.
+    3. Sauvegarde portable chiffrée .pilmil (AES-256-GCM) créée manuellement dans Réglages avec une phrase secrète.
 -->
 <data-extraction-rules>
     <cloud-backup>

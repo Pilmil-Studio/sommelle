@@ -10,4 +10,25 @@
     <string name="night_bell_done">Dźwięk zabrzmiał: jeśli czujesz ciężkie powieki, możesz wrócić do łóżka.</string>
     <string name="night_ok">Dobrze, wstaję</string>
     <string name="night_auto_close">Ten ekran zamknie się samoczynnie.</string>
+    <string name="night_tool_stimulus">Wskazówki</string>
+    <string name="night_tool_breathing">Oddech</string>
+    <string name="night_tool_pmr">Relaksacja</string>
+    <string name="night_tool_shuffle">Słowa</string>
+    <string name="night_breath_inhale">Wdech</string>
+    <string name="night_breath_exhale">Wydech</string>
+    <string name="night_breath_hint">Podążaj spokojnie za kręgiem, wydłużając wydech względem wdechu.</string>
+    <string name="night_pmr_intro">Lekko napnij obszar przez chwilę, potem całkowicie rozluźnij. Przerwij przy bólu.</string>
+    <string-array name="night_pmr_steps">
+        <item>Dłonie i przedramiona: delikatnie zaciśnij pięści, potem rozluźnij.</item>
+        <item>Ramiona: lekko ugnij łokcie, przytrzymaj chwilę i odłóż ręce.</item>
+        <item>Barki i kark: unieś delikatnie barki i pozwól im opaść.</item>
+        <item>Twarz: rozluźnij czoło, powieki i żuchwę.</item>
+        <item>Brzuch i plecy: lekko wciągnij brzuch, potem puść z długim wydechem.</item>
+        <item>Nogi i stopy: delikatnie wyprostuj nogi i pozwól im odpocząć.</item>
+    </string-array>
+    <string name="night_pmr_prev">Wstecz</string>
+    <string name="night_pmr_next">Dalej</string>
+    <string name="night_shuffle_intro">Wyobrażaj sobie spokojne przedmioty na pokazaną literę.</string>
+    <string name="night_shuffle_next_letter">Litera</string>
+    <string name="night_shuffle_new_word">Nowe słowo</string>
 </resources>

@@ -25,9 +25,11 @@
     <string name="settings_erase_cancel">Скасувати</string>
     <string name="settings_help">Якщо ви переживаєте кризовий стан, цілодобово доступні безкоштовні лінії психологічної підтримки.</string>
     <string name="settings_call_3114">Зателефонувати на 7333 (Україна)</string>
-    <string name="settings_contact">Зв\'язатися з нами</string>
-    <string name="settings_contact_hint">Маєте запитання про застосунок, труднощі чи пропозиції? Напишіть нам. Із медичних питань зверніться до лікаря. Відгук добровільний. Ваш щоденник не додається до листа. Не вказуйте відомості про здоров’я.</string>
-    <string name="settings_contact_button">Надіслати листа</string>
+    <string name="settings_contact">Добровільний відгук</string>
+    <string name="settings_contact_hint">Необов\'язковий відгук про застосунок, помилку чи пропозицію. Дані про сон не підставляються і не додаються, телеметрії немає. Не вказуйте медичних даних; із питань здоров\'я зверніться до лікаря.</string>
+    <string name="settings_contact_button">Написати</string>
+    <string name="settings_feedback_subject">Sommelle - Добровільний відгук</string>
+    <string name="settings_backup_policy">Без хмарної копії Google (вимкнено в маніфесті). Пряме перенесення між пристроями (Android 12+) залишається добровільним під час налаштування. Файл .pilmil шифрується локально (AES-256-GCM): зберігайте кодову фразу окремо. CSV не шифрується.</string>
     <string name="settings_on">Увімкнено</string>
     <string name="settings_off">Вимкнено</string>
     <string name="settings_about">Про застосунок та підхід</string>
@@ -42,7 +44,7 @@
     <string name="backup_password_confirm">Підтвердьте</string>
     <string name="backup_cancel">Скасувати</string>
     <string name="backup_export_title">Зашифрована копія</string>
-    <string name="backup_export_text">Цей пароль зашифрує всі ваші дані: щоденник, програму, вікна сну, підсумки тижнів, нагадування та завершені вправи. Збережіть його: без нього нічого не можна відновити.</string>
+    <string name="backup_export_text">Ця кодова фраза локально зашифрує (AES-256-GCM) усі ваші дані: щоденник, програму, вікна сну, підсумки, нагадування, завершені вправи та нічну тему. Зберігайте її окремо від файлу .pilmil: без неї відновлення неможливе.</string>
     <string name="backup_export_confirm">Експортувати</string>
     <string name="backup_saved">Зашифровану копію збережено.</string>
     <string name="backup_save_failed">Не вдалося зберегти копію.</string>

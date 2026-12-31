@@ -25,9 +25,11 @@
     <string name="settings_erase_cancel">Abbrechen</string>
     <string name="settings_help">Wenn du eine schwere Zeit durchmachst, ist die TelefonSeelsorge rund um die Uhr kostenlos erreichbar.</string>
     <string name="settings_call_3114">0800 111 0 111 anrufen (D)</string>
-    <string name="settings_contact">Kontakt</string>
-    <string name="settings_contact_hint">Fragen zur App, Probleme oder Feedback? Schreibe uns. Bei gesundheitlichen Fragen wende dich bitte an medizinisches Fachpersonal. Deine Rückmeldung ist freiwillig. Dein Tagebuch wird nicht angehängt. Bitte gib keine Gesundheitsdaten an.</string>
-    <string name="settings_contact_button">E-Mail schreiben</string>
+    <string name="settings_contact">Freiwillige Rückmeldung</string>
+    <string name="settings_contact_hint">Optionales Feedback zur App, zu Fehlern oder Vorschlägen. Es werden keine Schlafdaten vorausgefüllt oder angehängt und es gibt keine Telemetrie. Bitte gib keine Gesundheitsdaten an; bei Gesundheitsfragen wende dich an medizinisches Fachpersonal.</string>
+    <string name="settings_contact_button">Schreiben</string>
+    <string name="settings_feedback_subject">Sommelle - Freiwilliges Feedback</string>
+    <string name="settings_backup_policy">Keine Google-Cloud-Sicherung (im Manifest deaktiviert). Die direkte Geräteübertragung (Android 12+) bleibt bei der Einrichtung optional. Eine .pilmil-Datei wird lokal verschlüsselt (AES-256-GCM): Bewahre die Passphrase getrennt auf. CSV-Exporte sind unverschlüsselt.</string>
     <string name="settings_on">Ein</string>
     <string name="settings_off">Aus</string>
     <string name="settings_about">Über &amp; Ansatz</string>
@@ -42,7 +44,7 @@
     <string name="backup_password_confirm">Bestätigen</string>
     <string name="backup_cancel">Abbrechen</string>
     <string name="backup_export_title">Verschlüsselte Sicherung</string>
-    <string name="backup_export_text">Dieses Passwort verschlüsselt alle deine Daten: Tagebuch, Programm, Schlaffenster, Wochenbilanzen, Erinnerungen und abgeschlossene Übungen. Bewahre es gut auf: Ohne es lässt sich nichts wiederherstellen.</string>
+    <string name="backup_export_text">Diese Passphrase verschlüsselt lokal (AES-256-GCM) alle deine Daten: Tagebuch, Programm, Schlaffenster, Wochenbilanzen, Erinnerungen, abgeschlossene Übungen und Nachtthema. Bewahre sie getrennt von der .pilmil-Datei auf: Ohne sie lässt sich nichts wiederherstellen.</string>
     <string name="backup_export_confirm">Exportieren</string>
     <string name="backup_saved">Verschlüsselte Sicherung gespeichert.</string>
     <string name="backup_save_failed">Die Sicherung konnte nicht gespeichert werden.</string>

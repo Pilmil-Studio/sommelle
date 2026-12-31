@@ -86,4 +86,36 @@ Es una preocupación comprensible, pero pensar en ello por la noche perpetúa el
         <item>Abdomen y espalda: mete el abdomen y endereza la espalda, luego relaja respirando con lentitud.</item>
         <item>Piernas y pies: estira las piernas y extiende las puntas de los pies, luego suelta. Permanece unos instantes disfrutando de esta relajación.</item>
     </string-array>
+
+    <string name="reframe_entry_label">Reestructuración cognitiva</string>
+    <string name="reframe_entry_summary">Analiza localmente un pensamiento ansioso sobre el sueño en cuatro pasos.</string>
+    <string name="reframe_title">Reencuadrar un pensamiento</string>
+    <string name="reframe_next">Siguiente</string>
+    <string name="reframe_prev">Atrás</string>
+    <string name="reframe_save">Guardar</string>
+    <string name="reframe_saved">Guardado en este teléfono.</string>
+    <string name="reframe_step_1_label">Paso 1 · Pensamiento automático</string>
+    <string name="reframe_step_1_prompt">¿Qué pensamiento te tensa esta noche?</string>
+    <string name="reframe_examples_label">Ejemplos frecuentes</string>
+    <string-array name="reframe_examples">
+        <item>Si no duermo ahora, mañana será un desastre.</item>
+        <item>He perdido todo el control sobre mi sueño.</item>
+        <item>Una mala noche significa una mala semana.</item>
+    </string-array>
+    <string name="reframe_step_2_label">Paso 2 · Trampa mental (opcional)</string>
+    <string name="reframe_step_2_prompt">Elige el patrón más cercano o continúa.</string>
+    <string name="reframe_dist_catastrophizing">Imaginar lo peor</string>
+    <string name="reframe_dist_all_or_nothing">Todo o nada</string>
+    <string name="reframe_dist_fortune_telling">Predecir mañana</string>
+    <string name="reframe_dist_loss_of_control">Sensación de impotencia</string>
+    <string name="reframe_dist_overgeneralization">Generalización</string>
+    <string name="reframe_step_3_label">Paso 3 · Hechos</string>
+    <string name="reframe_step_3_prompt">¿Qué ocurrió realmente tras otras malas noches?</string>
+    <string name="reframe_step_4_label">Paso 4 · Visión matizada</string>
+    <string name="reframe_step_4_prompt">Escribe un pensamiento más realista y calmado.</string>
+    <string name="reframe_history_title">Notas locales</string>
+    <string name="reframe_clear">Borrar</string>
+    <string name="reframe_clear_title">¿Borrar las notas?</string>
+    <string name="reframe_clear_text">Todas las notas de reestructuración se eliminarán de este teléfono.</string>
+    <string name="reframe_cancel">Cancelar</string>
 </resources>

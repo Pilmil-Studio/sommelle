@@ -10,4 +10,25 @@
     <string name="night_bell_done">Le timbre a sonné : si vos paupières sont lourdes, vous pouvez retourner vous coucher.</string>
     <string name="night_ok">D\'accord, je me lève</string>
     <string name="night_auto_close">Cet écran se fermera tout seul.</string>
+    <string name="night_tool_stimulus">Repères</string>
+    <string name="night_tool_breathing">Respiration</string>
+    <string name="night_tool_pmr">Relaxation</string>
+    <string name="night_tool_shuffle">Brouillage</string>
+    <string name="night_breath_inhale">Inspirez</string>
+    <string name="night_breath_exhale">Expirez</string>
+    <string name="night_breath_hint">Suivez lentement le cercle, en expirant plus longtemps que vous n\'inspirez.</string>
+    <string name="night_pmr_intro">Contractez doucement la zone un instant, puis relâchez complètement. Arrêtez si cela fait mal.</string>
+    <string-array name="night_pmr_steps">
+        <item>Mains et avant-bras : serrez doucement les poings, puis laissez-les s\'ouvrir et se détendre.</item>
+        <item>Bras : pliez légèrement les coudes, maintenez un instant, puis relâchez les bras.</item>
+        <item>Épaules et nuque : montez doucement les épaules, puis laissez-les retomber.</item>
+        <item>Visage : relâchez le front, les paupières et la mâchoire.</item>
+        <item>Ventre et dos : rentrez légèrement le ventre, puis relâchez sur une longue expiration.</item>
+        <item>Jambes et pieds : tendez doucement les jambes, puis relâchez tout le poids.</item>
+    </string-array>
+    <string name="night_pmr_prev">Précédent</string>
+    <string name="night_pmr_next">Suivant</string>
+    <string name="night_shuffle_intro">Imaginez tranquillement des objets calmes commençant par la lettre affichée.</string>
+    <string name="night_shuffle_next_letter">Lettre</string>
+    <string name="night_shuffle_new_word">Autre mot</string>
 </resources>

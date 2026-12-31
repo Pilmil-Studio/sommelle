@@ -52,7 +52,7 @@
     <string name="onb_result_full_title">Pełny program jest dla Ciebie odpowiedni</string>
     <string name="onb_result_full_text">1. Obserwacja (pierwsze 7 dni): śpisz jak dotychczas i każdego ranka zapisujesz noc.\n2. Tygodnie 1–6: Sommelle najpierw zbliża czas w łóżku do rzeczywistego snu, a następnie co tydzień wydłuża noc. Przez 2–4 tygodnie zmęczenie i senność mogą się nasilać. Zwykle potem słabną.\n3. Po 6 tygodniach: wiele osób zauważa poprawę snu, ale nie jest ona gwarantowana. Jeśli nic się nie zmieni, warto zasięgnąć porady lekarza. Potem możesz odłożyć dziennik.</string>
     <string name="onb_result_partial_title">Program dostosowany do Ciebie</string>
-    <string name="onb_result_partial_text">Na podstawie Twoich odpowiedzi Sommelle nie ograniczy czasu spędzanego w łóżku. Przez 6 tygodni korzystasz z porannego dziennika, wskazówek na noc oraz jednego ćwiczenia w tygodniu.</string>
+    <string name="onb_result_partial_text">Na podstawie Twoich odpowiedzi Sommelle nie ograniczy czasu spędzanego w łóżku. Przez 1 tydzień obserwacji i 6 tygodni programu (łącznie 7 tygodni) korzystasz z porannego dziennika, wskazówek na noc oraz jednego ćwiczenia w tygodniu.</string>
     <string name="onb_result_out_title">Sommelle nie jest dostosowane do Twojej sytuacji</string>
     <string name="onb_result_out_text">Metoda Sommelle jest przeznaczona dla dorosłych z bezsennością. Lekarz może zaproponować bardziej odpowiednią pomoc.</string>
     <string name="onb_result_good_to_know">Warto wiedzieć</string>
