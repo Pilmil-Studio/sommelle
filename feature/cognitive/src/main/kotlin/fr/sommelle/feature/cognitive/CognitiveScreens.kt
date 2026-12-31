@@ -137,7 +137,7 @@ fun ModulesContent(state: ModulesState, onOpen: (CognitiveModule) -> Unit, onOpe
 private fun SleepHabitsCard() {
     val context = LocalContext.current
     val prefs = remember(context) {
-        runCatching { context.getSharedPreferences("sommelle_evening_notepad", Context.MODE_PRIVATE) }.getOrNull()
+        runCatching { context.getSharedPreferences(EveningNotepad.PREFS, Context.MODE_PRIVATE) }.getOrNull()
     }
     val habits = stringArrayResource(R.array.cog_habits_list)
     var selected by rememberSaveable {
@@ -245,7 +245,7 @@ fun ModuleScreen(
     val viewModel: ModulesViewModel = viewModel { ModulesViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val prefs = remember(context) { context.getSharedPreferences("sommelle_evening_notepad", Context.MODE_PRIVATE) }
+    val prefs = remember(context) { context.getSharedPreferences(EveningNotepad.PREFS, Context.MODE_PRIVATE) }
     var worryText by rememberSaveable { mutableStateOf(prefs.getString(EveningNotepad.WORRY, "") ?: "") }
     var actionText by rememberSaveable { mutableStateOf(prefs.getString(EveningNotepad.ACTION, "") ?: "") }
     var putAway by rememberSaveable { mutableStateOf(prefs.getBoolean(EveningNotepad.PUT_AWAY, false)) }

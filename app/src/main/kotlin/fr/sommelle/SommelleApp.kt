@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +39,7 @@ import fr.sommelle.core.presentation.CognitiveModule
 import fr.sommelle.feature.cognitive.ModuleScreen
 import fr.sommelle.feature.cognitive.ThoughtReframingScreen
 import fr.sommelle.feature.cognitive.ModulesScreen
+import fr.sommelle.feature.cognitive.eraseEveningNotepad
 import fr.sommelle.feature.diary.DiaryScreen
 import fr.sommelle.feature.export.ExportScreen
 import fr.sommelle.feature.home.HomeScreen
@@ -67,6 +69,8 @@ private object Routes {
     fun exercise(module: CognitiveModule) = "exercise/${module.name}"
 }
 
+private val tabRoutes = listOf(Routes.HOME, Routes.WEEK, Routes.EXERCISES, Routes.SETTINGS)
+
 @Composable
 fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHandled: () -> Unit = {}) {
     // null tant que l'on ne sait pas encore si le questionnaire a été rempli.
@@ -74,10 +78,11 @@ fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHand
         value = if (repository.snapshot.first() == null) Routes.ONBOARDING else Routes.HOME
     }
     val startRoute = start ?: return
+    val context = LocalContext.current
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route
-    val showBar = route in setOf(Routes.HOME, Routes.WEEK, Routes.EXERCISES, Routes.SETTINGS)
+    val showBar = route in tabRoutes
 
     // Notification ou widget : ouvrir directement le journal de la nuit ou le bilan, une fois le programme commencé.
     LaunchedEffect(link, route == null) {
@@ -161,7 +166,10 @@ fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHand
                     onOpenReport = { navController.navigate(Routes.REPORT) },
                     onOpenIntro = { navController.navigate(Routes.INTRO) },
                     onErased = {
+                        eraseEveningNotepad(context)
                         navController.navigate(Routes.ONBOARDING) { popUpTo(0) { inclusive = true } }
+                        // popUpTo garde les états d'onglets enregistrés, qui réafficheraient les données effacées.
+                        tabRoutes.forEach { navController.clearBackStack(it) }
                     },
                 )
             }
