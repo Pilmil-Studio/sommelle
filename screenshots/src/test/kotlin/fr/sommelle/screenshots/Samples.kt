@@ -1,5 +1,6 @@
 package fr.sommelle.screenshots
 
+import fr.sommelle.core.model.ofMinutes
 import androidx.compose.runtime.Composable
 import fr.sommelle.core.model.AgeBand
 import fr.sommelle.core.model.DiaryEntry

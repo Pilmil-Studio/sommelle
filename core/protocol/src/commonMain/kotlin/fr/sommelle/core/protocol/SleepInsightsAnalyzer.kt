@@ -64,7 +64,8 @@ class SleepInsightsAnalyzer(
         private const val MIN_AFFECTED_NIGHTS = 2
         private const val MIN_RATE_LIFT = 0.25
         private const val TREND_DELTA = 0.03
-        private const val OUTLIER_MAX_DROP = 0.15
+        // Avec un poids maximal de 35 % sur sept nuits, un écart isolé reste sous le seuil.
+        private const val OUTLIER_MAX_DROP = 2 * TREND_DELTA
     }
 
     fun analyze(

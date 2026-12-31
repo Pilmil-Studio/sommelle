@@ -7,7 +7,7 @@
     <string name="onb_welcome_4">Sommelle jest narzędziem wspierającym, a nie wyrobem medycznym, i nie zastępuje porady lekarskiej. Twoje dane pozostają na telefonie (brak konta, nic nie jest wysyłane).</string>
     <string name="onb_welcome_effort">Wymaga to pewnego wysiłku: dziennika każdego ranka oraz, zależnie od Twoich odpowiedzi, węższego okna snu, które na początku może bardziej męczyć.</string>
     <string name="onb_welcome_start">Rozpocznij</string>
-    <string name="onb_welcome_more">Jak to działa</string>
+    <string name="onb_welcome_more">Jak działa</string>
     <string name="onb_intro_questions">Kilka pytań na początek, aby upewnić się, że program jest dla Ciebie odpowiedni. Zajmie to 2–3 minuty.</string>
     <string name="onb_age_title">Ile masz lat?</string>
     <string name="onb_age_under_18">Poniżej 18 lat</string>
@@ -43,7 +43,7 @@
     <string name="onb_medical_falls">W nocy grozi mi upadek albo wieczorem przyjmuję tabletki nasenne lub leki uspokajające</string>
     <string name="onb_medical_unstable">Mam chorobę, która jest niestabilna albo którą brak snu może nasilać</string>
     <string name="onb_medical_pregnancy">Jestem w ciąży</string>
-    <string name="onb_medical_none">Żadna z tych sytuacji</string>
+    <string name="onb_medical_none">Żadna</string>
     <string name="onb_q_safety">Czy prowadzisz zawodowo pojazdy lub obsługujesz niebezpieczne maszyny?</string>
     <string name="onb_h_safety">Lub wykonujesz zawód, w którym chwila nieuwagi stwarza poważne ryzyko.</string>
     <string name="onb_q_late">Czy kładziesz się i wstajesz bardzo późno, lecz śpisz dobrze po zaśnięciu?</string>
@@ -73,11 +73,11 @@
     <string name="onb_notice_external">Gdy noce są przerywane przez kogoś innego, brak snu nie wynika z bezsenności. Porozmawiaj z lekarzem, jeśli zmęczenie jest uciążliwe.</string>
     <string name="onb_notice_pregnancy">W trakcie ciąży Sommelle nie będzie ograniczać Twojego czasu w łóżku.</string>
     <string name="onb_notice_crisis">Jeśli przechodzisz trudne chwile, możesz skorzystać z bezpłatnej linii wsparcia kryzysowego. Porozmawiaj też z lekarzem: proponowany program nie skraca Twojego czasu w łóżku.</string>
-    <string name="onb_call_3114">Zadzwoń pod 116 123 (Polska)</string>
+    <string name="onb_call_3114">Zadzwoń 3114</string>
     <string name="onb_rem_title">Poranne przypomnienie, jeśli chcesz.</string>
     <string name="onb_rem_text">Poranny dziennik zajmuje chwilę. Sommelle może przypomnieć o nim po wstaniu oraz wieczorem tuż przed początkiem okna snu.</string>
     <string name="onb_rem_later">Możesz to zmienić w dowolnej chwili w ustawieniach.</string>
-    <string name="onb_rem_yes">Tak, przypominaj mi</string>
+    <string name="onb_rem_yes">Włącz</string>
     <string name="onb_rem_no">Nie teraz</string>
     <string name="onb_rem_denied">Powiadomienia są wyłączone, więc przypomnienia się nie pojawią. Możesz je włączyć później w ustawieniach.</string>
     <string name="onb_rem_continue">Dalej</string>

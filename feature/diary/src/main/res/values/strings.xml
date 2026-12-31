@@ -45,7 +45,7 @@
     </plurals>
     <string name="diary_edit_row">Edit: %1$s, %2$s</string>
     <string name="diary_confirm">That\'s right</string>
-    <string name="diary_guided">Answer question by question</string>
+    <string name="diary_guided">Guided entry</string>
 
     <string name="diary_prefill_previous">Suggested: same as your previous night</string>
     <string name="diary_prefill_watch">Suggested from your watch</string>

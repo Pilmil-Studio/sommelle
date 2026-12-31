@@ -16,13 +16,11 @@ import androidx.core.content.ContextCompat
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -46,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -253,6 +252,7 @@ private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
     val durationText = Texts.current().duration(kotlin.time.Duration.parse("${minutes}m"))
 
     FlatSection(label = stringResource(R.string.home_window_title)) {
+        val largeText = LocalDensity.current.fontScale >= 1.3f
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -270,11 +270,17 @@ private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
                     style = MaterialTheme.typography.displaySmall,
                     color = colors.primary,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    TimeTile(stringResource(R.string.home_bedtime), bed, Modifier.weight(1f))
-                    TimeTile(stringResource(R.string.home_waketime), wake, Modifier.weight(1f))
+                if (!largeText) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        TimeTile(stringResource(R.string.home_bedtime), bed, Modifier.weight(1f))
+                        TimeTile(stringResource(R.string.home_waketime), wake, Modifier.weight(1f))
+                    }
                 }
             }
+        }
+        if (largeText) {
+            TimeTile(stringResource(R.string.home_bedtime), bed, Modifier.fillMaxWidth())
+            TimeTile(stringResource(R.string.home_waketime), wake, Modifier.fillMaxWidth())
         }
         val windDown = Texts.current().time(window.bedTime.minusHours(1))
         val lastCaffeine = Texts.current().time(window.bedTime.minusHours(8))

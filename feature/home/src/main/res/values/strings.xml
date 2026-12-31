@@ -22,17 +22,17 @@
     <string name="home_extended_text">At least %2$d nights out of the last 7 need to be filled in to calculate your schedule. You have %1$d so far.</string>
     <string name="home_wake_title">Choose your rise time</string>
     <string name="home_wake_text">Your observation week is over. All that is left is to set your rise time, the same every day.</string>
-    <string name="home_wake_button">Choose my rise time</string>
+    <string name="home_wake_button">Set wake-up</string>
     <string name="home_partial_title">Your program</string>
     <string name="home_partial_text">Fill in your diary each morning, and follow the advice if you cannot sleep at night.</string>
     <string name="home_out_title">Talk to your doctor</string>
     <string name="home_out_text">Sommelle\'s method is not suited to your situation. A doctor can offer you better-suited help.</string>
 
     <string name="home_night_missing">Your %1$s is not filled in yet.</string>
-    <string name="home_fill_night">Log my night</string>
+    <string name="home_fill_night">Log night</string>
     <string name="home_night_done">Your night is saved. See you tomorrow morning.</string>
-    <string name="home_fix_night">Correct my last night</string>
-    <string name="home_cant_sleep">I can\'t sleep</string>
+    <string name="home_fix_night">Edit night</string>
+    <string name="home_cant_sleep">Can’t sleep</string>
 
     <string name="wake_title">What time do you want to get up every morning?</string>
     <string name="wake_text">Choose a time you can keep every day, weekends included. It is the anchor that stabilizes your sleep.</string>
@@ -56,7 +56,7 @@
     <string name="home_nights_next">Next week</string>
     <string name="home_reminder_title">A morning reminder, if you like.</string>
     <string name="home_reminder_text">It can help you log your nights. No reminder is sent if the night is already logged.</string>
-    <string name="home_reminder_enable">Turn on reminders</string>
+    <string name="home_reminder_enable">Enable reminders</string>
     <string name="home_reminder_dismiss">No thanks</string>
     <string name="wake_drowsiness_warning">During the first weeks, sleepiness may increase. If you have trouble staying awake, do not drive and do not use dangerous machinery.</string>
     <string name="home_sleepiness_title">Weekly review</string>

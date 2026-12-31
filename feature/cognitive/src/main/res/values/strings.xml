@@ -6,7 +6,7 @@
     <string name="cog_next">Next exercise: week %1$d</string>
     <string name="cog_done">Done</string>
     <string name="cog_open">Open</string>
-    <string name="cog_finish">I have finished this exercise</string>
+    <string name="cog_finish">Finish</string>
     <string name="cog_finished">Exercise finished. You can come back to it whenever you like.</string>
     <string name="cog_out_of_scope">These exercises are part of the program, which is not suited to your situation. Talk to your doctor about your sleep.</string>
     <string name="cog_step">Step %1$d of %2$d</string>
@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">My evening notepad (on this phone)</string>
     <string name="cog_worry_field_label">What is on my mind tonight</string>
     <string name="cog_worry_action_label">Next small step tomorrow (or “nothing to do tonight”)</string>
-    <string name="cog_worry_put_away">Put away for the night</string>
+    <string name="cog_worry_put_away">Put away</string>
     <string name="cog_worry_stored">Written down and put away for the night. If this worry comes back in bed, remind yourself you will deal with it tomorrow.</string>
-    <string name="cog_worry_reopen">Reopen or clear notepad</string>
+    <string name="cog_worry_reopen">Reopen</string>
     <string name="cog_worry_clear">Clear notepad</string>
     <string name="cog_habits_title">My evening and bedroom habits</string>
     <string name="cog_habits_subtitle">Choose 1 to 3 simple commitments to support your sleep window this week.</string>

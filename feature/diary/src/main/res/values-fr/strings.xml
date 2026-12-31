@@ -45,8 +45,8 @@
         <item quantity="other">%1$d fois, %2$s</item>
     </plurals>
     <string name="diary_edit_row">Modifier : %1$s, %2$s</string>
-    <string name="diary_confirm">C\'est bien ça</string>
-    <string name="diary_guided">Remplir question par question</string>
+    <string name="diary_confirm">Confirmer</string>
+    <string name="diary_guided">Saisie guidée</string>
 
     <string name="diary_prefill_previous">Proposé : comme votre nuit précédente</string>
     <string name="diary_prefill_watch">Proposé à partir de votre montre</string>
@@ -55,7 +55,7 @@
     <string name="diary_issue_awake_too_long">Le temps passé éveillé dépasse la durée de la nuit. Vérifiez les heures ou les durées.</string>
     <string name="diary_issue_order">Les heures ne se suivent pas. Vérifiez le coucher, le réveil et le lever.</string>
     <string name="diary_issue_ok">Corriger</string>
-    <string name="diary_go_faster">Aller plus vite</string>
+    <string name="diary_go_faster">Saisie rapide</string>
     <string name="diary_frieze_description">Frise de la nuit, de %1$s à %2$s</string>
     <string name="diary_frieze_bed_handle">Poignée du coucher, %1$s</string>
     <string name="diary_frieze_wake_handle">Poignée du réveil, %1$s</string>

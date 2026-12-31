@@ -5,10 +5,11 @@
     <string name="night_step_1">Підводьтеся повільно й увімкніть м\'яке світло, потім перейдіть в іншу кімнату.</string>
     <string name="night_step_2">Зробіть щось спокійне при м\'якому світлі, подалі від екранів.</string>
     <string name="night_step_3">Повертайтеся в ліжко, коли відчуєте, що сон повертається.</string>
+    <string name="night_bell_enable">Увімкнути</string>
     <string name="night_bell_start">М\'яко нагадати через 20 хв (без годинника)</string>
     <string name="night_bell_active">Нагадування увімкнено: покладіть телефон. М\'який дзвіночок пролунає приблизно за двадцять хвилин, без показу годинника.</string>
     <string name="night_bell_done">Дзвіночок пролунав: якщо повіки важчають, можете повертатися в ліжко.</string>
-    <string name="night_ok">Добре, я підводжуся</string>
+    <string name="night_ok">Зрозуміло</string>
     <string name="night_auto_close">Цей екран закриється автоматично.</string>
     <string name="night_tool_stimulus">Поради</string>
     <string name="night_tool_breathing">Дихання</string>

@@ -7,7 +7,7 @@
     <string name="onb_welcome_4">Sommelle est un outil d\'accompagnement, pas un dispositif médical, et ne remplace pas un avis médical. Vos données restent sur votre téléphone (pas de compte, rien n\'est envoyé).</string>
     <string name="onb_welcome_effort">Cela demande un peu d\'effort : l\'agenda chaque matin et, selon vos réponses, une fenêtre de sommeil resserrée qui peut d\'abord vous fatiguer davantage.</string>
     <string name="onb_welcome_start">Commencer</string>
-    <string name="onb_welcome_more">Comment ça marche</string>
+    <string name="onb_welcome_more">Fonctionnement</string>
     <string name="onb_intro_questions">Quelques questions d\'abord, pour vérifier que le programme vous convient. Comptez deux à trois minutes.</string>
 
     <string name="onb_age_title">Quel âge avez-vous ?</string>
@@ -45,7 +45,7 @@
     <string name="onb_medical_falls">Je risque de tomber la nuit, ou je prends un somnifère ou un sédatif le soir</string>
     <string name="onb_medical_unstable">J\'ai une maladie instable, ou que le manque de sommeil peut aggraver</string>
     <string name="onb_medical_pregnancy">Je suis enceinte</string>
-    <string name="onb_medical_none">Aucune de ces situations</string>
+    <string name="onb_medical_none">Aucune</string>
     <string name="onb_q_safety">Conduisez-vous pour votre travail, ou utilisez-vous des machines dangereuses ?</string>
     <string name="onb_h_safety">Ou exercez-vous un métier où un moment d\'inattention peut être grave.</string>
     <string name="onb_q_late">Vous couchez-vous et vous levez-vous très tard, mais dormez-vous bien une fois le sommeil venu ?</string>
@@ -59,7 +59,7 @@
     <string name="onb_result_out_title">Sommelle n\'est pas adaptée à votre situation</string>
     <string name="onb_result_out_text">La méthode de Sommelle est conçue pour l\'insomnie des adultes. Un médecin pourra vous proposer une aide mieux adaptée.</string>
     <string name="onb_result_good_to_know">Bon à savoir</string>
-    <string name="onb_start_program">Commencer le programme</string>
+    <string name="onb_start_program">Commencer</string>
     <string name="onb_understood">Compris</string>
 
     <string name="onb_ref_minor">Sommelle est conçue pour les adultes. Parlez de votre sommeil à votre médecin.</string>
@@ -78,16 +78,16 @@
     <string name="onb_notice_external">Quand les nuits sont interrompues par quelqu\'un d\'autre, le manque de sommeil ne vient pas d\'une insomnie. Parlez-en à votre médecin si la fatigue vous pèse.</string>
     <string name="onb_notice_pregnancy">Pendant la grossesse, Sommelle ne réduira pas votre temps passé au lit.</string>
     <string name="onb_notice_crisis">Si vous traversez un moment difficile, vous pouvez appeler le 3114, gratuitement, jour et nuit. Des personnes formées vous écoutent. Parlez-en aussi à un médecin : le programme proposé ne réduit pas votre temps au lit.</string>
-    <string name="onb_call_3114">Appeler le 3114</string>
+    <string name="onb_call_3114">Appeler 3114</string>
     <string name="onb_rem_title">Un rappel le matin, si vous le souhaitez.</string>
     <string name="onb_rem_text">Le journal du matin prend quelques instants. Sommelle peut vous le rappeler après le lever, et le soir peu avant le début de votre fenêtre de sommeil.</string>
     <string name="onb_rem_later">Vous pourrez changer d\'avis à tout moment dans les réglages.</string>
-    <string name="onb_rem_yes">Oui, me le rappeler</string>
+    <string name="onb_rem_yes">Activer</string>
     <string name="onb_rem_no">Pas maintenant</string>
     <string name="onb_rem_denied">Les notifications sont désactivées : les rappels ne s\'afficheront pas. Vous pourrez les activer plus tard dans les réglages.</string>
     <string name="onb_rem_continue">Continuer</string>
     <string name="onb_meds">Si vous prenez un somnifère ou un anxiolytique, ne l\'arrêtez pas et ne changez pas la dose sans l\'avis de votre médecin. Ces médicaments peuvent augmenter la somnolence.</string>
     <string name="onb_notice_safety">Votre activité demande une vigilance constante. La restriction du temps au lit peut augmenter la somnolence : parlez-en à votre médecin avant de l\'envisager.</string>
-    <string name="onb_unsure">Je ne sais pas</string>
+    <string name="onb_unsure">Incertain</string>
     <string name="onb_h_unsure">En cas de doute, Sommelle choisit la prudence : pas de réduction du temps au lit, et l\'invitation à en parler à un médecin.</string>
 </resources>

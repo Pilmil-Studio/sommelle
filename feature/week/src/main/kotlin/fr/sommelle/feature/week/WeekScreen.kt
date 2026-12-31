@@ -1,11 +1,5 @@
 package fr.sommelle.feature.week
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -31,11 +25,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -118,7 +111,7 @@ fun WeekContent(
             )
         }
 
-        if (s.bedTime != null && s.wakeTime != null) WindowCard(s.bedTime, s.wakeTime)
+        if (s.bedTime != null && s.wakeTime != null) WindowSection(s.bedTime, s.wakeTime)
 
         s.pendingProposal?.let { proposal ->
             ProposalSection(
@@ -204,12 +197,12 @@ private fun headline(s: WeekState): Pair<String, String> {
 }
 
 @Composable
-private fun WindowCard(bed: String, wake: String) {
+private fun WindowSection(bed: String, wake: String) {
     val colors = MaterialTheme.colorScheme
     FlatSection(label = stringResource(R.string.week_window_current)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+        val timeField: @Composable (String, String, Modifier) -> Unit = { label, value, modifier ->
             Surface(
-                modifier = Modifier.weight(1f),
+                modifier = modifier,
                 shape = RoundedCornerShape(4.dp),
                 color = colors.primaryContainer,
                 border = BorderStroke(1.dp, colors.outlineVariant),
@@ -217,22 +210,20 @@ private fun WindowCard(bed: String, wake: String) {
                 tonalElevation = 0.dp,
             ) {
                 Column(Modifier.padding(12.dp)) {
-                    Text(stringResource(R.string.week_bedtime).uppercase(), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-                    Text(bed, style = MaterialTheme.typography.displaySmall, color = colors.onPrimaryContainer)
+                    Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                    Text(value, style = MaterialTheme.typography.displaySmall, color = colors.onPrimaryContainer)
                 }
             }
-            Surface(
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(4.dp),
-                color = colors.primaryContainer,
-                border = BorderStroke(1.dp, colors.outlineVariant),
-                shadowElevation = 0.dp,
-                tonalElevation = 0.dp,
-            ) {
-                Column(Modifier.padding(12.dp)) {
-                    Text(stringResource(R.string.week_waketime).uppercase(), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-                    Text(wake, style = MaterialTheme.typography.displaySmall, color = colors.onPrimaryContainer)
-                }
+        }
+        val bedtime = stringResource(R.string.week_bedtime)
+        val waketime = stringResource(R.string.week_waketime)
+        if (LocalDensity.current.fontScale >= 1.3f) {
+            timeField(bedtime, bed, Modifier.fillMaxWidth())
+            timeField(waketime, wake, Modifier.fillMaxWidth())
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                timeField(bedtime, bed, Modifier.weight(1f))
+                timeField(waketime, wake, Modifier.weight(1f))
             }
         }
     }

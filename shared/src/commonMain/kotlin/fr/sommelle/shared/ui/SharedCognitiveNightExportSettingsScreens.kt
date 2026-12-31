@@ -238,10 +238,10 @@ fun SharedNightScreen(strings: SharedStrings, onClose: () -> Unit) {
                     val letter = CognitiveShuffleDeck.letterAt(wordIdx, letterIdx, strings.languageCode)
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Text(strings.nightShuffleHint, style = MaterialTheme.typography.bodyMedium, color = SharedColors.DarkInkMuted, textAlign = TextAlign.Center)
-                        Text(word, style = MaterialTheme.typography.labelMedium, color = SharedColors.DarkInkMuted)
+                        Text(word, style = MaterialTheme.typography.bodyMedium, color = SharedColors.DarkInkMuted)
                         Surface(shape = RoundedCornerShape(4.dp), color = SharedColors.DarkSurface, border = BorderStroke(1.dp, SharedColors.DarkAccent), shadowElevation = 0.dp, tonalElevation = 0.dp, modifier = Modifier.size(96.dp)) {
                             Box(contentAlignment = Alignment.Center) {
-                                Text(letter.toString(), style = MaterialTheme.typography.displayLarge.copy(fontFamily = FontFamily.Serif), color = SharedColors.DarkInk)
+                                Text(letter.toString(), style = MaterialTheme.typography.displayLarge.copy(fontFamily = FontFamily.SansSerif), color = SharedColors.DarkInk)
                             }
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -290,7 +290,7 @@ fun SharedExportScreen(
     ) {
         SharedSectionLabel(strings.exportNonDiagnostic)
         Text(strings.exportTitle, style = MaterialTheme.typography.headlineMedium)
-        status?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
+        status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
         report.weeks.forEach { w ->
             SharedFlatSection(label = w.label) {
                 Text("${w.timeInBed} / ${w.totalSleep} · ${w.efficiency}", style = MaterialTheme.typography.labelMedium)
@@ -317,10 +317,7 @@ fun SharedExportScreen(
             title = { Text(strings.exportCsvWarningTitle) },
             text = { Text(strings.exportCsvWarningBody) },
             confirmButton = {
-                TextButton(onClick = { showCsvWarning = false }) { Text(strings.share) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showCsvWarning = false }) { Text(strings.cancel) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { showCsvWarning = false }) { Text(strings.back) }
             },
         )
     }
@@ -366,7 +363,7 @@ fun SharedSettingsScreen(
         val uriHandler = LocalUriHandler.current
         SharedFlatSection(label = strings.settingsFeedback) {
             Text(strings.settingsFeedbackHint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("contact@pilmil.org", style = MaterialTheme.typography.labelMedium)
+            Text("contact@pilmil.org", style = MaterialTheme.typography.bodyMedium)
             SharedButton(
                 strings.write,
                 { runCatching { uriHandler.openUri("mailto:contact@pilmil.org?subject=Sommelle") } },
@@ -386,13 +383,13 @@ fun SharedSettingsScreen(
             title = { Text(strings.erase) },
             text = { Text(strings.settingsEraseConfirm) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = {
                     confirmErase = false
                     onEraseAll()
                 }) { Text(strings.erase) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmErase = false }) { Text(strings.cancel) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmErase = false }) { Text(strings.cancel) }
             },
         )
     }

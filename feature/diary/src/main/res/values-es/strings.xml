@@ -41,14 +41,14 @@
     </plurals>
     <string name="diary_edit_row">Modificar: %1$s, %2$s</string>
     <string name="diary_confirm">Es correcto</string>
-    <string name="diary_guided">Responder pregunta a pregunta</string>
+    <string name="diary_guided">Registro guiado</string>
     <string name="diary_prefill_previous">Sugerencia: igual que la noche anterior</string>
     <string name="diary_prefill_watch">Sugerencia a partir de tu reloj</string>
     <string name="diary_prefill_screen">Sugerencia según el uso del teléfono</string>
     <string name="diary_issue_awake_too_long">El tiempo despierto supera la duración de la noche. Revisa las horas o duraciones.</string>
     <string name="diary_issue_order">Las horas no están en orden cronológico. Revisa acostarse, despertar y levantarse.</string>
     <string name="diary_issue_ok">Correcto</string>
-    <string name="diary_go_faster">Ir más rápido</string>
+    <string name="diary_go_faster">Registro rápido</string>
     <string name="diary_frieze_description">Línea de tiempo de la noche, de %1$s a %2$s</string>
     <string name="diary_frieze_bed_handle">Control de acostarse, %1$s</string>
     <string name="diary_frieze_wake_handle">Control de despertar, %1$s</string>

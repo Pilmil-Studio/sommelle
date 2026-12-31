@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">Mein Abendnotizbuch (auf diesem Handy)</string>
     <string name="cog_worry_field_label">Was mich heute Abend beschäftigt</string>
     <string name="cog_worry_action_label">Nächster kleiner Schritt morgen (oder „heute nichts zu tun“)</string>
-    <string name="cog_worry_put_away">Für die Nacht ablegen</string>
+    <string name="cog_worry_put_away">Weglegen</string>
     <string name="cog_worry_stored">Notiert und für die Nacht abgelegt. Wenn der Gedanke im Bett wiederkehrt, erinnere dich daran, dass du dich morgen darum kümmerst.</string>
-    <string name="cog_worry_reopen">Notizbuch öffnen oder leeren</string>
+    <string name="cog_worry_reopen">Öffnen</string>
     <string name="cog_worry_clear">Notizbuch leeren</string>
     <string name="cog_habits_title">Meine Abend- und Schlafzimmergewohnheiten</string>
     <string name="cog_habits_subtitle">Wähle 1 bis 3 einfache Vorsätze, die dein Schlaffenster diese Woche unterstützen.</string>

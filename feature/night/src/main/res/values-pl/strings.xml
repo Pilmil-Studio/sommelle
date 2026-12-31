@@ -5,6 +5,7 @@
     <string name="night_step_1">Wstań powoli i zapal łagodne światło, potem przejdź do innego pokoju.</string>
     <string name="night_step_2">Zajmij się czymś spokojnym, przy przyćmionym świetle, z dala od ekranów.</string>
     <string name="night_step_3">Wróć do łóżka, gdy poczujesz senność.</string>
+    <string name="night_bell_enable">Włącz</string>
     <string name="night_bell_start">Delikatnie przypomnij za 20 min (bez zegarka)</string>
     <string name="night_bell_active">Przypomnienie włączone: odłóż telefon. Cichy dzwonek zabrzmi za około dwadzieścia minut, bez pokazywania godziny.</string>
     <string name="night_bell_done">Dźwięk zabrzmiał: jeśli czujesz ciężkie powieki, możesz wrócić do łóżka.</string>

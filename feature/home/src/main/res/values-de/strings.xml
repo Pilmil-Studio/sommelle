@@ -20,7 +20,7 @@
     <string name="home_extended_text">Mindestens %2$d der letzten 7 Nächte müssen eingetragen sein, um deinen Plan zu berechnen. Bisher sind es %1$d.</string>
     <string name="home_wake_title">Wähle deine Aufstehzeit</string>
     <string name="home_wake_text">Deine Beobachtungswoche ist vorbei. Lege nun deine tägliche, feste Aufstehzeit fest.</string>
-    <string name="home_wake_button">Meine Aufstehzeit wählen</string>
+    <string name="home_wake_button">Aufstehzeit festlegen</string>
     <string name="home_partial_title">Dein Programm</string>
     <string name="home_partial_text">Fülle jeden Morgen dein Tagebuch aus und beachte die Tipps, falls du nachts wach liegst.</string>
     <string name="home_out_title">Sprich mit deiner Ärztin / deinem Arzt</string>
@@ -28,8 +28,8 @@
     <string name="home_night_missing">Deine %1$s ist noch nicht eingetragen.</string>
     <string name="home_fill_night">Nacht erfassen</string>
     <string name="home_night_done">Deine Nacht ist gespeichert. Bis morgen früh.</string>
-    <string name="home_fix_night">Letzte Nacht korrigieren</string>
-    <string name="home_cant_sleep">Ich kann nicht schlafen</string>
+    <string name="home_fix_night">Nacht korrigieren</string>
+    <string name="home_cant_sleep">Schlafprobleme</string>
     <string name="wake_title">Um wie viel Uhr möchtest du morgens aufstehen?</string>
     <string name="wake_text">Wähle eine Zeit, die du täglich einhalten kannst – auch am Wochenende. Sie ist der Anker für deinen Schlafrhythmus.</string>
     <string name="wake_suggested">Vorschlag: deine durchschnittliche Aufstehzeit dieser Woche</string>

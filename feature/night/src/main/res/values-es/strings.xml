@@ -5,10 +5,11 @@
     <string name="night_step_1">Levántate despacio y enciende una luz suave; luego ve a otra habitación.</string>
     <string name="night_step_2">Haz algo tranquilo, con luz tenue, lejos de pantallas.</string>
     <string name="night_step_3">Vuelve a la cama cuando sientas que vuelve el sueño.</string>
+    <string name="night_bell_enable">Activar</string>
     <string name="night_bell_start">Avisarme suavemente en 20 min (sin reloj)</string>
     <string name="night_bell_active">Aviso activado: deja el móvil. Un timbre suave sonará en unos veinte minutos, sin mostrar la hora.</string>
     <string name="night_bell_done">El timbre ha sonado: si sientes los párpados pesados, puedes volver a acostarte.</string>
-    <string name="night_ok">De acuerdo, me levanto</string>
+    <string name="night_ok">Entendido</string>
     <string name="night_auto_close">Esta pantalla se cerrará sola.</string>
     <string name="night_tool_stimulus">Pautas</string>
     <string name="night_tool_breathing">Respiración</string>

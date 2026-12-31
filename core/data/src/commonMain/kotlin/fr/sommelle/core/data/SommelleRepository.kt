@@ -88,18 +88,19 @@ class SommelleRepository(
     fun now(): LocalTime = clock.now().toLocalDateTime(timeZone).time
 
     /** null tant que le questionnaire d'entrée n'a pas été rempli. */
-    val snapshot: Flow<ProgramSnapshot?> = combine(dao.program(), dao.entries(), dao.windows(), dao.weeklyChecks()) { p, e, w, c ->
-        p?.let {
-            val answers = it.answers()
-            val checks = c.associate { check -> check.reviewDate to check.sleepinessReported }
-            ProgramSnapshot(
-                program = Program(it.startDate, answers, evaluator.evaluate(answers), it.wakeTime),
-                entries = e.map { entity -> entity.toModel() },
-                windows = w.map { entity -> entity.toModel().copy(sleepinessReported = checks[entity.effectiveFrom] == true) },
-                sleepinessChecks = checks,
-            )
+    val snapshot: Flow<ProgramSnapshot?> =
+        combine(dao.program(), dao.entries(), dao.windows(), dao.weeklyChecks()) { p, e, w, c ->
+            p?.let {
+                val answers = it.answers()
+                val checks = c.associate { check -> check.reviewDate to check.sleepinessReported }
+                ProgramSnapshot(
+                    program = Program(it.startDate, answers, evaluator.evaluate(answers), it.wakeTime),
+                    entries = e.map { entity -> entity.toModel() },
+                    windows = w.map { entity -> entity.toModel().copy(sleepinessReported = checks[entity.effectiveFrom] == true) },
+                    sleepinessChecks = checks,
+                )
+            }
         }
-    }
 
     fun evaluate(answers: ScreeningAnswers): ScreeningResult = evaluator.evaluate(answers)
 

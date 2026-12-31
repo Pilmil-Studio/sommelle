@@ -338,6 +338,7 @@ private fun StimulusControlSection(bellState: BellState, onStartBell: () -> Unit
         NightStep(SommelleIcons.Bed, stringResource(R.string.night_step_3))
         when (bellState) {
             BellState.IDLE -> {
+                Text(stringResource(R.string.night_bell_start), style = MaterialTheme.typography.bodyMedium, color = muted)
                 OutlinedButton(
                     onClick = onStartBell,
                     shape = RoundedCornerShape(4.dp),
@@ -346,7 +347,7 @@ private fun StimulusControlSection(bellState: BellState, onStartBell: () -> Unit
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 ) {
                     Text(
-                        stringResource(R.string.night_bell_start),
+                        stringResource(R.string.night_bell_enable),
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
                     )
@@ -503,7 +504,7 @@ private fun CognitiveShuffleSection(
         )
         Text(
             word,
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.bodyMedium,
             color = SommelleColors.DarkInkMuted,
         )
         Surface(
@@ -517,7 +518,7 @@ private fun CognitiveShuffleSection(
             Box(contentAlignment = Alignment.Center) {
                 Text(
                     letter.toString(),
-                    style = MaterialTheme.typography.displayLarge.copy(fontFamily = FontFamily.Serif),
+                    style = MaterialTheme.typography.displayLarge.copy(fontFamily = FontFamily.SansSerif),
                     color = SommelleColors.DarkInk,
                 )
             }

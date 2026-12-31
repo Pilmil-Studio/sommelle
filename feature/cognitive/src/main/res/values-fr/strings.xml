@@ -6,7 +6,7 @@
     <string name="cog_next">Prochain exercice : semaine %1$d</string>
     <string name="cog_done">Fait</string>
     <string name="cog_open">Ouvrir</string>
-    <string name="cog_finish">J\'ai terminé cet exercice</string>
+    <string name="cog_finish">Terminer</string>
     <string name="cog_finished">Exercice terminé. Vous pouvez y revenir quand vous voulez.</string>
     <string name="cog_out_of_scope">Ces exercices font partie du programme, qui n\'est pas adapté à votre situation. Parlez de votre sommeil à votre médecin.</string>
     <string name="cog_step">Étape %1$d sur %2$d</string>
@@ -16,10 +16,10 @@
     <string name="cog_worry_card_title">Mon carnet de ce soir (sur ce téléphone)</string>
     <string name="cog_worry_field_label">Ce qui me préoccupe ce soir</string>
     <string name="cog_worry_action_label">Prochaine petite action demain (ou « rien à faire ce soir »)</string>
-    <string name="cog_worry_put_away">Ranger pour la nuit</string>
+    <string name="cog_worry_put_away">Ranger</string>
     <string name="cog_worry_stored">C\'est noté et rangé pour la nuit. Si ce souci revient au lit, rappelez-vous que vous vous en occuperez demain.</string>
-    <string name="cog_worry_reopen">Rouvrir ou effacer le carnet</string>
-    <string name="cog_worry_clear">Effacer le carnet</string>
+    <string name="cog_worry_reopen">Rouvrir</string>
+    <string name="cog_worry_clear">Effacer</string>
     <string name="cog_habits_title">Mes repères du soir et de la chambre</string>
     <string name="cog_habits_subtitle">Choisissez 1 à 3 habitudes simples pour accompagner votre fenêtre de sommeil cette semaine.</string>
     <string-array name="cog_habits_list">

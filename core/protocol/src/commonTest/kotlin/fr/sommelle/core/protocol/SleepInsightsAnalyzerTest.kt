@@ -5,6 +5,7 @@ import fr.sommelle.core.model.SleepQuality
 import fr.sommelle.core.model.SleepWindow
 import fr.sommelle.core.model.minusDays
 import fr.sommelle.core.model.of
+import fr.sommelle.core.model.ofMinutes
 import fr.sommelle.core.model.plusDays
 import fr.sommelle.core.model.plusMinutes
 import kotlin.test.Test
@@ -130,13 +131,17 @@ class SleepInsightsAnalyzerTest {
 
     @Test
     fun `une seule mauvaise nuit isolee ne fait pas basculer la tendance en baisse`() {
-        val stableGood = (0L until 13L).map { entry(it, solMinutes = 12, wasoMinutes = 0, lingerMorningMinutes = 5) }
-        val isolatedBad = listOf(entry(13L, solMinutes = 120, wasoMinutes = 90, lingerMorningMinutes = 5))
-        val report = SleepInsightsAnalyzer().analyze(stableGood + isolatedBad)
-
-        assertEquals(EfficiencyTrend.STABLE, report.efficiencyTrend)
-        assertNotNull(report.smoothedEfficiency)
-        assertNotNull(report.recentEfficiency)
-        assertTrue(report.smoothedEfficiency!! > report.recentEfficiency!!)
+        for (badNight in 7L..13L) {
+            val nights = (0L..13L).map { day ->
+                if (day == badNight) {
+                    entry(day, solMinutes = 120, wasoMinutes = 90, lingerMorningMinutes = 5)
+                } else {
+                    entry(day, solMinutes = 12, wasoMinutes = 0, lingerMorningMinutes = 5)
+                }
+            }
+            val report = SleepInsightsAnalyzer().analyze(nights)
+            assertEquals(EfficiencyTrend.STABLE, report.efficiencyTrend, "Nuit $badNight")
+            assertTrue(assertNotNull(report.smoothedEfficiency) > assertNotNull(report.recentEfficiency))
+        }
     }
 }

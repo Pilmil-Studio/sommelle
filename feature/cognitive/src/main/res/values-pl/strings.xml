@@ -6,7 +6,7 @@
     <string name="cog_next">Kolejne ćwiczenie: tydzień %1$d</string>
     <string name="cog_done">Zrobione</string>
     <string name="cog_open">Otwórz</string>
-    <string name="cog_finish">Ukończyłem to ćwiczenie</string>
+    <string name="cog_finish">Zakończ</string>
     <string name="cog_finished">Ćwiczenie zakończone. Możesz do niego wrócić w dowolnym momencie.</string>
     <string name="cog_out_of_scope">Te ćwiczenia są częścią programu, który nie jest dostosowany do Twojej sytuacji. Skonsultuj swój sen z lekarzem.</string>
     <string name="cog_step">Krok %1$d z %2$d</string>
@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">Mój wieczorny notatnik (na tym telefonie)</string>
     <string name="cog_worry_field_label">Co zaprząta mi głowę tego wieczoru</string>
     <string name="cog_worry_action_label">Najbliższy mały krok jutro (lub „nic do zrobienia dziś wieczorem”)</string>
-    <string name="cog_worry_put_away">Zamknij na noc</string>
+    <string name="cog_worry_put_away">Odłóż</string>
     <string name="cog_worry_stored">Zapisane i odłożone na noc. Jeśli ta myśl powróci w łóżku, przypomnij sobie, że zajmiesz się nią jutro.</string>
-    <string name="cog_worry_reopen">Otwórz ponownie lub wyczyść notatnik</string>
+    <string name="cog_worry_reopen">Otwórz ponownie</string>
     <string name="cog_worry_clear">Wyczyść notatnik</string>
     <string name="cog_habits_title">Nawyki wieczorne i sypialniane</string>
     <string name="cog_habits_subtitle">Wybierz 1 do 3 prostych nawyków, które będą wspierać Twoje okno snu w tym tygodniu.</string>

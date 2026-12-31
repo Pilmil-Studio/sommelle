@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -38,6 +39,7 @@ import fr.sommelle.core.presentation.AppLinks
 import fr.sommelle.core.presentation.CognitiveModule
 import fr.sommelle.feature.cognitive.ModuleScreen
 import fr.sommelle.feature.cognitive.ThoughtReframingScreen
+import fr.sommelle.feature.cognitive.ThoughtReframingStore
 import fr.sommelle.feature.cognitive.ModulesScreen
 import fr.sommelle.feature.cognitive.eraseEveningNotepad
 import fr.sommelle.feature.diary.DiaryScreen
@@ -167,6 +169,7 @@ fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHand
                     onOpenIntro = { navController.navigate(Routes.INTRO) },
                     onErased = {
                         eraseEveningNotepad(context)
+                        ThoughtReframingStore.clear(context.getSharedPreferences(ThoughtReframingStore.PREFS_NAME, android.content.Context.MODE_PRIVATE))
                         navController.navigate(Routes.ONBOARDING) { popUpTo(0) { inclusive = true } }
                         // popUpTo garde les états d'onglets enregistrés, qui réafficheraient les données effacées.
                         tabRoutes.forEach { navController.clearBackStack(it) }
@@ -192,6 +195,7 @@ fun SommelleApp(repository: SommelleRepository, link: String? = null, onLinkHand
 private fun BottomBar(navController: NavHostController, route: String?) {
     val label = stringResource(R.string.nav_label)
     NavigationBar(
+        tonalElevation = 0.dp,
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = Modifier.semantics { contentDescription = label },
     ) {

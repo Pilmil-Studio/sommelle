@@ -23,17 +23,17 @@
     <string name="home_extended_text">Il faut au moins %2$d nuits remplies sur les 7 derniers jours pour calculer vos horaires. Vous en avez %1$d pour l\'instant.</string>
     <string name="home_wake_title">Choisissez votre heure de lever</string>
     <string name="home_wake_text">Votre semaine d\'observation est terminée. Il reste à fixer l\'heure de lever, la même tous les jours.</string>
-    <string name="home_wake_button">Choisir mon heure de lever</string>
+    <string name="home_wake_button">Heure cible</string>
     <string name="home_partial_title">Votre programme</string>
     <string name="home_partial_text">Remplissez votre agenda chaque matin, et suivez les conseils si vous ne dormez pas la nuit.</string>
     <string name="home_out_title">Parlez-en à votre médecin</string>
     <string name="home_out_text">La méthode de Sommelle n\'est pas adaptée à votre situation. Un médecin pourra vous proposer une aide mieux adaptée.</string>
 
     <string name="home_night_missing">La %1$s n\'est pas encore remplie.</string>
-    <string name="home_fill_night">Remplir ma nuit</string>
+    <string name="home_fill_night">Noter</string>
     <string name="home_night_done">Votre nuit est enregistrée. À demain matin.</string>
-    <string name="home_fix_night">Corriger ma dernière nuit</string>
-    <string name="home_cant_sleep">Je n\'arrive pas à dormir</string>
+    <string name="home_fix_night">Corriger</string>
+    <string name="home_cant_sleep">Nuit difficile</string>
 
     <string name="wake_title">À quelle heure voulez-vous vous lever chaque matin ?</string>
     <string name="wake_text">Choisissez une heure tenable tous les jours, week-end compris. C\'est le repère qui stabilise votre sommeil.</string>
@@ -57,7 +57,7 @@
     <string name="home_nights_next">Semaine suivante</string>
     <string name="home_reminder_title">Un rappel le matin, si vous le souhaitez.</string>
     <string name="home_reminder_text">Il peut vous aider à noter vos nuits. Aucun rappel n\'est envoyé si la nuit est déjà notée.</string>
-    <string name="home_reminder_enable">Activer les rappels</string>
+    <string name="home_reminder_enable">Activer</string>
     <string name="home_reminder_dismiss">Non merci</string>
     <string name="wake_drowsiness_warning">Pendant les premières semaines, la somnolence peut augmenter. Si vous avez du mal à rester éveillé·e, ne conduisez pas et n\'utilisez pas de machine dangereuse.</string>
     <string name="home_sleepiness_title">Bilan de la semaine</string>

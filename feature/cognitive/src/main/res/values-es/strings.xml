@@ -6,7 +6,7 @@
     <string name="cog_next">Próximo ejercicio: semana %1$d</string>
     <string name="cog_done">Hecho</string>
     <string name="cog_open">Abrir</string>
-    <string name="cog_finish">He terminado este ejercicio</string>
+    <string name="cog_finish">Terminar</string>
     <string name="cog_finished">Ejercicio terminado. Puedes volver a consultarlo cuando quieras.</string>
     <string name="cog_out_of_scope">Estos ejercicios forman parte del programa, el cual no está adaptado a tu situación. Consulta a tu médico sobre tu sueño.</string>
     <string name="cog_step">Paso %1$d de %2$d</string>
@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">Mi libreta de noche (en este móvil)</string>
     <string name="cog_worry_field_label">Lo que me preocupa esta noche</string>
     <string name="cog_worry_action_label">Próxima pequeña acción mañana (o «nada que hacer esta noche»)</string>
-    <string name="cog_worry_put_away">Guardar para la noche</string>
+    <string name="cog_worry_put_away">Guardar</string>
     <string name="cog_worry_stored">Anotado y guardado para la noche. Si esta preocupación vuelve en la cama, recuerda que te ocuparás de ella mañana.</string>
-    <string name="cog_worry_reopen">Reabrir o vaciar la libreta</string>
+    <string name="cog_worry_reopen">Reabrir</string>
     <string name="cog_worry_clear">Vaciar libreta</string>
     <string name="cog_habits_title">Mis pautas de noche y de dormitorio</string>
     <string name="cog_habits_subtitle">Elige de 1 a 3 hábitos sencillos para acompañar tu ventana de sueño esta semana.</string>

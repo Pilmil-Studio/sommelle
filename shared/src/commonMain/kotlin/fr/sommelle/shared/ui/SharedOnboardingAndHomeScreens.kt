@@ -20,6 +20,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import fr.sommelle.core.data.ProgramSnapshot
@@ -254,14 +256,18 @@ fun SharedHomeScreen(
         }
 
         if (diaryAvailable) {
+            val haptics = LocalHapticFeedback.current
             val targetDate = toFill.firstOrNull() ?: today
             SharedButton(strings.fillNight, { onOpenDiary(targetDate) })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                (6 downTo 0).forEach { offset ->
+                for (offset in 6 downTo 0) {
                     val date = LocalDate.fromEpochDays(today.toEpochDays() - offset)
                     val filled = snapshot.entries.any { it.nightOf == date }
                     Surface(
-                        onClick = { onOpenDiary(date) },
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenDiary(date)
+                        },
                         shape = RoundedCornerShape(4.dp),
                         color = if (filled) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, if (filled) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outlineVariant),

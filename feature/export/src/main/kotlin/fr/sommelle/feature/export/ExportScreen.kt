@@ -2,7 +2,6 @@ package fr.sommelle.feature.export
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -208,13 +207,13 @@ fun ExportContent(
             title = { Text(stringResource(R.string.export_csv_warning_title)) },
             text = { Text(stringResource(R.string.export_csv_warning_text), style = MaterialTheme.typography.bodyMedium) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = {
                     confirmCsvShare = false
                     onShareCsv()
                 }) { Text(stringResource(R.string.export_csv_warning_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmCsvShare = false }) { Text(stringResource(R.string.export_csv_warning_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmCsvShare = false }) { Text(stringResource(R.string.export_csv_warning_cancel)) }
             },
         )
     }

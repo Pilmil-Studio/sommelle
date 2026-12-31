@@ -10,21 +10,21 @@
     <string name="settings_evening_unavailable">Буде доступно після розрахунку вашого вікна сну.</string>
     <string name="settings_notifications_off">Сповіщення Sommelle вимкнено в налаштуваннях телефона: нагадування не відображатимуться.</string>
     <string name="settings_for_doctor">Для вашого лікаря</string>
-    <string name="settings_report">Звіт для лікаря</string>
+    <string name="settings_report">Медичний звіт</string>
     <string name="settings_report_hint">Огляд програми та щоденника сну, щоб показати або надіслати лікарю.</string>
     <string name="settings_data">Ваші дані</string>
     <string name="settings_data_hint">Усі дані залишаються на телефоні. Нічого нікуди не передається.</string>
-    <string name="settings_import_csv">Імпортувати щоденник із CSV</string>
+    <string name="settings_import_csv">Імпортувати CSV</string>
     <string name="settings_import_result">Імпортовано ночей: %1$d.</string>
     <string name="settings_privacy_url">https://sommelle.pilmil.org/confidentialite.html</string>
     <string name="settings_privacy">Політика конфіденційності</string>
-    <string name="settings_erase">Видалити всі мої дані</string>
+    <string name="settings_erase">Видалити все</string>
     <string name="settings_erase_title">Видалити всі дані?</string>
     <string name="settings_erase_text">Ваш щоденник, розклад і відповіді буде видалено з цього пристрою. Цю дію не можна скасувати.</string>
     <string name="settings_erase_confirm">Видалити все</string>
     <string name="settings_erase_cancel">Скасувати</string>
     <string name="settings_help">Якщо ви переживаєте кризовий стан, цілодобово доступні безкоштовні лінії психологічної підтримки.</string>
-    <string name="settings_call_3114">Зателефонувати на 7333 (Україна)</string>
+    <string name="settings_call_3114">Зателефонувати 3114</string>
     <string name="settings_contact">Добровільний відгук</string>
     <string name="settings_contact_hint">Необов\'язковий відгук про застосунок, помилку чи пропозицію. Дані про сон не підставляються і не додаються, телеметрії немає. Не вказуйте медичних даних; із питань здоров\'я зверніться до лікаря.</string>
     <string name="settings_contact_button">Написати</string>
@@ -36,10 +36,10 @@
     <string name="settings_version" translatable="false">Sommelle %1$s</string>
     <string name="settings_commitment">100% офлайн • Без трекерів, без облікового запису • Відкритий вихідний код</string>
     <string name="settings_source">Вихідний код</string>
-    <string name="settings_replay_intro">Переглянути вступ ще раз</string>
+    <string name="settings_replay_intro">Переглянути вступ</string>
     <string name="settings_legal_title">Pilmil Studio · Правова інформація</string>
-    <string name="settings_backup_export">Зашифрована копія (.pilmil)</string>
-    <string name="settings_backup_restore">Відновити з копії</string>
+    <string name="settings_backup_export">Зашифрована копія</string>
+    <string name="settings_backup_restore">Відновити</string>
     <string name="backup_password">Пароль</string>
     <string name="backup_password_confirm">Підтвердьте</string>
     <string name="backup_cancel">Скасувати</string>
@@ -70,5 +70,5 @@
     <string name="night_end_label">Кінець ночі: %1$d:00</string>
     <string name="night_hour_earlier">На годину раніше</string>
     <string name="night_hour_later">На годину пізніше</string>
-    <string name="settings_review_button">Залишити відгук у Play Store</string>
+    <string name="settings_review_button">Залишити відгук</string>
 </resources>

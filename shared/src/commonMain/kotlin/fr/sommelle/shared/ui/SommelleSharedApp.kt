@@ -208,12 +208,13 @@ fun SommelleSharedApp(
                         ).forEach { (target, label) ->
                             val selected = route == target
                             TextButton(
+                                shape = MaterialTheme.shapes.small,
                                 onClick = { route = target },
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                             ) {
                                 Text(
                                     label,
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = MaterialTheme.typography.bodySmall,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }

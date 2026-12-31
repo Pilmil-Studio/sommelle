@@ -22,7 +22,7 @@
     <string name="home_extended_text">Potrzeba co najmniej %2$d nocy z ostatnich 7, aby obliczyć harmonogram. Masz dotąd %1$d.</string>
     <string name="home_wake_title">Wybierz porę wstawania</string>
     <string name="home_wake_text">Tydzień obserwacji dobiegł końca. Pozostało tylko ustawić stałą porę wstawania na każdy dzień.</string>
-    <string name="home_wake_button">Wybierz porę wstawania</string>
+    <string name="home_wake_button">Ustaw pobudkę</string>
     <string name="home_partial_title">Twój program</string>
     <string name="home_partial_text">Wypełniaj dziennik każdego ranka i stosuj wskazówki, gdy nie możesz zasnąć w nocy.</string>
     <string name="home_out_title">Porozmawiaj z lekarzem</string>
@@ -30,8 +30,8 @@
     <string name="home_night_missing">Twoja %1$s nie została jeszcze zapisana.</string>
     <string name="home_fill_night">Zapisz noc</string>
     <string name="home_night_done">Noc została zapisana. Do jutra rano.</string>
-    <string name="home_fix_night">Popraw ostatnią noc</string>
-    <string name="home_cant_sleep">Nie mogę spać</string>
+    <string name="home_fix_night">Popraw noc</string>
+    <string name="home_cant_sleep">Trudna noc</string>
     <string name="wake_title">O której godzinie chcesz wstawać każdego ranka?</string>
     <string name="wake_text">Wybierz porę, którą możesz utrzymać każdego dnia, również w weekendy. To kotwica stabilizująca Twój sen.</string>
     <string name="wake_suggested">Sugestia: Twoja typowa pora pobudki w tym tygodniu</string>

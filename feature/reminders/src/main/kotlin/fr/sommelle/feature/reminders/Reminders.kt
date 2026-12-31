@@ -157,7 +157,8 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
         fun ensureChannel(context: Context) {
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
-            val channel = NotificationChannel(CHANNEL_ID, context.getString(R.string.reminders_channel), NotificationManager.IMPORTANCE_DEFAULT)
+            val channel =
+        NotificationChannel(CHANNEL_ID, context.getString(R.string.reminders_channel), NotificationManager.IMPORTANCE_DEFAULT)
             channel.description = context.getString(R.string.reminders_channel_description)
             manager.createNotificationChannel(channel)
         }

@@ -126,7 +126,8 @@ class SettingsViewModel(private val repository: SommelleRepository, val backup: 
 @Composable
 fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onOpenIntro: () -> Unit, onErased: () -> Unit) {
     val context = LocalContext.current
-    val viewModel: SettingsViewModel = viewModel { SettingsViewModel(repository, BackupService.create(repository, context)) }
+    val viewModel: SettingsViewModel =
+        viewModel { SettingsViewModel(repository, BackupService.create(repository, context)) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val s = state ?: return
     var notificationsAllowed by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
@@ -144,25 +145,26 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
     var passphraseError by rememberSaveable { mutableStateOf<Int?>(null) }
     var pendingExportPassphrase by remember { mutableStateOf<CharArray?>(null) }
 
-    val pilmilExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        val pwd = pendingExportPassphrase
-        pendingExportPassphrase = null
-        if (uri != null && pwd != null) {
-            scope.launch {
-                try {
-                    val encrypted = viewModel.backup.create(pwd)
-                    withContext(Dispatchers.IO) {
-                        context.contentResolver.openOutputStream(uri)?.use { it.write(encrypted) }
+    val pilmilExporter =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            val pwd = pendingExportPassphrase
+            pendingExportPassphrase = null
+            if (uri != null && pwd != null) {
+                scope.launch {
+                    try {
+                        val encrypted = viewModel.backup.create(pwd)
+                        withContext(Dispatchers.IO) {
+                            context.contentResolver.openOutputStream(uri)?.use { it.write(encrypted) }
+                        }
+                        backupMessage = R.string.backup_saved
+                    } catch (_: Exception) {
+                        backupMessage = R.string.backup_save_failed
+                    } finally {
+                        pwd.fill('\u0000')
                     }
-                    backupMessage = R.string.backup_saved
-                } catch (_: Exception) {
-                    backupMessage = R.string.backup_save_failed
-                } finally {
-                    pwd.fill('\u0000')
                 }
             }
         }
-    }
 
     val csvPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         val selected = uri ?: return@rememberLauncherForActivityResult
@@ -226,6 +228,8 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
         val mismatch = passphraseConfirm.isNotEmpty() && passphraseInput != passphraseConfirm
         val valid = passphraseInput.isNotEmpty() && passphraseInput == passphraseConfirm
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { showExportDialog = false },
             title = { Text(stringResource(R.string.backup_export_title)) },
             text = {
@@ -237,6 +241,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(4.dp),
                     enabled = valid,
                     onClick = {
                         pendingExportPassphrase = passphraseInput.toCharArray()
@@ -248,7 +253,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
                 ) { Text(stringResource(R.string.backup_export_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { showExportDialog = false }) { Text(stringResource(R.string.backup_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { showExportDialog = false }) { Text(stringResource(R.string.backup_cancel)) }
             },
         )
     }
@@ -257,6 +262,8 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
     val container = pendingContainer
     if (container != null) {
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { pendingContainer = null },
             title = { Text(stringResource(R.string.backup_restore_title)) },
             text = {
@@ -273,6 +280,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(4.dp),
                     enabled = passphraseInput.isNotEmpty(),
                     onClick = {
                         val pwd = passphraseInput.toCharArray()
@@ -297,7 +305,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
                 ) { Text(stringResource(R.string.backup_restore_open)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingContainer = null }) { Text(stringResource(R.string.backup_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { pendingContainer = null }) { Text(stringResource(R.string.backup_cancel)) }
             },
         )
     }
@@ -306,11 +314,14 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
     val toRestore = pendingFull
     if (toRestore != null) {
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { pendingFull = null },
             title = { Text(stringResource(R.string.backup_confirm_title)) },
             text = { Text(stringResource(R.string.backup_confirm_text, toRestore.nights)) },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(4.dp),
                     onClick = {
                         pendingFull = null
                         scope.launch {
@@ -325,7 +336,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
                 ) { Text(stringResource(R.string.backup_confirm_yes)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingFull = null }) { Text(stringResource(R.string.backup_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { pendingFull = null }) { Text(stringResource(R.string.backup_cancel)) }
             },
         )
     }
@@ -435,7 +446,7 @@ fun SettingsContent(
         val feedbackSubject = stringResource(R.string.settings_feedback_subject)
         Section(stringResource(R.string.settings_contact)) {
             Text(stringResource(R.string.settings_contact_hint), style = MaterialTheme.typography.bodyMedium)
-            Text(FeedbackMailto.RECIPIENT, style = MaterialTheme.typography.labelMedium)
+            Text(FeedbackMailto.RECIPIENT, style = MaterialTheme.typography.bodyMedium)
             SommelleButton(
                 stringResource(R.string.settings_contact_button),
                 { uriHandler.openSafely(FeedbackMailto.buildUri(feedbackSubject)) },
@@ -470,14 +481,16 @@ fun SettingsContent(
 
     if (confirmErase) {
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { confirmErase = false },
             title = { Text(stringResource(R.string.settings_erase_title)) },
             text = { Text(stringResource(R.string.settings_erase_text)) },
             confirmButton = {
-                TextButton(onClick = { confirmErase = false; onErase() }) { Text(stringResource(R.string.settings_erase_confirm)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmErase = false; onErase() }) { Text(stringResource(R.string.settings_erase_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmErase = false }) { Text(stringResource(R.string.settings_erase_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmErase = false }) { Text(stringResource(R.string.settings_erase_cancel)) }
             },
         )
     }

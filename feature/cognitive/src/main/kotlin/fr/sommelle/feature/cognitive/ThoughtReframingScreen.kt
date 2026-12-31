@@ -49,7 +49,8 @@ import fr.sommelle.core.presentation.ThoughtRecord
 @Composable
 fun ThoughtReframingScreen(repository: SommelleRepository, onBack: () -> Unit) {
     val context = LocalContext.current
-    val prefs = remember(context) { context.getSharedPreferences(ThoughtReframingStore.PREFS_NAME, Context.MODE_PRIVATE) }
+    val prefs =
+        remember(context) { context.getSharedPreferences(ThoughtReframingStore.PREFS_NAME, Context.MODE_PRIVATE) }
     var records by remember { mutableStateOf(ThoughtReframingStore.load(prefs)) }
 
     ThoughtReframingContent(
@@ -280,17 +281,19 @@ fun ThoughtReframingContent(
 
     if (confirmClear) {
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { confirmClear = false },
             title = { Text(stringResource(R.string.reframe_clear_title)) },
             text = { Text(stringResource(R.string.reframe_clear_text)) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = {
                     confirmClear = false
                     onClearAll()
                 }) { Text(stringResource(R.string.reframe_clear)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.reframe_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmClear = false }) { Text(stringResource(R.string.reframe_cancel)) }
             },
         )
     }

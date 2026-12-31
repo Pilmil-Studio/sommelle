@@ -10,21 +10,21 @@
     <string name="settings_evening_unavailable">Available once your sleep window has been calculated.</string>
     <string name="settings_notifications_off">Sommelle notifications are turned off in your phone settings: reminders cannot be shown.</string>
     <string name="settings_for_doctor">For your doctor</string>
-    <string name="settings_report">Summary for my doctor</string>
+    <string name="settings_report">Clinician report</string>
     <string name="settings_report_hint">A summary of your program and your diary, to show or share.</string>
     <string name="settings_data">Your data</string>
     <string name="settings_data_hint">Everything stays on your phone. Nothing is sent.</string>
-    <string name="settings_import_csv">Import a CSV diary</string>
+    <string name="settings_import_csv">Import CSV</string>
     <string name="settings_import_result">%1$d night(s) imported into your diary.</string>
     <string name="settings_privacy_url">https://sommelle.pilmil.org/en/privacy.html</string>
     <string name="settings_privacy">Privacy policy</string>
-    <string name="settings_erase">Erase all my data</string>
+    <string name="settings_erase">Erase everything</string>
     <string name="settings_erase_title">Erase all your data?</string>
     <string name="settings_erase_text">Your diary, your schedule and your answers will be deleted from this phone. This cannot be undone.</string>
     <string name="settings_erase_confirm">Erase everything</string>
     <string name="settings_erase_cancel">Cancel</string>
     <string name="settings_help">If you are going through a hard time, reach out now: call your local emergency number or a crisis line in your country, such as 988 in the United States. In France, 3114 is free, day and night.</string>
-    <string name="settings_call_3114">Call 3114 (France)</string>
+    <string name="settings_call_3114">Call 3114</string>
     <string name="settings_contact">Voluntary feedback</string>
     <string name="settings_contact_hint">Optional feedback on the app, a bug or a suggestion. No sleep data is pre-filled or attached, and there is no telemetry. Please leave out health information; for health questions, see your doctor.</string>
     <string name="settings_contact_button">Write</string>
@@ -36,10 +36,10 @@
     <string name="settings_version" translatable="false">Sommelle %1$s</string>
     <string name="settings_commitment">100% offline • Zero trackers, zero account • Open and auditable source code</string>
     <string name="settings_source">Source code</string>
-    <string name="settings_replay_intro">Review the introduction</string>
+    <string name="settings_replay_intro">Review introduction</string>
     <string name="settings_legal_title">Pilmil Studio · Legal notice</string>
-    <string name="settings_backup_export">Encrypted backup (.pilmil)</string>
-    <string name="settings_backup_restore">Restore a backup</string>
+    <string name="settings_backup_export">Encrypted backup</string>
+    <string name="settings_backup_restore">Restore</string>
     <string name="backup_password">Password</string>
     <string name="backup_password_confirm">Confirm</string>
     <string name="backup_cancel">Cancel</string>
@@ -70,5 +70,5 @@
     <string name="night_end_label">Night ends at %1$d:00</string>
     <string name="night_hour_earlier">One hour earlier</string>
     <string name="night_hour_later">One hour later</string>
-    <string name="settings_review_button">Leave a review on the Play Store</string>
+    <string name="settings_review_button">Leave review</string>
 </resources>

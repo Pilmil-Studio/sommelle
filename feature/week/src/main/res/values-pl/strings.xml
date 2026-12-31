@@ -26,15 +26,15 @@
     <string name="week_legend_bed">W łóżku</string>
     <string name="week_legend_sleep">Sen</string>
     <string name="week_chart_empty">Wykres pojawi się po zapisaniu kilku nocy.</string>
-    <string name="week_how_title">Jak obliczane jest moje okno?</string>
+    <string name="week_how_title">Obliczenia</string>
     <string name="week_how_text" formatted="false">W każdym tygodniu Sommelle porównuje czas snu z czasem spędzonym w łóżku. Od 85% (od 65. roku życia 80%) okno wydłuża się o 15 minut; poniżej 80% (od 65. roku życia 75%) skraca się o 15 minut, nie schodząc poniżej 6 godzin. Pomiędzy tymi wartościami pozostaje bez zmian. Jeśli w ciągu dnia mimowolnie zasnąłeś(-aś), okno się nie skraca. Godzina wstawania nigdy się nie zmienia.</string>
-    <string name="week_relapse_title">Co zrobić, gdy gorsza noc powróci?</string>
+    <string name="week_relapse_title">Trudne noce</string>
     <string name="week_relapse_text">Pojedyncza gorsza noc (stres, podróż, wydarzenie) jest czymś normalnym i nie oznacza powrotu bezsenności:\n• Następnego ranka: wstań o stałej porze, nie dosypiaj.\n• W ciągu dnia: unikaj drzemek, aby zachować presję snu na wieczór.\n• W nocy: jeśli sen nie przychodzi, wyjdź z łóżka na około 20 minut i nie sprawdzaj godziny.\n• Jeśli trudne noce trwają dłużej niż 5 dni: wróć do zawężonego okna snu na 1–2 tygodnie.\n• Jeśli trwa to dłużej niż 2–3 tygodnie, porozmawiaj z lekarzem.</string>
     <string name="week_outcome_title">Podsumowanie programu</string>
     <string name="week_outcome_text">Twój tydzień obserwacji w porównaniu z ostatnimi siedmioma nocami.</string>
     <string name="week_outcome_before">Na początku</string>
     <string name="week_outcome_after">Dziś</string>
-    <string name="week_report_button">Raport dla mojego lekarza</string>
+    <string name="week_report_button">Raport medyczny</string>
     <string name="week_drowsiness_reminder">W pierwszych tygodniach senność może się nasilić. Jeśli trudno Ci utrzymać się na jawie, nie prowadź pojazdów i nie obsługuj niebezpiecznych maszyn.</string>
     <string name="week_held_title">Twoje okno nie skraca się w tym tygodniu</string>
     <string name="week_held_text">Okno się nie skraca: pozostaje bez zmian.</string>

@@ -10,7 +10,7 @@
     <string name="settings_evening_unavailable">Verfügbar, sobald dein Schlaffenster berechnet wurde.</string>
     <string name="settings_notifications_off">Mitteilungen für Sommelle sind in den Telefoneinstellungen deaktiviert: Erinnerungen können nicht angezeigt werden.</string>
     <string name="settings_for_doctor">Für deine Ärztin / deinen Arzt</string>
-    <string name="settings_report">Bericht für die Arztpraxis</string>
+    <string name="settings_report">Arztbericht</string>
     <string name="settings_report_hint">Eine Übersicht über dein Programm und Tagebuch zum Zeigen oder Teilen.</string>
     <string name="settings_data">Deine Daten</string>
     <string name="settings_data_hint">Alles bleibt auf deinem Handy. Nichts wird übertragen.</string>
@@ -18,13 +18,13 @@
     <string name="settings_import_result">%1$d Nacht/Nächte in dein Tagebuch importiert.</string>
     <string name="settings_privacy_url">https://sommelle.pilmil.org/confidentialite.html</string>
     <string name="settings_privacy">Datenschutzerklärung</string>
-    <string name="settings_erase">Alle meine Daten löschen</string>
+    <string name="settings_erase">Alles löschen</string>
     <string name="settings_erase_title">Alle Daten löschen?</string>
     <string name="settings_erase_text">Dein Tagebuch, deine Zeiten und deine Antworten werden unwiderruflich von diesem Gerät gelöscht.</string>
     <string name="settings_erase_confirm">Alles löschen</string>
     <string name="settings_erase_cancel">Abbrechen</string>
     <string name="settings_help">Wenn du eine schwere Zeit durchmachst, ist die TelefonSeelsorge rund um die Uhr kostenlos erreichbar.</string>
-    <string name="settings_call_3114">0800 111 0 111 anrufen (D)</string>
+    <string name="settings_call_3114">3114 anrufen</string>
     <string name="settings_contact">Freiwillige Rückmeldung</string>
     <string name="settings_contact_hint">Optionales Feedback zur App, zu Fehlern oder Vorschlägen. Es werden keine Schlafdaten vorausgefüllt oder angehängt und es gibt keine Telemetrie. Bitte gib keine Gesundheitsdaten an; bei Gesundheitsfragen wende dich an medizinisches Fachpersonal.</string>
     <string name="settings_contact_button">Schreiben</string>
@@ -36,9 +36,9 @@
     <string name="settings_version" translatable="false">Sommelle %1$s</string>
     <string name="settings_commitment">100 % offline • Keine Tracker, kein Konto • Freier und auditierbarer Quellcode</string>
     <string name="settings_source">Quellcode</string>
-    <string name="settings_replay_intro">Einführung noch einmal ansehen</string>
+    <string name="settings_replay_intro">Einführung ansehen</string>
     <string name="settings_legal_title">Pilmil Studio · Impressum</string>
-    <string name="settings_backup_export">Verschlüsselte Sicherung (.pilmil)</string>
+    <string name="settings_backup_export">Verschlüsselte Sicherung</string>
     <string name="settings_backup_restore">Sicherung wiederherstellen</string>
     <string name="backup_password">Passwort</string>
     <string name="backup_password_confirm">Bestätigen</string>
@@ -70,5 +70,5 @@
     <string name="night_end_label">Ende der Nacht: %1$d Uhr</string>
     <string name="night_hour_earlier">Eine Stunde früher</string>
     <string name="night_hour_later">Eine Stunde später</string>
-    <string name="settings_review_button">Bewertung im Play Store abgeben</string>
+    <string name="settings_review_button">Bewertung abgeben</string>
 </resources>

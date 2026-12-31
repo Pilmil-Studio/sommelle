@@ -1,5 +1,7 @@
 package fr.sommelle.core.presentation
 
+import fr.sommelle.core.model.systemLanguageCode
+
 /** Outils d'apaisement et de contrôle du stimulus disponibles en mode nuit (sans horloge ni score). */
 enum class NightTool {
     STIMULUS_CONTROL,
