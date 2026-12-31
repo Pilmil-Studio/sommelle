@@ -51,4 +51,10 @@
     <string name="diary_issue_order">Час вказано не по порядку. Перевірте час, коли лягли, прокинулися та встали.</string>
     <string name="diary_issue_ok">Правильно</string>
     <string name="diary_go_faster">Швидше</string>
+    <string name="diary_frieze_description">Шкала ночі з %1$s до %2$s</string>
+    <string name="diary_frieze_bed_handle">Повзунок сну, %1$s</string>
+    <string name="diary_frieze_wake_handle">Повзунок пробудження, %1$s</string>
+    <string name="diary_frieze_minus_15">На 15 хвилин раніше</string>
+    <string name="diary_frieze_plus_15">На 15 хвилин пізніше</string>
+    <string name="diary_frieze_hint">Перетягніть повзунки, щоб налаштувати час сну або пробудження.</string>
 </resources>

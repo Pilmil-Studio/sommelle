@@ -51,4 +51,10 @@
     <string name="diary_issue_order">Godziny nie są w porządku chronologicznym. Sprawdź porę snu, wybudzenie i wstanie.</string>
     <string name="diary_issue_ok">Prawidłowo</string>
     <string name="diary_go_faster">Przejdź szybciej</string>
+    <string name="diary_frieze_description">Oś czasu nocy od %1$s do %2$s</string>
+    <string name="diary_frieze_bed_handle">Suwak pory snu, %1$s</string>
+    <string name="diary_frieze_wake_handle">Suwak wybudzenia, %1$s</string>
+    <string name="diary_frieze_minus_15">15 minut wcześniej</string>
+    <string name="diary_frieze_plus_15">15 minut później</string>
+    <string name="diary_frieze_hint">Przesuń suwaki, aby dostosować porę snu lub wybudzenia.</string>
 </resources>

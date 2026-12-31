@@ -16,7 +16,7 @@
     <string name="settings_data_hint">Tout reste sur votre téléphone. Rien n\'est envoyé.</string>
     <string name="settings_import_csv">Importer un agenda CSV</string>
     <string name="settings_import_result">%1$d nuit(s) importée(s) dans votre agenda.</string>
-    <string name="settings_privacy_url">https://pilmil-studio.github.io/sommelle/confidentialite.html</string>
+    <string name="settings_privacy_url">https://sommelle.pilmil.org/confidentialite.html</string>
     <string name="settings_privacy">Politique de confidentialité</string>
     <string name="settings_erase">Effacer toutes mes données</string>
     <string name="settings_erase_title">Effacer toutes vos données ?</string>
@@ -34,12 +34,6 @@
     <string name="settings_version" translatable="false">Sommelle %1$s</string>
     <string name="settings_commitment">100 % hors-ligne • Zéro pisteur, zéro compte • Code source libre et auditable</string>
     <string name="settings_source">Code source</string>
-    <string name="settings_suite_title">Dans la même démarche</string>
-    <string name="settings_suite_subtitle">Applications libres, 100 % hors-ligne et respectueuses de votre santé.</string>
-    <string name="settings_app_respire_name">Respire</string>
-    <string name="settings_app_respire_desc">Pause de respiration &amp; anti-doomscrolling, libre et sans compte</string>
-    <string name="settings_app_lunaison_name">Lunaison</string>
-    <string name="settings_app_lunaison_desc">Suivi du cycle menstruel &amp; santé hormonale, libre et sans compte</string>
     <string name="settings_replay_intro">Revoir l\'introduction</string>
     <string name="settings_legal_title">Pilmil Studio · Mentions légales</string>
     <string name="settings_backup_export">Sauvegarde chiffrée (.pilmil)</string>

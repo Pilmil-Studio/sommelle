@@ -273,6 +273,7 @@ object Samples {
 
     private object NoActions : DiaryActions {
         override fun shift(field: TimeField, minutes: Long) = Unit
+        override fun setTime(field: TimeField, value: LocalTime) = Unit
         override fun sleepOnset(minutes: Long) = Unit
         override fun awakeningCount(count: Int) = Unit
         override fun awakeMinutes(minutes: Long) = Unit

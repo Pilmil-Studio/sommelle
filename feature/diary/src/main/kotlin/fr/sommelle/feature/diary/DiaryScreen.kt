@@ -78,6 +78,7 @@ fun DiaryContent(s: DiaryState, actions: DiaryActions, onClose: () -> Unit) {
         DiaryMode.SUMMARY -> Summary(
             state = s,
             onEdit = actions::editFromSummary,
+            onSetTime = actions::setTime,
             onConfirm = { actions.save(onClose) },
             onGuided = actions::guidedFromStart,
             onBack = onClose,
@@ -195,6 +196,7 @@ private fun TimeQuestion(@StringRes title: Int, @StringRes hint: Int?, draft: Di
 private fun Summary(
     state: DiaryState,
     onEdit: (DiaryStep) -> Unit,
+    onSetTime: (TimeField, kotlinx.datetime.LocalTime) -> Unit,
     onConfirm: () -> Unit,
     onGuided: () -> Unit,
     onBack: () -> Unit,
@@ -230,6 +232,12 @@ private fun Summary(
         Text(stringResource(R.string.diary_summary_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         d.prefillSource?.let { PrefillLine(it) }
         state.blockingIssue?.let { IssueCard(it, onFixIssue) }
+        NightFrieze(
+            bedTime = d.bedTime,
+            finalWake = d.finalWake,
+            onBedTimeChange = { onSetTime(TimeField.BED_TIME, it) },
+            onFinalWakeChange = { onSetTime(TimeField.FINAL_WAKE, it) },
+        )
         Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
             Column {
                 rows.forEachIndexed { index, (step, label, value) ->

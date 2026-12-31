@@ -56,4 +56,10 @@
     <string name="diary_issue_order">Les heures ne se suivent pas. Vérifiez le coucher, le réveil et le lever.</string>
     <string name="diary_issue_ok">Corriger</string>
     <string name="diary_go_faster">Aller plus vite</string>
+    <string name="diary_frieze_description">Frise de la nuit, de %1$s à %2$s</string>
+    <string name="diary_frieze_bed_handle">Poignée du coucher, %1$s</string>
+    <string name="diary_frieze_wake_handle">Poignée du réveil, %1$s</string>
+    <string name="diary_frieze_minus_15">15 minutes plus tôt</string>
+    <string name="diary_frieze_plus_15">15 minutes plus tard</string>
+    <string name="diary_frieze_hint">Glissez les poignées pour ajuster le coucher ou le réveil.</string>
 </resources>
