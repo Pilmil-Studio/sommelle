@@ -238,11 +238,17 @@ private fun Summary(
             onBedTimeChange = { onSetTime(TimeField.BED_TIME, it) },
             onFinalWakeChange = { onSetTime(TimeField.FINAL_WAKE, it) },
         )
-        Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
+        Surface(
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 0.dp,
+            tonalElevation = 0.dp,
+        ) {
             Column {
-                rows.forEachIndexed { index, (step, label, value) ->
-                    if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
+                rows.forEach { (step, label, value) ->
                     SummaryRow(label, value, onClick = { onEdit(step) })
+                    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
                 }
             }
         }

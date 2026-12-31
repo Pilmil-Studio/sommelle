@@ -6,7 +6,7 @@
     <string name="cog_next">Kolejne ćwiczenie: tydzień %1$d</string>
     <string name="cog_done">Zrobione</string>
     <string name="cog_open">Otwórz</string>
-    <string name="cog_finish">Ukończyłem to ćwiczenie</string>
+    <string name="cog_finish">Zakończ</string>
     <string name="cog_finished">Ćwiczenie zakończone. Możesz do niego wrócić w dowolnym momencie.</string>
     <string name="cog_out_of_scope">Te ćwiczenia są częścią programu, który nie jest dostosowany do Twojej sytuacji. Skonsultuj swój sen z lekarzem.</string>
     <string name="cog_step">Krok %1$d z %2$d</string>
@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">Mój wieczorny notatnik (na tym telefonie)</string>
     <string name="cog_worry_field_label">Co zaprząta mi głowę tego wieczoru</string>
     <string name="cog_worry_action_label">Najbliższy mały krok jutro (lub „nic do zrobienia dziś wieczorem”)</string>
-    <string name="cog_worry_put_away">Zamknij na noc</string>
+    <string name="cog_worry_put_away">Odłóż</string>
     <string name="cog_worry_stored">Zapisane i odłożone na noc. Jeśli ta myśl powróci w łóżku, przypomnij sobie, że zajmiesz się nią jutro.</string>
-    <string name="cog_worry_reopen">Otwórz ponownie lub wyczyść notatnik</string>
+    <string name="cog_worry_reopen">Otwórz ponownie</string>
     <string name="cog_worry_clear">Wyczyść notatnik</string>
     <string name="cog_habits_title">Nawyki wieczorne i sypialniane</string>
     <string name="cog_habits_subtitle">Wybierz 1 do 3 prostych nawyków, które będą wspierać Twoje okno snu w tym tygodniu.</string>
@@ -86,4 +86,36 @@ To zrozumiały lęk, lecz nocne rozmyślanie o tym tylko podtrzymuje czuwanie. B
         <item>Brzuch i plecy: wciągnij lekko brzuch i wyprostuj plecy, a następnie rozluźnij z powolnym wydechem.</item>
         <item>Nogi i stopy: wyprostuj nogi i obciągnij palce stóp, po czym rozluźnij. Pozostań przez chwilę w stanie pełnego odprężenia.</item>
     </string-array>
+
+    <string name="reframe_entry_label">Przeformułowanie myśli</string>
+    <string name="reframe_entry_summary">Spokojnie przepracuj lękową myśl o śnie lokalnie w czterech krokach.</string>
+    <string name="reframe_title">Przeformułuj myśl</string>
+    <string name="reframe_next">Dalej</string>
+    <string name="reframe_prev">Wstecz</string>
+    <string name="reframe_save">Zapisz</string>
+    <string name="reframe_saved">Zapisano na tym telefonie.</string>
+    <string name="reframe_step_1_label">Krok 1 · Myśl automatyczna</string>
+    <string name="reframe_step_1_prompt">Jaka myśl wywołuje dziś napięcie?</string>
+    <string name="reframe_examples_label">Częste przykłady</string>
+    <string-array name="reframe_examples">
+        <item>Jeśli teraz nie zasnę, jutrzejszy dzień przepadnie.</item>
+        <item>Całkowicie straciłem kontrolę nad snem.</item>
+        <item>Jedna gorsza noc oznacza gorszy cały tydzień.</item>
+    </string-array>
+    <string name="reframe_step_2_label">Krok 2 · Pułapka myślowa (opcjonalnie)</string>
+    <string name="reframe_step_2_prompt">Wybierz pasujący wzorzec lub przejdź dalej.</string>
+    <string name="reframe_dist_catastrophizing">Wyobrażanie najgorszego</string>
+    <string name="reframe_dist_all_or_nothing">Wszystko albo nic</string>
+    <string name="reframe_dist_fortune_telling">Przewidywanie jutra</string>
+    <string name="reframe_dist_loss_of_control">Poczucie bezsilności</string>
+    <string name="reframe_dist_overgeneralization">Uogólnianie</string>
+    <string name="reframe_step_3_label">Krok 3 · Fakty</string>
+    <string name="reframe_step_3_prompt">Co naprawdę wydarzyło się po wcześniejszych trudnych nocach?</string>
+    <string name="reframe_step_4_label">Krok 4 · Spokojniejsze ujęcie</string>
+    <string name="reframe_step_4_prompt">Zapisz bardziej realistyczną myśl.</string>
+    <string name="reframe_history_title">Zapisane lokalnie</string>
+    <string name="reframe_clear">Usuń</string>
+    <string name="reframe_clear_title">Usunąć wpisy?</string>
+    <string name="reframe_clear_text">Wszystkie wpisy zostaną usunięte z tego telefonu.</string>
+    <string name="reframe_cancel">Anuluj</string>
 </resources>

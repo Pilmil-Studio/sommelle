@@ -10,7 +10,6 @@ import fr.sommelle.core.protocol.PeriodSummary
 import fr.sommelle.core.protocol.ProtocolConfig
 import kotlinx.datetime.LocalDate
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /**
  * Ressenti de la journée, demandé au début puis à la fin du programme :

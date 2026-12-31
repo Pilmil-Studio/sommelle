@@ -2,21 +2,22 @@ package fr.sommelle.feature.export
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -28,14 +29,17 @@ import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.BackPill
 import fr.sommelle.core.designsystem.ComparisonRow
 import fr.sommelle.core.designsystem.ComparisonTable
+import fr.sommelle.core.designsystem.FlatSection
 import fr.sommelle.core.designsystem.InfoLine
 import fr.sommelle.core.designsystem.ScreenScaffold
 import fr.sommelle.core.designsystem.ScreenTitle
+import fr.sommelle.core.designsystem.SectionLabel
 import fr.sommelle.core.designsystem.SommelleButton
 import fr.sommelle.core.designsystem.SommelleButtonStyle
 import fr.sommelle.core.designsystem.SommelleIcons
 import fr.sommelle.core.presentation.ClinicianReport
 import fr.sommelle.core.presentation.DiaryCsv
+import fr.sommelle.core.protocol.SleepFactorType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -113,7 +117,9 @@ fun ExportContent(
     onShareCsv: () -> Unit,
     hasData: Boolean = true,
     failed: Boolean = false,
+    initialShowCsvWarning: Boolean = false,
 ) {
+    var confirmCsvShare by rememberSaveable { mutableStateOf(initialShowCsvWarning) }
     ScreenScaffold(
         bottom = {
             if (failed) {
@@ -127,15 +133,16 @@ fun ExportContent(
             }
             if (!hasData) Text(stringResource(R.string.export_nothing), style = MaterialTheme.typography.bodyMedium)
             SommelleButton(stringResource(R.string.export_share_pdf), onSharePdf, enabled = hasData)
-            SommelleButton(stringResource(R.string.export_share_csv), onShareCsv, style = SommelleButtonStyle.Quiet, enabled = hasData)
+            SommelleButton(stringResource(R.string.export_share_csv), { confirmCsvShare = true }, style = SommelleButtonStyle.Quiet, enabled = hasData)
         },
     ) {
         BackPill(onBack)
+        SectionLabel(stringResource(R.string.export_non_diagnostic_banner))
         ScreenTitle(stringResource(R.string.export_title))
         Text(stringResource(R.string.export_intro), style = MaterialTheme.typography.bodyMedium)
         InfoLine(SommelleIcons.History, stringResource(R.string.export_share_hint))
 
-        Card(stringResource(R.string.export_program)) {
+        FlatSection(label = stringResource(R.string.export_program)) {
             Line(stringResource(R.string.export_started, report.programStart) + " · " + report.programWeek)
             Line(stringResource(R.string.export_age, report.ageBand))
             Line(stringResource(R.string.export_pathway, report.pathway))
@@ -143,12 +150,12 @@ fun ExportContent(
         }
 
         if (report.safetyNotes.isNotEmpty()) {
-            Card(stringResource(R.string.export_safety)) {
+            FlatSection(label = stringResource(R.string.export_safety)) {
                 report.safetyNotes.forEach { Line("• $it") }
             }
         }
 
-        Card(stringResource(R.string.export_weeks)) {
+        FlatSection(label = stringResource(R.string.export_weeks)) {
             if (report.weeks.isEmpty()) Line(stringResource(R.string.export_empty))
             report.weeks.forEach { week ->
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -167,7 +174,7 @@ fun ExportContent(
         }
 
         if (report.outcome.isNotEmpty()) {
-            Card(stringResource(R.string.export_outcome)) {
+            FlatSection(label = stringResource(R.string.export_outcome)) {
                 ComparisonTable(
                     beforeTitle = stringResource(R.string.export_pdf_baseline),
                     afterTitle = stringResource(R.string.export_outcome_today),
@@ -176,17 +183,39 @@ fun ExportContent(
             }
         }
 
+        if (report.observedFactors.isNotEmpty()) {
+            FlatSection(label = stringResource(R.string.export_factors_title)) {
+                report.observedFactors.forEach { factor ->
+                    val res = when (factor.type) {
+                        SleepFactorType.WAKE_VARIABILITY -> R.string.export_factor_wake_variability
+                        SleepFactorType.PRE_SLEEP_AWAKE_IN_BED -> R.string.export_factor_pre_sleep
+                        SleepFactorType.MORNING_LINGER_IN_BED -> R.string.export_factor_morning_linger
+                    }
+                    Line("• " + stringResource(res, factor.affectedNights, factor.exposedNights))
+                }
+            }
+        }
+
         Text(stringResource(R.string.export_disclaimer), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-}
 
-@Composable
-private fun Card(title: String, content: @Composable () -> Unit) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            content()
-        }
+    if (confirmCsvShare) {
+        AlertDialog(
+            onDismissRequest = { confirmCsvShare = false },
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
+            title = { Text(stringResource(R.string.export_csv_warning_title)) },
+            text = { Text(stringResource(R.string.export_csv_warning_text), style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = {
+                    confirmCsvShare = false
+                    onShareCsv()
+                }) { Text(stringResource(R.string.export_csv_warning_confirm)) }
+            },
+            dismissButton = {
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmCsvShare = false }) { Text(stringResource(R.string.export_csv_warning_cancel)) }
+            },
+        )
     }
 }
 

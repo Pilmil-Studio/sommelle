@@ -6,7 +6,7 @@
     <string name="cog_next">Próximo ejercicio: semana %1$d</string>
     <string name="cog_done">Hecho</string>
     <string name="cog_open">Abrir</string>
-    <string name="cog_finish">He terminado este ejercicio</string>
+    <string name="cog_finish">Terminar</string>
     <string name="cog_finished">Ejercicio terminado. Puedes volver a consultarlo cuando quieras.</string>
     <string name="cog_out_of_scope">Estos ejercicios forman parte del programa, el cual no está adaptado a tu situación. Consulta a tu médico sobre tu sueño.</string>
     <string name="cog_step">Paso %1$d de %2$d</string>
@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">Mi libreta de noche (en este móvil)</string>
     <string name="cog_worry_field_label">Lo que me preocupa esta noche</string>
     <string name="cog_worry_action_label">Próxima pequeña acción mañana (o «nada que hacer esta noche»)</string>
-    <string name="cog_worry_put_away">Guardar para la noche</string>
+    <string name="cog_worry_put_away">Guardar</string>
     <string name="cog_worry_stored">Anotado y guardado para la noche. Si esta preocupación vuelve en la cama, recuerda que te ocuparás de ella mañana.</string>
-    <string name="cog_worry_reopen">Reabrir o vaciar la libreta</string>
+    <string name="cog_worry_reopen">Reabrir</string>
     <string name="cog_worry_clear">Vaciar libreta</string>
     <string name="cog_habits_title">Mis pautas de noche y de dormitorio</string>
     <string name="cog_habits_subtitle">Elige de 1 a 3 hábitos sencillos para acompañar tu ventana de sueño esta semana.</string>
@@ -86,4 +86,36 @@ Es una preocupación comprensible, pero pensar en ello por la noche perpetúa el
         <item>Abdomen y espalda: mete el abdomen y endereza la espalda, luego relaja respirando con lentitud.</item>
         <item>Piernas y pies: estira las piernas y extiende las puntas de los pies, luego suelta. Permanece unos instantes disfrutando de esta relajación.</item>
     </string-array>
+
+    <string name="reframe_entry_label">Reestructuración cognitiva</string>
+    <string name="reframe_entry_summary">Analiza localmente un pensamiento ansioso sobre el sueño en cuatro pasos.</string>
+    <string name="reframe_title">Reencuadrar un pensamiento</string>
+    <string name="reframe_next">Siguiente</string>
+    <string name="reframe_prev">Atrás</string>
+    <string name="reframe_save">Guardar</string>
+    <string name="reframe_saved">Guardado en este teléfono.</string>
+    <string name="reframe_step_1_label">Paso 1 · Pensamiento automático</string>
+    <string name="reframe_step_1_prompt">¿Qué pensamiento te tensa esta noche?</string>
+    <string name="reframe_examples_label">Ejemplos frecuentes</string>
+    <string-array name="reframe_examples">
+        <item>Si no duermo ahora, mañana será un desastre.</item>
+        <item>He perdido todo el control sobre mi sueño.</item>
+        <item>Una mala noche significa una mala semana.</item>
+    </string-array>
+    <string name="reframe_step_2_label">Paso 2 · Trampa mental (opcional)</string>
+    <string name="reframe_step_2_prompt">Elige el patrón más cercano o continúa.</string>
+    <string name="reframe_dist_catastrophizing">Imaginar lo peor</string>
+    <string name="reframe_dist_all_or_nothing">Todo o nada</string>
+    <string name="reframe_dist_fortune_telling">Predecir mañana</string>
+    <string name="reframe_dist_loss_of_control">Sensación de impotencia</string>
+    <string name="reframe_dist_overgeneralization">Generalización</string>
+    <string name="reframe_step_3_label">Paso 3 · Hechos</string>
+    <string name="reframe_step_3_prompt">¿Qué ocurrió realmente tras otras malas noches?</string>
+    <string name="reframe_step_4_label">Paso 4 · Visión matizada</string>
+    <string name="reframe_step_4_prompt">Escribe un pensamiento más realista y calmado.</string>
+    <string name="reframe_history_title">Notas locales</string>
+    <string name="reframe_clear">Borrar</string>
+    <string name="reframe_clear_title">¿Borrar las notas?</string>
+    <string name="reframe_clear_text">Todas las notas de reestructuración se eliminarán de este teléfono.</string>
+    <string name="reframe_cancel">Cancelar</string>
 </resources>

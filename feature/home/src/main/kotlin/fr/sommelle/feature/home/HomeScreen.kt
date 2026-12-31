@@ -14,23 +14,22 @@ import androidx.compose.material3.IconButton
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -45,8 +44,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -57,11 +63,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.sommelle.core.data.SommelleRepository
 import fr.sommelle.core.designsystem.ChoiceGrid
+import fr.sommelle.core.designsystem.FlatSection
 import fr.sommelle.core.designsystem.ScreenScaffold
+import fr.sommelle.core.designsystem.SectionLabel
 import fr.sommelle.core.designsystem.YesNoButtons
 import fr.sommelle.core.designsystem.SommelleButton
 import fr.sommelle.core.designsystem.SommelleButtonStyle
-import fr.sommelle.core.designsystem.SommelleColors
 import fr.sommelle.core.designsystem.SommelleIcons
 import fr.sommelle.core.model.Pathway
 import fr.sommelle.core.model.SleepWindow
@@ -71,6 +78,9 @@ import fr.sommelle.core.presentation.Texts
 import fr.sommelle.core.presentation.ProgramPhase
 import fr.sommelle.core.presentation.WindowStep
 import kotlinx.datetime.LocalDate
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -83,6 +93,7 @@ fun HomeScreen(
     onFillNight: (LocalDate) -> Unit,
     onChooseWakeTime: () -> Unit,
     onCantSleep: () -> Unit,
+    onOpenWeek: () -> Unit = {},
 ) {
     val viewModel: HomeViewModel = viewModel { HomeViewModel(repository) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -101,6 +112,7 @@ fun HomeScreen(
         onCantSleep,
         onDaytimeImpact = viewModel::saveDaytimeImpact,
         onSleepinessAnswer = viewModel::answerSleepiness,
+        onOpenWeek = onOpenWeek,
         showReminderPrompt = !promptDismissed && reminders?.morningEnabled == false,
         onEnableReminders = {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -131,6 +143,7 @@ fun HomeContent(
     onCantSleep: () -> Unit,
     onDaytimeImpact: (Int) -> Unit = {},
     onSleepinessAnswer: (LocalDate, Boolean) -> Unit = { _, _ -> },
+    onOpenWeek: () -> Unit = {},
     showReminderPrompt: Boolean = false,
     onEnableReminders: () -> Unit = {},
     onDismissReminders: () -> Unit = {},
@@ -150,6 +163,14 @@ fun HomeContent(
     ) {
         Header(s)
         s.pendingSleepinessCheck?.let { date -> SleepinessCheckCard { onSleepinessAnswer(date, it) } }
+        if (s.hasPendingWindowProposal) {
+            InfoCard(
+                title = stringResource(R.string.home_proposal_title),
+                text = stringResource(R.string.home_proposal_text),
+            ) {
+                SommelleButton(stringResource(R.string.home_proposal_button), onOpenWeek)
+            }
+        }
         var impactLater by rememberSaveable { mutableStateOf(false) }
         if (s.askDaytimeImpact && !impactLater) DaytimeImpactCard(onDaytimeImpact, onLater = { impactLater = true })
         ProgramCard(s, onChooseWakeTime)
@@ -174,18 +195,16 @@ private fun ReminderPromptCard(onEnable: () -> Unit, onDismiss: () -> Unit) {
 private fun Header(s: HomeState) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
-            s.date,
-            style = MaterialTheme.typography.bodyMedium,
+            s.date.uppercase(),
+            style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(
+        SectionLabel(
             text = when (s.phase) {
                 ProgramPhase.OBSERVATION -> stringResource(R.string.home_phase_observation)
                 ProgramPhase.PROGRAM_WEEK -> stringResource(R.string.home_phase_week, s.week)
                 ProgramPhase.MAINTENANCE -> stringResource(R.string.home_phase_maintenance)
             },
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
             stringResource(R.string.home_hello),
@@ -221,88 +240,158 @@ private fun ProgramCard(s: HomeState, onChooseWakeTime: () -> Unit) {
     }
 }
 
-/** Carte bleu nuit de la maquette : coucher et lever en grand, et la raison en une phrase. */
+/** Section fenêtre de sommeil avec cadran 24 h dessiné en Canvas (objet-outil sobre, un seul accent). */
 @Composable
 private fun WindowCard(window: SleepWindow, phase: ProgramPhase, week: Int) {
+    val colors = MaterialTheme.colorScheme
     val bed = Texts.current().time(window.bedTime)
-    Surface(shape = MaterialTheme.shapes.large, color = SommelleColors.Night, contentColor = SommelleColors.Cream) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Icon(SommelleIcons.Moon, contentDescription = null, tint = SommelleColors.Moon, modifier = Modifier.size(26.dp))
-                Spacer(Modifier.width(10.dp))
+    val wake = Texts.current().time(window.wakeTime)
+    val startMin = window.bedTime.hour * 60 + window.bedTime.minute
+    val endMin = window.wakeTime.hour * 60 + window.wakeTime.minute
+    val minutes = (endMin - startMin).let { if (it <= 0) it + 24 * 60 else it }
+    val durationText = Texts.current().duration(kotlin.time.Duration.parse("${minutes}m"))
+
+    FlatSection(label = stringResource(R.string.home_window_title)) {
+        val largeText = LocalDensity.current.fontScale >= 1.3f
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            SleepWindowDialCanvas(
+                startMinuteOfDay = startMin,
+                durationMinutes = minutes,
+                description = "${stringResource(R.string.home_window_title)} : $bed – $wake ($durationText)",
+                modifier = Modifier.size(116.dp),
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    stringResource(R.string.home_window_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.weight(1f).semantics { heading() },
+                    text = durationText,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = colors.primary,
                 )
-                val startMin = window.bedTime.hour * 60 + window.bedTime.minute
-                val endMin = window.wakeTime.hour * 60 + window.wakeTime.minute
-                val minutes = (endMin - startMin).let { if (it <= 0) it + 24 * 60 else it }
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = Color.White.copy(alpha = 0.16f),
-                    contentColor = SommelleColors.Cream,
-                ) {
-                    Text(
-                        text = Texts.current().duration(kotlin.time.Duration.parse("${minutes}m")),
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    )
+                if (!largeText) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        TimeTile(stringResource(R.string.home_bedtime), bed, Modifier.weight(1f))
+                        TimeTile(stringResource(R.string.home_waketime), wake, Modifier.weight(1f))
+                    }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TimeTile(stringResource(R.string.home_bedtime), bed, Modifier.weight(1f))
-                TimeTile(stringResource(R.string.home_waketime), Texts.current().time(window.wakeTime), Modifier.weight(1f))
-            }
-            val windDown = Texts.current().time(window.bedTime.minusHours(1))
-            val lastCaffeine = Texts.current().time(window.bedTime.minusHours(8))
-            Text(stringResource(R.string.home_window_reason, bed), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (largeText) {
+            TimeTile(stringResource(R.string.home_bedtime), bed, Modifier.fillMaxWidth())
+            TimeTile(stringResource(R.string.home_waketime), wake, Modifier.fillMaxWidth())
+        }
+        val windDown = Texts.current().time(window.bedTime.minusHours(1))
+        val lastCaffeine = Texts.current().time(window.bedTime.minusHours(8))
+        Text(
+            stringResource(R.string.home_window_reason, bed),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.onBackground,
+        )
+        Text(
+            stringResource(R.string.home_window_landmarks, windDown, lastCaffeine),
+            style = MaterialTheme.typography.labelMedium,
+            color = colors.onSurfaceVariant,
+        )
+        if (phase == ProgramPhase.PROGRAM_WEEK && week == 1) {
             Text(
-                stringResource(R.string.home_window_landmarks, windDown, lastCaffeine),
+                stringResource(R.string.home_window_week1),
                 style = MaterialTheme.typography.bodySmall,
-                color = SommelleColors.LavenderOnNight,
+                color = colors.onSurfaceVariant,
             )
-            if (phase == ProgramPhase.PROGRAM_WEEK && week == 1) {
-                Text(
-                    stringResource(R.string.home_window_week1),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SommelleColors.LavenderOnNight,
-                )
-            } else if (phase == ProgramPhase.MAINTENANCE) {
-                Text(
-                    stringResource(R.string.home_window_maintenance),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SommelleColors.LavenderOnNight,
-                )
-            }
+        } else if (phase == ProgramPhase.MAINTENANCE) {
+            Text(
+                stringResource(R.string.home_window_maintenance),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Cadran 24 h de la fenêtre de sommeil : minuit en haut, midi en bas, arc plein en accent unique. */
+@Composable
+private fun SleepWindowDialCanvas(
+    startMinuteOfDay: Int,
+    durationMinutes: Int,
+    description: String,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    Canvas(modifier = modifier.semantics { contentDescription = description }) {
+        val stroke = 10.dp.toPx()
+        val inset = stroke / 2f + 4.dp.toPx()
+        val arcSize = Size(size.width - inset * 2f, size.height - inset * 2f)
+        val center = Offset(size.width / 2f, size.height / 2f)
+        val radius = arcSize.width / 2f
+
+        drawArc(
+            color = colors.outlineVariant,
+            startAngle = 0f,
+            sweepAngle = 360f,
+            useCenter = false,
+            topLeft = Offset(inset, inset),
+            size = arcSize,
+            style = Stroke(width = stroke),
+        )
+        val startAngle = -90f + (startMinuteOfDay / 1440f) * 360f
+        val sweepAngle = (durationMinutes.coerceIn(0, 1440) / 1440f) * 360f
+        drawArc(
+            color = colors.primary,
+            startAngle = startAngle,
+            sweepAngle = sweepAngle,
+            useCenter = false,
+            topLeft = Offset(inset, inset),
+            size = arcSize,
+            style = Stroke(width = stroke, cap = StrokeCap.Butt),
+        )
+        // Quatre repères sobres (0 h, 6 h, 12 h, 18 h).
+        listOf(0, 90, 180, 270).forEach { deg ->
+            val rad = ((deg - 90) * PI / 180.0)
+            val inner = radius - stroke * 0.9f
+            val outer = radius + stroke * 0.9f
+            drawLine(
+                color = colors.outline,
+                start = Offset(center.x + (inner * cos(rad)).toFloat(), center.y + (inner * sin(rad)).toFloat()),
+                end = Offset(center.x + (outer * cos(rad)).toFloat(), center.y + (outer * sin(rad)).toFloat()),
+                strokeWidth = 1.5.dp.toPx(),
+            )
         }
     }
 }
 
 @Composable
 private fun TimeTile(label: String, value: String, modifier: Modifier) {
-    Surface(modifier = modifier, shape = MaterialTheme.shapes.medium, color = Color.White.copy(alpha = 0.12f), contentColor = SommelleColors.Cream) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
-            Text(label, style = MaterialTheme.typography.bodySmall, color = SommelleColors.LavenderOnNight)
-            val headline = MaterialTheme.typography.headlineMedium
-            // « 12:30 am » : le suffixe plus petit garde l'heure sur une ligne dans la tuile.
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(4.dp),
+        color = colors.primaryContainer,
+        contentColor = colors.onPrimaryContainer,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        shadowElevation = 0.dp,
+        tonalElevation = 0.dp,
+    ) {
+        Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+            val baseStyle = MaterialTheme.typography.titleMedium
             val suffix = value.substringAfterLast('\u00A0', "").takeIf { it == "am" || it == "pm" }
             val text = if (suffix == null) {
                 AnnotatedString(value)
             } else {
                 buildAnnotatedString {
                     append(value.removeSuffix(suffix))
-                    withStyle(SpanStyle(fontSize = MaterialTheme.typography.titleMedium.fontSize)) { append(suffix) }
+                    withStyle(SpanStyle(fontSize = MaterialTheme.typography.bodySmall.fontSize)) { append(suffix) }
                 }
             }
-            // Sur un écran étroit ou avec une grande taille de texte, on réduit la taille plutôt que de couper l'heure.
-            var style by remember(value) { mutableStateOf(headline) }
+            var style by remember(value) { mutableStateOf(baseStyle) }
             Text(
                 text,
-                style = style,
+                style = style.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, fontFeatureSettings = "tnum"),
                 maxLines = 1,
                 softWrap = false,
-                onTextLayout = { if (it.didOverflowWidth && style.fontSize.value > 14f) style = style.copy(fontSize = style.fontSize * 0.9f) },
+                onTextLayout = { if (it.didOverflowWidth && style.fontSize.value > 12f) style = style.copy(fontSize = style.fontSize * 0.9f) },
             )
         }
     }
@@ -310,12 +399,10 @@ private fun TimeTile(label: String, value: String, modifier: Modifier) {
 
 @Composable
 private fun InfoCard(title: String, text: String, action: (@Composable () -> Unit)? = null) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            action?.invoke()
-        }
+    FlatSection {
+        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        action?.invoke()
     }
 }
 
@@ -366,6 +453,7 @@ private fun RecentNightsStrip(
         if (start < end) recentNights.subList(start, end) else recentNights.takeLast(7)
     }
     val colors = MaterialTheme.colorScheme
+    val haptics = LocalHapticFeedback.current
 
     Column(
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -376,15 +464,17 @@ private fun RecentNightsStrip(
                     onDragStart = { totalDrag = 0f },
                     onDragEnd = {
                         if (totalDrag < -50f && weekOffset > 0) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             weekOffset--
                         } else if (totalDrag > 50f && weekOffset < totalWeeks - 1) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             weekOffset++
                         }
                     },
                     onHorizontalDrag = { change, dragAmount ->
                         change.consume()
                         totalDrag += dragAmount
-                    }
+                    },
                 )
             }
             .padding(top = 4.dp),
@@ -395,7 +485,13 @@ private fun RecentNightsStrip(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = { weekOffset++ }, enabled = weekOffset < totalWeeks - 1) {
+            IconButton(
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    weekOffset++
+                },
+                enabled = weekOffset < totalWeeks - 1,
+            ) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.home_nights_previous))
             }
             if (weekOffset > 0 && currentNights.isNotEmpty()) {
@@ -407,7 +503,13 @@ private fun RecentNightsStrip(
                     color = colors.primary,
                 )
             }
-            IconButton(onClick = { weekOffset-- }, enabled = weekOffset > 0) {
+            IconButton(
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    weekOffset--
+                },
+                enabled = weekOffset > 0,
+            ) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.home_nights_next))
             }
         }
@@ -417,11 +519,11 @@ private fun RecentNightsStrip(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             currentNights.forEach { night ->
-                // Aucune couleur d'alerte sur des données de suivi : une nuit à remplir est une tuile neutre en contour.
+                // Un seul accent : nuit remplie = conteneur teinté, nuit à remplir = bordure accentuée, autre = neutre.
                 val containerColor = when {
                     night.isFilled -> colors.primaryContainer
-                    night.isMissingToFill -> SommelleColors.Amber.copy(alpha = 0.16f)
-                    else -> colors.surfaceVariant.copy(alpha = 0.35f)
+                    night.isMissingToFill -> colors.surface
+                    else -> colors.background
                 }
                 val contentColor = when {
                     night.isFilled -> colors.onPrimaryContainer
@@ -429,9 +531,9 @@ private fun RecentNightsStrip(
                     else -> colors.onSurfaceVariant
                 }
                 val borderColor = when {
-                    night.isMissingToFill -> SommelleColors.Amber
-                    night.isFilled -> colors.primary.copy(alpha = 0.5f)
-                    else -> colors.outlineVariant.copy(alpha = 0.3f)
+                    night.isMissingToFill -> colors.primary
+                    night.isFilled -> colors.outline
+                    else -> colors.outlineVariant
                 }
                 val dateText = Texts.current().longDate(night.date)
                 val description = when {
@@ -442,9 +544,11 @@ private fun RecentNightsStrip(
 
                 Surface(
                     onClick = { onNightClick(night.date) },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(4.dp),
                     color = containerColor,
                     border = BorderStroke(1.dp, borderColor),
+                    shadowElevation = 0.dp,
+                    tonalElevation = 0.dp,
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 54.dp)
@@ -456,23 +560,21 @@ private fun RecentNightsStrip(
                         modifier = Modifier.padding(vertical = 6.dp, horizontal = 2.dp),
                     ) {
                         Text(
-                            text = night.dayLabel,
+                            text = night.dayLabel.uppercase(),
                             style = MaterialTheme.typography.labelSmall,
-                            color = contentColor.copy(alpha = 0.8f),
+                            color = contentColor,
                         )
                         Text(
                             text = night.dayNumber,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = contentColor,
                         )
                         if (night.isMissingToFill) {
-                            // Un crayon plutôt qu'un libellé : sept tuiles sur la largeur, « à remplir » se coupait en pleine lettre.
-                            // Le sens est porté par la description de la tuile (home_night_desc_missing).
                             Icon(
                                 Icons.Filled.Edit,
                                 contentDescription = null,
-                                tint = contentColor.copy(alpha = 0.8f),
+                                tint = colors.primary,
                                 modifier = Modifier.padding(top = 1.dp).size(14.dp),
                             )
                         } else {
@@ -482,7 +584,7 @@ private fun RecentNightsStrip(
                                     .size(5.dp)
                                     .background(
                                         color = if (night.isFilled) colors.primary else Color.Transparent,
-                                        shape = CircleShape,
+                                        shape = RoundedCornerShape(1.dp),
                                     ),
                             )
                         }
@@ -499,53 +601,40 @@ private fun DaytimeImpactCard(onAnswer: (Int) -> Unit, onLater: () -> Unit) {
     val labels = listOf(
         R.string.home_impact_0, R.string.home_impact_1, R.string.home_impact_2, R.string.home_impact_3, R.string.home_impact_4,
     )
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                stringResource(R.string.home_impact_title),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-            Text(
-                stringResource(R.string.home_impact_question),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.semantics { heading() },
-            )
-            ChoiceGrid(
-                options = DaytimeImpact.SCALE.toList(),
-                selected = null,
-                label = { stringResource(labels[it]) },
-                onSelect = onAnswer,
-                columns = 1,
-            )
-            SommelleButton(stringResource(R.string.home_impact_later), onLater, style = SommelleButtonStyle.Quiet)
-        }
+    FlatSection(label = stringResource(R.string.home_impact_title)) {
+        Text(
+            stringResource(R.string.home_impact_question),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.semantics { heading() },
+        )
+        ChoiceGrid(
+            options = DaytimeImpact.SCALE.toList(),
+            selected = null,
+            label = { stringResource(labels[it]) },
+            onSelect = onAnswer,
+            columns = 1,
+        )
+        SommelleButton(stringResource(R.string.home_impact_later), onLater, style = SommelleButtonStyle.Quiet)
     }
 }
 
 /** Question du bilan hebdomadaire : tant qu'elle n'a pas de réponse, la fenêtre de la semaine n'est pas recalculée. */
 @Composable
 private fun SleepinessCheckCard(onAnswer: (Boolean) -> Unit) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                stringResource(R.string.home_sleepiness_title),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-            Text(
-                stringResource(R.string.home_sleepiness_question),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                stringResource(R.string.home_sleepiness_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-            YesNoButtons(onYes = { onAnswer(true) }, onNo = { onAnswer(false) })
-        }
+    FlatSection(label = stringResource(R.string.home_sleepiness_title)) {
+        Text(
+            stringResource(R.string.home_sleepiness_question),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            stringResource(R.string.home_sleepiness_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        YesNoButtons(onYes = { onAnswer(true) }, onNo = { onAnswer(false) })
+        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
     }
 }

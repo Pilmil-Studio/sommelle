@@ -43,7 +43,7 @@
     </plurals>
     <string name="diary_edit_row">Edytuj: %1$s, %2$s</string>
     <string name="diary_confirm">Zgadza się</string>
-    <string name="diary_guided">Odpowiadaj pytanie po pytaniu</string>
+    <string name="diary_guided">Tryb prowadzony</string>
     <string name="diary_prefill_previous">Sugestia: tak jak poprzedniej nocy</string>
     <string name="diary_prefill_watch">Sugestia z Twojego zegarka</string>
     <string name="diary_prefill_screen">Sugestia na podstawie użycia telefonu</string>

@@ -2,8 +2,8 @@
 <resources>
     <string name="export_title">Bericht für deine Ärztin / deinen Arzt</string>
     <string name="export_intro">Du kannst diesen Bildschirm in der Arztpraxis vorzeigen oder den Bericht teilen. Er enthält weder deinen Namen noch andere identifizierende Daten.</string>
-    <string name="export_share_pdf">Bericht teilen (PDF)</string>
-    <string name="export_share_csv">Vollständiges Tagebuch teilen (Tabelle)</string>
+    <string name="export_share_pdf">PDF teilen</string>
+    <string name="export_share_csv">CSV teilen</string>
     <string name="export_share_hint">Die Datei wird lokal auf deinem Handy erstellt. Du entscheidest, an wen du sie sendest. Die CSV-Datei ist unverschlüsselt. Prüfe vor dem Teilen, wer sie erhält.</string>
     <string name="export_chooser">Teilen mit…</string>
     <string name="export_program">Programm</string>
@@ -41,4 +41,13 @@
     <string name="export_pdf_page">Sommelle · Seite %1$d</string>
     <string name="export_error">Die Datei konnte nicht erstellt oder geteilt werden. Versuche es gleich noch einmal.</string>
     <string name="export_nothing">Noch nichts zu exportieren: Erfasse zuerst einige Nächte in deinem Tagebuch.</string>
+    <string name="export_non_diagnostic_banner">Selbstbeobachtung des Schlafs — kein diagnostisches Dokument</string>
+    <string name="export_csv_warning_title">Unverschlüsselte CSV-Datei</string>
+    <string name="export_csv_warning_text">Diese CSV-Datei ist für alle lesbar, die sie öffnen oder erhalten. Prüfe den Empfänger vor dem Teilen. Für private Archive nutze die verschlüsselte .pilmil-Sicherung in den Einstellungen.</string>
+    <string name="export_csv_warning_confirm">Teilen</string>
+    <string name="export_csv_warning_cancel">Abbrechen</string>
+    <string name="export_factors_title">Lokal beobachtete Faktoren</string>
+    <string name="export_factor_wake_variability">Schwankende Aufstehzeit (&gt; 60 Min.): %1$d/%2$d schwierige Nächte</string>
+    <string name="export_factor_pre_sleep">Wach im Bett vor dem Lichtausmachen: %1$d/%2$d schwierige Nächte</string>
+    <string name="export_factor_morning_linger">Liegenbleiben nach dem Aufwachen: %1$d/%2$d weniger effiziente Nächte</string>
 </resources>

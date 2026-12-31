@@ -1,6 +1,6 @@
 # Architecture technique
 
-Kotlin, Jetpack Compose, Material 3, Room, Navigation Compose, WorkManager. minSdk 26 (Android 8), targetSdk 35. Aucune permission réseau.
+Kotlin, Jetpack Compose, Material 3, Room, Navigation Compose, WorkManager. minSdk 26 (Android 8), targetSdk 36. Aucune permission réseau.
 
 ## Modules
 
@@ -38,7 +38,7 @@ Kotlin, Jetpack Compose, Material 3, Room, Navigation Compose, WorkManager. minS
 - Les rappels sont planifiés localement par WorkManager.
 - Le PDF et le CSV du résumé sont générés dans le cache de l'appli et partagés via le sélecteur Android : rien n'est envoyé sans action de la personne.
 - Effacement complet en un geste depuis les réglages.
-- Les données de Sommelle sont exclues de la sauvegarde Android dans le cloud (`data_extraction_rules.xml`, `fullBackupContent="false"`). Le transfert direct vers un nouveau téléphone (Android 12 et plus) reste possible, ainsi que l'export et l'import CSV.
+- Politique unique de sauvegarde : aucune sauvegarde cloud Google (`android:allowBackup="false"`, `android:fullBackupContent="false"`, `data_extraction_rules.xml` exclut `database`, `sharedpref`, `file` et `root` de `<cloud-backup>`). Le transfert direct d'appareil à appareil (Android 12+) reste possible à l'initiative de la personne. Une sauvegarde chiffrée `.pilmil` (AES-256-GCM) et un export CSV en clair (avec avertissement explicite avant partage) sont proposés manuellement.
 
 ## Accessibilité
 

@@ -10,7 +10,7 @@
     <string name="home_window_reason">Bis %1$s wach zu bleiben, vertieft deinen Schlaf.</string>
     <string name="home_window_landmarks">Ruhige Abendzeit ab %1$s · Letzter Kaffee oder Tee vor %2$s</string>
     <string name="home_window_week1">Die erste Woche ist oft die anstrengendste: Das ist normal und vergeht. Dein Fenster verlängert sich, sobald der Schlaf gefestigt ist.</string>
-    <string name="home_window_maintenance">Das 6-Wochen-Programm ist abgeschlossen: Du kannst das tägliche Tagebuch beenden oder es bei Bedarf weiterführen.</string>
+    <string name="home_window_maintenance">Die Beobachtungswoche und die 6 Programmwochen sind abgeschlossen (insgesamt 7 Wochen): Du kannst das tägliche Tagebuch beenden oder es bei Bedarf weiterführen.</string>
     <string name="home_baseline_title">Eine Woche beobachten</string>
     <plurals name="home_baseline_text">
         <item quantity="one">Fülle einfach jeden Morgen dein Tagebuch aus. Dein Schlafplan wird morgen berechnet.</item>
@@ -20,7 +20,7 @@
     <string name="home_extended_text">Mindestens %2$d der letzten 7 Nächte müssen eingetragen sein, um deinen Plan zu berechnen. Bisher sind es %1$d.</string>
     <string name="home_wake_title">Wähle deine Aufstehzeit</string>
     <string name="home_wake_text">Deine Beobachtungswoche ist vorbei. Lege nun deine tägliche, feste Aufstehzeit fest.</string>
-    <string name="home_wake_button">Meine Aufstehzeit wählen</string>
+    <string name="home_wake_button">Aufstehzeit festlegen</string>
     <string name="home_partial_title">Dein Programm</string>
     <string name="home_partial_text">Fülle jeden Morgen dein Tagebuch aus und beachte die Tipps, falls du nachts wach liegst.</string>
     <string name="home_out_title">Sprich mit deiner Ärztin / deinem Arzt</string>
@@ -28,8 +28,8 @@
     <string name="home_night_missing">Deine %1$s ist noch nicht eingetragen.</string>
     <string name="home_fill_night">Nacht erfassen</string>
     <string name="home_night_done">Deine Nacht ist gespeichert. Bis morgen früh.</string>
-    <string name="home_fix_night">Letzte Nacht korrigieren</string>
-    <string name="home_cant_sleep">Ich kann nicht schlafen</string>
+    <string name="home_fix_night">Nacht korrigieren</string>
+    <string name="home_cant_sleep">Schlafprobleme</string>
     <string name="wake_title">Um wie viel Uhr möchtest du morgens aufstehen?</string>
     <string name="wake_text">Wähle eine Zeit, die du täglich einhalten kannst – auch am Wochenende. Sie ist der Anker für deinen Schlafrhythmus.</string>
     <string name="wake_suggested">Vorschlag: deine durchschnittliche Aufstehzeit dieser Woche</string>
@@ -56,7 +56,10 @@
     <string name="wake_drowsiness_warning">In den ersten Wochen kann die Schläfrigkeit zunehmen. Wenn es dir schwerfällt, wach zu bleiben, fahre nicht Auto und bediene keine gefährlichen Maschinen.</string>
     <string name="home_sleepiness_title">Wochenbilanz</string>
     <string name="home_sleepiness_question">Bist du diese Woche tagsüber ungewollt eingeschlafen oder beinahe eingeschlafen?</string>
-    <string name="home_sleepiness_hint">Dein Wochenfenster wird angepasst, sobald du antwortest.</string>
+    <string name="home_sleepiness_hint">Nach deiner Antwort erscheint ein Vorschlag in der Wochenbilanz zur manuellen Bestätigung.</string>
+    <string name="home_proposal_title">Vorschlag prüfen</string>
+    <string name="home_proposal_text">Prüfe die letzten 7 Nächte in der Bilanz, um den Vorschlag zu bestätigen oder dein Fenster zu behalten.</string>
+    <string name="home_proposal_button">Öffnen</string>
     <string name="home_night_desc_missing">%1$s, Nacht noch offen</string>
     <string name="home_night_desc_filled">%1$s, Nacht erfasst</string>
     <string name="home_impact_later">Später</string>

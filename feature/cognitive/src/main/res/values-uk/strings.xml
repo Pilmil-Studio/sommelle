@@ -6,7 +6,7 @@
     <string name="cog_next">Наступна вправа: тиждень %1$d</string>
     <string name="cog_done">Виконано</string>
     <string name="cog_open">Відкрити</string>
-    <string name="cog_finish">Я завершив(ла) цю вправу</string>
+    <string name="cog_finish">Завершити</string>
     <string name="cog_finished">Вправу завершено. Ви можете повертатися до неї в будь-який час.</string>
     <string name="cog_out_of_scope">Ці вправи є частиною програми, яка не підходить для вашої ситуації. Проконсультуйтеся щодо сну з лікарем.</string>
     <string name="cog_step">Крок %1$d з %2$d</string>
@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">Мій вечірній записник (на цьому телефоні)</string>
     <string name="cog_worry_field_label">Що турбує мене цього вечора</string>
     <string name="cog_worry_action_label">Наступний маленький крок завтра (або «нічого не робити сьогодні»)</string>
-    <string name="cog_worry_put_away">Закрити на ніч</string>
+    <string name="cog_worry_put_away">Відкласти</string>
     <string name="cog_worry_stored">Записано та відкладено на ніч. Якщо ця думка повернеться в ліжку, нагадайте собі, що займетеся нею завтра.</string>
-    <string name="cog_worry_reopen">Відкрити знову або очистити записник</string>
+    <string name="cog_worry_reopen">Відкрити</string>
     <string name="cog_worry_clear">Очистити записник</string>
     <string name="cog_habits_title">Мої вечірні звички та гігієна спальні</string>
     <string name="cog_habits_subtitle">Оберіть від 1 до 3 простих звичок, які підтримуватимуть ваше вікно сну цього тижня.</string>
@@ -86,4 +86,36 @@
         <item>Живіт і спина: підтягніть живіт і випряміть спину, потім розслабте з повільним видихом.</item>
         <item>Ноги та стопи: витягніть ноги та потягніть носки, потім відпустіть. Затримайтеся на мить у цьому стані розслаблення.</item>
     </string-array>
+
+    <string name="reframe_entry_label">Переосмислення думок</string>
+    <string name="reframe_entry_summary">Локально опрацюйте тривожну думку про сон у чотири короткі кроки.</string>
+    <string name="reframe_title">Переосмислити думку</string>
+    <string name="reframe_next">Далі</string>
+    <string name="reframe_prev">Назад</string>
+    <string name="reframe_save">Зберегти</string>
+    <string name="reframe_saved">Збережено на цьому телефоні.</string>
+    <string name="reframe_step_1_label">Крок 1 · Автоматична думка</string>
+    <string name="reframe_step_1_prompt">Яка думка напружує вас цього вечора?</string>
+    <string name="reframe_examples_label">Типові приклади</string>
+    <string-array name="reframe_examples">
+        <item>Якщо я зараз не засну, завтрашній день пропаде.</item>
+        <item>Я повністю втратив контроль над своїм сном.</item>
+        <item>Одна невдала ніч означає поганий увесь тиждень.</item>
+    </string-array>
+    <string name="reframe_step_2_label">Крок 2 · Пастка мислення (необов\'язково)</string>
+    <string name="reframe_step_2_prompt">Оберіть схожий шаблон або перейдіть далі.</string>
+    <string name="reframe_dist_catastrophizing">Очікування найгіршого</string>
+    <string name="reframe_dist_all_or_nothing">Усе або нічого</string>
+    <string name="reframe_dist_fortune_telling">Передбачення завтрашнього</string>
+    <string name="reframe_dist_loss_of_control">Відчуття безсилля</string>
+    <string name="reframe_dist_overgeneralization">Узагальнення</string>
+    <string name="reframe_step_3_label">Крок 3 · Факти</string>
+    <string name="reframe_step_3_prompt">Що насправді відбувалося після попередніх важких ночей?</string>
+    <string name="reframe_step_4_label">Крок 4 · Зважений погляд</string>
+    <string name="reframe_step_4_prompt">Сформулюйте спокійнішу й реалістичнішу думку.</string>
+    <string name="reframe_history_title">Збережено локально</string>
+    <string name="reframe_clear">Очистити</string>
+    <string name="reframe_clear_title">Очистити записи?</string>
+    <string name="reframe_clear_text">Усі записи переосмислення буде видалено з цього телефона.</string>
+    <string name="reframe_cancel">Скасувати</string>
 </resources>

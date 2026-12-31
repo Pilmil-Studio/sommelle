@@ -6,7 +6,7 @@
     <string name="cog_next">Next exercise: week %1$d</string>
     <string name="cog_done">Done</string>
     <string name="cog_open">Open</string>
-    <string name="cog_finish">I have finished this exercise</string>
+    <string name="cog_finish">Finish</string>
     <string name="cog_finished">Exercise finished. You can come back to it whenever you like.</string>
     <string name="cog_out_of_scope">These exercises are part of the program, which is not suited to your situation. Talk to your doctor about your sleep.</string>
     <string name="cog_step">Step %1$d of %2$d</string>
@@ -16,9 +16,9 @@
     <string name="cog_worry_card_title">My evening notepad (on this phone)</string>
     <string name="cog_worry_field_label">What is on my mind tonight</string>
     <string name="cog_worry_action_label">Next small step tomorrow (or “nothing to do tonight”)</string>
-    <string name="cog_worry_put_away">Put away for the night</string>
+    <string name="cog_worry_put_away">Put away</string>
     <string name="cog_worry_stored">Written down and put away for the night. If this worry comes back in bed, remind yourself you will deal with it tomorrow.</string>
-    <string name="cog_worry_reopen">Reopen or clear notepad</string>
+    <string name="cog_worry_reopen">Reopen</string>
     <string name="cog_worry_clear">Clear notepad</string>
     <string name="cog_habits_title">My evening and bedroom habits</string>
     <string name="cog_habits_subtitle">Choose 1 to 3 simple commitments to support your sleep window this week.</string>
@@ -86,4 +86,37 @@
         <item>Stomach and back: pull in your stomach and straighten your back, then let go while breathing slowly.</item>
         <item>Legs and feet: stretch your legs and point your toes, then let go. Stay in this relaxed state for a few moments.</item>
     </string-array>
+
+    <!-- Guided cognitive restructuring -->
+    <string name="reframe_entry_label">Thought reframing</string>
+    <string name="reframe_entry_summary">Work through an anxious sleep thought locally in four short steps.</string>
+    <string name="reframe_title">Reframe a thought</string>
+    <string name="reframe_next">Next</string>
+    <string name="reframe_prev">Back</string>
+    <string name="reframe_save">Save</string>
+    <string name="reframe_saved">Saved on this phone.</string>
+    <string name="reframe_step_1_label">Step 1 · Automatic thought</string>
+    <string name="reframe_step_1_prompt">What thought keeps you tense tonight?</string>
+    <string name="reframe_examples_label">Common examples</string>
+    <string-array name="reframe_examples">
+        <item>If I do not sleep now, tomorrow is ruined.</item>
+        <item>I have lost all control over my sleep.</item>
+        <item>One bad night means the whole week will be bad.</item>
+    </string-array>
+    <string name="reframe_step_2_label">Step 2 · Thinking pattern (optional)</string>
+    <string name="reframe_step_2_prompt">Pick the pattern that fits best, or continue.</string>
+    <string name="reframe_dist_catastrophizing">Expecting the worst</string>
+    <string name="reframe_dist_all_or_nothing">All or nothing</string>
+    <string name="reframe_dist_fortune_telling">Predicting tomorrow</string>
+    <string name="reframe_dist_loss_of_control">Feeling powerless</string>
+    <string name="reframe_dist_overgeneralization">Overgeneralizing</string>
+    <string name="reframe_step_3_label">Step 3 · Facts</string>
+    <string name="reframe_step_3_prompt">What actually happened after past difficult nights?</string>
+    <string name="reframe_step_4_label">Step 4 · Balanced view</string>
+    <string name="reframe_step_4_prompt">Write a calmer, more realistic thought.</string>
+    <string name="reframe_history_title">Saved locally</string>
+    <string name="reframe_clear">Erase</string>
+    <string name="reframe_clear_title">Erase saved thoughts?</string>
+    <string name="reframe_clear_text">All thought reframing entries will be deleted from this phone.</string>
+    <string name="reframe_cancel">Cancel</string>
 </resources>

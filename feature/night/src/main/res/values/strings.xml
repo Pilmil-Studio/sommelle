@@ -5,9 +5,31 @@
     <string name="night_step_1">Get up slowly and turn on a soft light, then go to another room.</string>
     <string name="night_step_2">Do something calm, in soft light, away from screens.</string>
     <string name="night_step_3">Go back to bed when you feel sleep coming.</string>
+    <string name="night_bell_enable">Enable</string>
     <string name="night_bell_start">Gently chime in 20 minutes (no clock)</string>
     <string name="night_bell_active">Chime active: set your phone down with the screen on (brightness is at minimum and the clock is hidden) or face down. A soft chime will sound in about twenty minutes.</string>
     <string name="night_bell_done">The chime has sounded: if your eyelids feel heavy, you can go back to bed.</string>
-    <string name="night_ok">Okay, I\'m getting up</string>
+    <string name="night_ok">Understood</string>
     <string name="night_auto_close">This screen will close by itself.</string>
+    <string name="night_tool_stimulus">Get up</string>
+    <string name="night_tool_breathing">Breathing</string>
+    <string name="night_tool_pmr">Relaxation</string>
+    <string name="night_tool_shuffle">Word shuffle</string>
+    <string name="night_breath_inhale">Breathe in</string>
+    <string name="night_breath_exhale">Breathe out</string>
+    <string name="night_breath_hint">Follow the ring slowly, with a longer exhale than inhale.</string>
+    <string name="night_pmr_intro">Gently tense the area for a moment, then release fully. Stop if it hurts.</string>
+    <string-array name="night_pmr_steps">
+        <item>Hands and forearms: close your fists gently, then let them open and soften.</item>
+        <item>Arms: bend your elbows softly, hold briefly, then rest your arms down.</item>
+        <item>Shoulders and neck: lift your shoulders slightly, then let them drop heavy.</item>
+        <item>Face: soften your forehead, jaw and eyelids, then let everything settle.</item>
+        <item>Torso: gently draw your belly in, then let go with a slow exhale.</item>
+        <item>Legs and feet: lengthen your legs gently, then release them into the bed.</item>
+    </string-array>
+    <string name="night_pmr_prev">Previous</string>
+    <string name="night_pmr_next">Next</string>
+    <string name="night_shuffle_intro">Picture calm objects that start with the letter shown, without forcing sleep.</string>
+    <string name="night_shuffle_next_letter">Letter</string>
+    <string name="night_shuffle_new_word">New word</string>
 </resources>

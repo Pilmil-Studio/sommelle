@@ -7,7 +7,7 @@
     <string name="onb_welcome_4">Sommelle ist ein Begleitwerkzeug, kein Medizinprodukt, und ersetzt keine ärztliche Beratung. Deine Daten bleiben auf deinem Gerät (kein Account, keine Server-Übertragung).</string>
     <string name="onb_welcome_effort">Das erfordert etwas Einsatz: das Tagebuch jeden Morgen und, je nach deinen Antworten, ein engeres Schlaffenster, das dich anfangs müder machen kann.</string>
     <string name="onb_welcome_start">Starten</string>
-    <string name="onb_welcome_more">So funktioniert es</string>
+    <string name="onb_welcome_more">Mehr erfahren</string>
     <string name="onb_intro_questions">Zunächst ein paar Fragen, um zu prüfen, ob das Programm für dich geeignet ist. Dauer: 2 bis 3 Minuten.</string>
     <string name="onb_age_title">Wie alt bist du?</string>
     <string name="onb_age_under_18">Unter 18 Jahre</string>
@@ -43,7 +43,7 @@
     <string name="onb_medical_falls">Bei mir besteht nachts ein Sturzrisiko, oder ich nehme abends ein Schlafmittel oder Beruhigungsmittel</string>
     <string name="onb_medical_unstable">Ich habe eine Erkrankung, die nicht stabil ist oder durch Schlafmangel schlimmer werden kann</string>
     <string name="onb_medical_pregnancy">Ich bin schwanger</string>
-    <string name="onb_medical_none">Keine dieser Situationen</string>
+    <string name="onb_medical_none">Keine</string>
     <string name="onb_q_safety">Fährst du beruflich Auto oder bedienst gefährliche Maschinen?</string>
     <string name="onb_h_safety">Oder ein Beruf, in dem eine Unaufmerksamkeit gefährlich sein kann.</string>
     <string name="onb_q_late">Gehst du sehr spät schlafen und stehst spät auf, schläfst dann aber gut durch?</string>
@@ -52,7 +52,7 @@
     <string name="onb_result_full_title">Das vollständige Programm ist passend für dich</string>
     <string name="onb_result_full_text">1. In einer Beobachtungsphase (die ersten 7 Tage) schläfst du wie gewohnt und erfasst jeden Morgen deine Nacht.\n2. In den Wochen 1 bis 6 passt Sommelle die Bettzeit an deine tatsächliche Schlafdauer an, um den Schlaf zu festigen, und verlängert sie dann schrittweise. Während 2 bis 4 Wochen können Müdigkeit und Schläfrigkeit zunehmen. Danach lassen sie in der Regel nach.\n3. Nach den 6 Wochen: Viele Menschen merken eine Verbesserung ihres Schlafs, garantiert ist das aber nicht. Wenn sich nichts ändert, ist ärztlicher Rat sinnvoll. Danach kannst du das Tagebuch beenden.</string>
     <string name="onb_result_partial_title">Ein angepasstes Programm für dich</string>
-    <string name="onb_result_partial_text">Anhand deiner Antworten wird Sommelle deine Bettzeit nicht einschränken. Während 6 Wochen nutzt du das Morgentagebuch, Orientierungshilfen für die Nacht und eine wöchentliche Entspannungsübung.</string>
+    <string name="onb_result_partial_text">Anhand deiner Antworten wird Sommelle deine Bettzeit nicht einschränken. Während 1 Beobachtungswoche und 6 Wochen Programm (insgesamt 7 Wochen) nutzt du das Morgentagebuch, Orientierungshilfen für die Nacht und eine wöchentliche Entspannungsübung.</string>
     <string name="onb_result_out_title">Sommelle ist nicht für deine Situation geeignet</string>
     <string name="onb_result_out_text">Die Methode von Sommelle richtet sich an Erwachsene mit chronischer Insomnie. Eine Ärztin oder ein Arzt kann dir eine passendere Unterstützung anbieten.</string>
     <string name="onb_result_good_to_know">Gut zu wissen</string>
@@ -73,16 +73,16 @@
     <string name="onb_notice_external">Wenn Nächte durch andere Personen gestört werden, ist Schlafmangel keine klassische Insomnie. Sprich mit deiner Ärztin / deinem Arzt, falls dich die Erschöpfung belastet.</string>
     <string name="onb_notice_pregnancy">In der Schwangerschaft schränkt Sommelle deine Bettzeit nicht ein.</string>
     <string name="onb_notice_crisis">Wenn du dich in einer seelischen Krise befindest, ist die TelefonSeelsorge rund um die Uhr kostenfrei für dich da. Sprich bitte auch mit einer Ärztin oder einem Arzt: Das vorgeschlagene Programm verkürzt deine Bettzeit nicht.</string>
-    <string name="onb_call_3114">0800 111 0 111 anrufen (D)</string>
+    <string name="onb_call_3114">3114 anrufen</string>
     <string name="onb_rem_title">Eine Erinnerung am Morgen, wenn du möchtest.</string>
     <string name="onb_rem_text">Das Morgentagebuch dauert nur einen Augenblick. Sommelle kann dich nach dem Aufstehen erinnern und abends kurz vor Beginn deines Schlaffensters.</string>
     <string name="onb_rem_later">Du kannst das jederzeit in den Einstellungen ändern.</string>
-    <string name="onb_rem_yes">Ja, erinnere mich</string>
+    <string name="onb_rem_yes">Aktivieren</string>
     <string name="onb_rem_no">Jetzt nicht</string>
     <string name="onb_rem_denied">Benachrichtigungen sind ausgeschaltet, Erinnerungen werden daher nicht angezeigt. Du kannst sie später in den Einstellungen einschalten.</string>
     <string name="onb_rem_continue">Weiter</string>
     <string name="onb_meds">Wenn du ein Schlafmittel oder ein Beruhigungsmittel einnimmst, setze es nicht ab und ändere die Dosis nicht ohne ärztlichen Rat. Diese Medikamente können die Schläfrigkeit verstärken.</string>
     <string name="onb_notice_safety">Deine Tätigkeit erfordert ständige Wachsamkeit. Die Bettzeitverkürzung kann die Schläfrigkeit verstärken: Sprich mit deinem Arzt, bevor du sie in Betracht ziehst.</string>
-    <string name="onb_unsure">Ich weiß es nicht</string>
+    <string name="onb_unsure">Unsicher</string>
     <string name="onb_h_unsure">Im Zweifel wählt Sommelle die Vorsicht: keine Verkürzung der Bettzeit und die Empfehlung, mit einem Arzt zu sprechen.</string>
 </resources>

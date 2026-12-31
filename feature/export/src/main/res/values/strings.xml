@@ -2,8 +2,8 @@
 <resources>
     <string name="export_title">Summary for your doctor</string>
     <string name="export_intro">You can show this screen to your doctor, or send them the summary. It contains neither your name nor anything that identifies you.</string>
-    <string name="export_share_pdf">Share the summary (PDF)</string>
-    <string name="export_share_csv">Share the full diary (spreadsheet)</string>
+    <string name="export_share_pdf">Share PDF</string>
+    <string name="export_share_csv">Share CSV</string>
     <string name="export_share_hint">The file is created on your phone. You choose who to send it to. The CSV is not encrypted. Check who will receive it before sharing.</string>
     <string name="export_chooser">Share with…</string>
     <string name="export_program">Program</string>
@@ -41,4 +41,13 @@
     <string name="export_pdf_page">Sommelle · page %1$d</string>
     <string name="export_error">The file could not be created or shared. Please try again in a moment.</string>
     <string name="export_nothing">Nothing to export yet: fill in a few nights in your diary first.</string>
+    <string name="export_non_diagnostic_banner">Self-observation sleep diary — non-diagnostic document</string>
+    <string name="export_csv_warning_title">Unencrypted CSV file</string>
+    <string name="export_csv_warning_text">This CSV file is readable in plain text by anyone who receives or opens it. Check the recipient carefully. For private archival, use the encrypted .pilmil backup in Settings.</string>
+    <string name="export_csv_warning_confirm">Share</string>
+    <string name="export_csv_warning_cancel">Cancel</string>
+    <string name="export_factors_title">Observed local patterns</string>
+    <string name="export_factor_wake_variability">Variable rise time (&gt; 60 min): %1$d/%2$d harder nights</string>
+    <string name="export_factor_pre_sleep">Awake in bed before lights out: %1$d/%2$d harder nights</string>
+    <string name="export_factor_morning_linger">Staying in bed after waking: %1$d/%2$d lower-efficiency nights</string>
 </resources>

@@ -11,7 +11,7 @@
     <string name="home_window_reason">Rester debout jusqu\'à %1$s, c\'est ce qui rend le sommeil plus profond.</string>
     <string name="home_window_landmarks">Sas calme dès %1$s · Dernier café ou thé avant %2$s</string>
     <string name="home_window_week1">La première semaine est souvent la plus fatigante : c\'est normal et passager, votre fenêtre s\'allongera dès que le sommeil sera plus dense.</string>
-    <string name="home_window_maintenance">Les 6 semaines sont terminées : vous pouvez arrêter l\'agenda quotidien, ou continuer à votre rythme.</string>
+    <string name="home_window_maintenance">La semaine d\'observation et les 6 semaines de programme sont terminées (7 semaines au total) : vous pouvez arrêter l\'agenda quotidien, ou continuer à votre rythme.</string>
 
     <string name="home_baseline_title">Une semaine pour observer</string>
     <plurals name="home_baseline_text">
@@ -23,17 +23,17 @@
     <string name="home_extended_text">Il faut au moins %2$d nuits remplies sur les 7 derniers jours pour calculer vos horaires. Vous en avez %1$d pour l\'instant.</string>
     <string name="home_wake_title">Choisissez votre heure de lever</string>
     <string name="home_wake_text">Votre semaine d\'observation est terminée. Il reste à fixer l\'heure de lever, la même tous les jours.</string>
-    <string name="home_wake_button">Choisir mon heure de lever</string>
+    <string name="home_wake_button">Heure cible</string>
     <string name="home_partial_title">Votre programme</string>
     <string name="home_partial_text">Remplissez votre agenda chaque matin, et suivez les conseils si vous ne dormez pas la nuit.</string>
     <string name="home_out_title">Parlez-en à votre médecin</string>
     <string name="home_out_text">La méthode de Sommelle n\'est pas adaptée à votre situation. Un médecin pourra vous proposer une aide mieux adaptée.</string>
 
     <string name="home_night_missing">La %1$s n\'est pas encore remplie.</string>
-    <string name="home_fill_night">Remplir ma nuit</string>
+    <string name="home_fill_night">Noter</string>
     <string name="home_night_done">Votre nuit est enregistrée. À demain matin.</string>
-    <string name="home_fix_night">Corriger ma dernière nuit</string>
-    <string name="home_cant_sleep">Je n\'arrive pas à dormir</string>
+    <string name="home_fix_night">Corriger</string>
+    <string name="home_cant_sleep">Nuit difficile</string>
 
     <string name="wake_title">À quelle heure voulez-vous vous lever chaque matin ?</string>
     <string name="wake_text">Choisissez une heure tenable tous les jours, week-end compris. C\'est le repère qui stabilise votre sommeil.</string>
@@ -57,12 +57,15 @@
     <string name="home_nights_next">Semaine suivante</string>
     <string name="home_reminder_title">Un rappel le matin, si vous le souhaitez.</string>
     <string name="home_reminder_text">Il peut vous aider à noter vos nuits. Aucun rappel n\'est envoyé si la nuit est déjà notée.</string>
-    <string name="home_reminder_enable">Activer les rappels</string>
+    <string name="home_reminder_enable">Activer</string>
     <string name="home_reminder_dismiss">Non merci</string>
     <string name="wake_drowsiness_warning">Pendant les premières semaines, la somnolence peut augmenter. Si vous avez du mal à rester éveillé·e, ne conduisez pas et n\'utilisez pas de machine dangereuse.</string>
     <string name="home_sleepiness_title">Bilan de la semaine</string>
     <string name="home_sleepiness_question">Cette semaine, vous êtes-vous endormi·e sans le vouloir en journée, ou avez-vous failli ?</string>
-    <string name="home_sleepiness_hint">Votre fenêtre de la semaine est ajustée dès votre réponse.</string>
+    <string name="home_sleepiness_hint">Après votre réponse, une proposition apparaîtra dans votre bilan pour validation manuelle.</string>
+    <string name="home_proposal_title">Ajustement à valider</string>
+    <string name="home_proposal_text">Consultez les 7 dernières nuits dans le bilan pour valider ou garder votre horaire actuel.</string>
+    <string name="home_proposal_button">Voir</string>
     <string name="home_night_desc_missing">%1$s, nuit à remplir</string>
     <string name="home_night_desc_filled">%1$s, nuit remplie</string>
     <string name="home_impact_later">Plus tard</string>

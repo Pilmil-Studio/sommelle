@@ -43,7 +43,7 @@
     </plurals>
     <string name="diary_edit_row">Редагувати: %1$s, %2$s</string>
     <string name="diary_confirm">Усе вірно</string>
-    <string name="diary_guided">Відповідати запитання за запитанням</string>
+    <string name="diary_guided">Покрокове введення</string>
     <string name="diary_prefill_previous">Підказка: так само, як минулої ночі</string>
     <string name="diary_prefill_watch">Підказка з вашого смарт-годинника</string>
     <string name="diary_prefill_screen">Підказка на основі використання телефона</string>

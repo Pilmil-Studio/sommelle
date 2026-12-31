@@ -43,7 +43,7 @@
     <string name="onb_medical_falls">Corro riesgo de caerme por la noche, o tomo un somnífero o un sedante por la noche</string>
     <string name="onb_medical_unstable">Tengo una enfermedad inestable, o que la falta de sueño puede empeorar</string>
     <string name="onb_medical_pregnancy">Estoy embarazada</string>
-    <string name="onb_medical_none">Ninguna de estas situaciones</string>
+    <string name="onb_medical_none">Ninguna</string>
     <string name="onb_q_safety">¿Conduces por trabajo o manejas maquinaria pesada/peligrosa?</string>
     <string name="onb_h_safety">O ejerces una profesión en la que un despiste pueda tener consecuencias graves.</string>
     <string name="onb_q_late">¿Te acuestas y te levantas muy tarde, pero duermes bien una vez conciliado el sueño?</string>
@@ -52,11 +52,11 @@
     <string name="onb_result_full_title">El programa completo es adecuado para ti</string>
     <string name="onb_result_full_text">1. Observación (primeros 7 días): duerme con normalidad y anota tu noche cada mañana.\n2. Semanas 1 a 6: Sommelle ajusta inicialmente el tiempo en la cama a tu tiempo de sueño real y luego alarga tu descanso semanalmente. Durante 2 a 4 semanas, el cansancio y la somnolencia pueden aumentar. Por lo general, disminuyen después.\n3. Tras las 6 semanas: muchas personas notan una mejora del sueño, pero no está garantizada. Si nada cambia, conviene pedir consejo médico. Después puedes dejar el diario.</string>
     <string name="onb_result_partial_title">Un programa adaptado para ti</string>
-    <string name="onb_result_partial_text">Según tus respuestas, Sommelle no reducirá tu tiempo en la cama. Durante 6 semanas seguirás el diario matutino, las pautas nocturnas y un ejercicio semanal para mejorar el descanso.</string>
+    <string name="onb_result_partial_text">Según tus respuestas, Sommelle no reducirá tu tiempo en la cama. Durante 1 semana de observación y después 6 semanas de programa (7 semanas en total), seguirás el diario matutino, las pautas nocturnas y un ejercicio semanal para mejorar el descanso.</string>
     <string name="onb_result_out_title">Sommelle no se adapta a tu situación</string>
     <string name="onb_result_out_text">El método de Sommelle está diseñado para el insomnio en adultos. Un médico podrá orientarte hacia una solución más apropiada.</string>
     <string name="onb_result_good_to_know">Información importante</string>
-    <string name="onb_start_program">Comenzar el programa</string>
+    <string name="onb_start_program">Empezar</string>
     <string name="onb_understood">Entendido</string>
     <string name="onb_ref_minor">Sommelle está diseñada para personas adultas. Consulta a un médico sobre tu descanso.</string>
     <string name="onb_ref_apnea">Ronquidos con pausas respiratorias: consulta a tu médico. Pueden indicar apnea del sueño, un trastorno que tiene tratamiento.</string>
@@ -73,7 +73,7 @@
     <string name="onb_notice_external">Cuando las noches se ven interrumpidas por otra persona, el déficit de sueño no se debe a insomnio. Consulta a tu médico si el cansancio te pesa.</string>
     <string name="onb_notice_pregnancy">Durante el embarazo, Sommelle no reducirá tu tiempo en la cama.</string>
     <string name="onb_notice_crisis">Si estás pasando por un momento difícil, dispones de líneas de atención gratuitas para ayudarte. Habla también con un médico: el programa propuesto no reduce tu tiempo en la cama.</string>
-    <string name="onb_call_3114">Llamar al 024 (España)</string>
+    <string name="onb_call_3114">Llamar 3114</string>
     <string name="onb_rem_title">Un recordatorio por la mañana, si lo deseas.</string>
     <string name="onb_rem_text">El diario de la mañana lleva unos instantes. Sommelle puede recordártelo al levantarte y por la tarde, poco antes de que empiece tu ventana de sueño.</string>
     <string name="onb_rem_later">Puedes cambiarlo cuando quieras en los ajustes.</string>
@@ -83,6 +83,6 @@
     <string name="onb_rem_continue">Continuar</string>
     <string name="onb_meds">Si tomas un somnífero o un ansiolítico, no lo dejes ni cambies la dosis sin el consejo de tu médico. Estos medicamentos pueden aumentar la somnolencia.</string>
     <string name="onb_notice_safety">Tu actividad exige una vigilancia constante. La restricción del tiempo en la cama puede aumentar la somnolencia: habla con tu médico antes de planteártela.</string>
-    <string name="onb_unsure">No lo sé</string>
+    <string name="onb_unsure">Tengo dudas</string>
     <string name="onb_h_unsure">En caso de duda, Sommelle opta por la prudencia: sin reducir el tiempo en la cama y con la invitación a hablar con un médico.</string>
 </resources>

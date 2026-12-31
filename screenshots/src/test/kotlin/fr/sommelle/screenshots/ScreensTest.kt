@@ -23,7 +23,6 @@ abstract class LocalizedScreens(private val language: String) {
     )
 
     init {
-        // Les textes composés par core:presentation suivent la langue de la JVM, les ressources celle de Paparazzi.
         Locale.setDefault(Locale.forLanguageTag(language))
     }
 
@@ -43,14 +42,51 @@ abstract class LocalizedScreens(private val language: String) {
     @Test fun agenda_resume() = snap { Samples.Diary(DiaryMode.SUMMARY, DiaryStep.BED_TIME) }
     @Test fun bilan() = snap { Samples.Week() }
     @Test fun nuit() = snap(night = true) { Samples.Night() }
+    @Test fun nuit_respiration() = snap(night = true) { Samples.NightBreathing() }
+    @Test fun nuit_brouillage() = snap(night = true) { Samples.NightShuffle() }
     @Test fun accueil_question() = snap { Samples.HomeWithQuestion() }
     @Test fun bilan_programme() = snap { Samples.WeekWithOutcome() }
     @Test fun reglages() = snap { Samples.Settings() }
     @Test fun resume_medecin() = snap { Samples.Report() }
+    @Test fun resume_avertissement_csv() = snap { Samples.Report(showCsvWarning = true) }
     @Test fun exercices() = snap { Samples.Exercises() }
     @Test fun exercice() = snap { Samples.Exercise() }
+    @Test fun recadrage() = snap { Samples.ThoughtReframing() }
+}
+
+/** Captures de vérification pour les 4 langues additionnelles (es, de, pl, uk). */
+abstract class LocalizedKeyScreens(private val language: String) {
+
+    @get:Rule
+    val paparazzi = Paparazzi(
+        deviceConfig = DeviceConfig.PIXEL_5.copy(locale = language),
+        theme = "android:Theme.Material.Light.NoActionBar",
+    )
+
+    init {
+        Locale.setDefault(Locale.forLanguageTag(language))
+    }
+
+    private fun snap(night: Boolean = false, content: @Composable () -> Unit) =
+        paparazzi.snapshot { SommelleTheme(night = night) { content() } }
+
+    @Test fun accueil() = snap { Samples.Home() }
+    @Test fun accueil_sombre() = snap(night = true) { Samples.Home() }
+    @Test fun bilan() = snap { Samples.Week() }
+    @Test fun nuit() = snap(night = true) { Samples.Night() }
+    @Test fun recadrage() = snap { Samples.ThoughtReframing() }
+    @Test fun export() = snap { Samples.Report() }
+    @Test fun reglages() = snap { Samples.Settings() }
 }
 
 class ScreensTest : LocalizedScreens("fr")
 
 class ScreensEnTest : LocalizedScreens("en")
+
+class ScreensEsTest : LocalizedKeyScreens("es")
+
+class ScreensDeTest : LocalizedKeyScreens("de")
+
+class ScreensPlTest : LocalizedKeyScreens("pl")
+
+class ScreensUkTest : LocalizedKeyScreens("uk")

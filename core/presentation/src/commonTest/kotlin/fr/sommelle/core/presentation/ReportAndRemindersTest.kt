@@ -95,7 +95,7 @@ class ReportAndRemindersTest {
     }
 
     @Test
-    fun `modules cognitifs debloques par semaine`() {
+    fun `modules cognitifs disponibles par semaine`() {
         assertEquals(emptyList(), CognitiveModule.available(1))
         assertEquals(listOf(CognitiveModule.BELIEFS, CognitiveModule.WIND_DOWN), CognitiveModule.available(2))
         assertEquals(CognitiveModule.PARADOXICAL_INTENTION, CognitiveModule.nextLocked(2))
@@ -145,5 +145,17 @@ class ReportAndRemindersTest {
 
         val imported = DiaryCsv.parse(csv)
         assertEquals(original, imported)
+    }
+
+    @Test
+    fun `resume multi semaines conserve 49 nuits sur 7 semaines`() {
+        val screening = ScreeningEvaluator().evaluate(ScreeningAnswers(ageBand = AgeBand.FROM_25_TO_44))
+        val entries = (0L until 49L).map { i -> night(start.plusDays(i), if (i < 7) 510 else 390, if (i < 7) 350 else 360, SleepQuality.GOOD) }
+        val windows = listOf(
+            StoredWindow(SleepWindow(LocalTime.of(0, 15), wake, Duration.ofMinutes(390), start.plusDays(7), 2), null),
+        )
+        val report = ClinicianReport.build(start.plusDays(48), start, screening, entries, windows, emptyList())
+        assertEquals(49, report.nights.size)
+        assertTrue(report.outcome.isNotEmpty())
     }
 }

@@ -2,8 +2,8 @@
 <resources>
     <string name="export_title">Résumé pour votre médecin</string>
     <string name="export_intro">Vous pouvez montrer cet écran à votre médecin, ou lui transmettre le résumé. Il ne contient ni votre nom ni rien qui vous identifie.</string>
-    <string name="export_share_pdf">Partager le résumé (PDF)</string>
-    <string name="export_share_csv">Partager l\'agenda complet (tableur)</string>
+    <string name="export_share_pdf">Partager PDF</string>
+    <string name="export_share_csv">Partager CSV</string>
     <string name="export_share_hint">Le fichier est créé sur votre téléphone. Vous choisissez à qui l\'envoyer. Le CSV n\'est pas chiffré. Vérifiez le destinataire avant de le partager.</string>
     <string name="export_chooser">Partager avec…</string>
     <string name="export_program">Programme</string>
@@ -41,4 +41,13 @@
     <string name="export_pdf_page">Sommelle · page %1$d</string>
     <string name="export_error">Le fichier n\'a pas pu être créé ou partagé. Réessayez dans un instant.</string>
     <string name="export_nothing">Rien à exporter pour l\'instant : remplissez d\'abord quelques nuits dans votre agenda.</string>
+    <string name="export_non_diagnostic_banner">Auto-observation du sommeil — document non diagnostique</string>
+    <string name="export_csv_warning_title">Fichier CSV non chiffré</string>
+    <string name="export_csv_warning_text">Ce fichier CSV est lisible en clair par toute personne qui l\'ouvre ou le reçoit. Vérifiez le destinataire avant de le partager. Pour archiver en privé, utilisez la sauvegarde chiffrée .pilmil dans Réglages.</string>
+    <string name="export_csv_warning_confirm">Partager</string>
+    <string name="export_csv_warning_cancel">Annuler</string>
+    <string name="export_factors_title">Facteurs observés localement</string>
+    <string name="export_factor_wake_variability">Lever variable (&gt; 60 min) : %1$d/%2$d nuits difficiles</string>
+    <string name="export_factor_pre_sleep">Éveil au lit avant extinction : %1$d/%2$d nuits difficiles</string>
+    <string name="export_factor_morning_linger">Temps au lit après réveil : %1$d/%2$d nuits moins efficaces</string>
 </resources>

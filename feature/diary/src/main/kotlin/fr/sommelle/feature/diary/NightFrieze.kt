@@ -1,5 +1,6 @@
 package fr.sommelle.feature.diary
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,7 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,8 +32,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -128,11 +131,14 @@ fun NightFrieze(
     val minus15Label = stringResource(R.string.diary_frieze_minus_15)
     val plus15Label = stringResource(R.string.diary_frieze_plus_15)
 
+    val haptics = LocalHapticFeedback.current
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
+        shape = RoundedCornerShape(4.dp),
         color = colors.surface,
-        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        shadowElevation = 0.dp,
+        tonalElevation = 0.dp,
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
@@ -207,7 +213,9 @@ fun NightFrieze(
                     minus15Label = minus15Label,
                     plus15Label = plus15Label,
                     onDrag = { candidate ->
-                        draggingBedOffset = NightFriezeScale.clampBedOffset(candidate, wakeOffset)
+                        val next = NightFriezeScale.clampBedOffset(candidate, wakeOffset)
+                        if (next != draggingBedOffset) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        draggingBedOffset = next
                     },
                     onDragCommit = {
                         val committed = draggingBedOffset
@@ -221,6 +229,7 @@ fun NightFrieze(
                     },
                     onStepOrProgress = { candidate ->
                         val clamped = NightFriezeScale.clampBedOffset(candidate, wakeOffset)
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onBedTimeChange(NightFriezeScale.offsetToTime(clamped))
                     },
                 )
@@ -233,7 +242,9 @@ fun NightFrieze(
                     minus15Label = minus15Label,
                     plus15Label = plus15Label,
                     onDrag = { candidate ->
-                        draggingWakeOffset = NightFriezeScale.clampWakeOffset(candidate, bedOffset)
+                        val next = NightFriezeScale.clampWakeOffset(candidate, bedOffset)
+                        if (next != draggingWakeOffset) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        draggingWakeOffset = next
                     },
                     onDragCommit = {
                         val committed = draggingWakeOffset
@@ -247,6 +258,7 @@ fun NightFrieze(
                     },
                     onStepOrProgress = { candidate ->
                         val clamped = NightFriezeScale.clampWakeOffset(candidate, bedOffset)
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onFinalWakeChange(NightFriezeScale.offsetToTime(clamped))
                     },
                 )
@@ -345,10 +357,10 @@ private fun FriezeHandle(
     ) {
         Spacer(
             modifier = Modifier
-                .size(26.dp)
-                .clip(CircleShape)
+                .size(22.dp)
+                .clip(RoundedCornerShape(4.dp))
                 .background(colors.primary)
-                .border(3.dp, colors.surface, CircleShape),
+                .border(2.dp, colors.surface, RoundedCornerShape(4.dp)),
         )
     }
 }

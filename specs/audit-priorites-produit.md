@@ -18,7 +18,7 @@ Le commit `a0c8e00591c1eaebc1340f4431e0965d50cd6a6e` ajoute un cadrage produit, 
 - [x] **P0.2 — paramètres à faire relire** : les choix et points de validation sont déjà exposés dans `docs/protocole.html` et `docs/en/protocol.html`. La relecture par des professionnels n’est pas attestée comme terminée ; cela reste à faire.
 - [x] **P0.3 — limites cliniques** : les dossiers français et anglais précisent que Sommelle n’a pas été évaluée cliniquement. Les autres pages doivent continuer à respecter cette formulation ; vérifier toutes les promesses avant publication.
 - [ ] **P0.4 — questionnaire et messages de sécurité** : une matrice des situations est documentée dans les dossiers professionnels ; aucune nouvelle validation clinique n’a été réalisée par ce commit.
-- [ ] **P0.5 — durée et promesses** : des textes existent encore avec des formulations ambiguës. Par exemple, README et fiches store utilisent « programme de six semaines » tandis que le parcours complet est une semaine d’observation suivie de six semaines de programme. Harmoniser les textes de l’application, les pages FR/EN, le README et les métadonnées des stores avant de cocher ce point.
+- [x] **P0.5 — durée et promesses** : harmonisé dans les 6 langues (`values*/strings.xml`), README FR/EN, fiches stores Android/iOS et dossiers FR/EN pour distinguer la semaine d'observation des 6 semaines de programme (7 semaines au total), avec garde-fou automatisé (`AntiGamificationAndConsistencyTest`).
 
 ### P1 — distribution
 
@@ -27,8 +27,8 @@ Le commit `a0c8e00591c1eaebc1340f4431e0965d50cd6a6e` ajoute un cadrage produit, 
 
 ### P2 — retours volontaires
 
-- [ ] **P2.1 — canal de retour** : des coordonnées de contact et un canal de retour professionnel existent déjà. Un canal utilisateur facultatif et clairement identifiable reste à définir ou à vérifier dans l’application.
-- [ ] **P2.2 — confidentialité des retours** : s’assurer qu’aucune donnée de sommeil n’est préremplie ou jointe automatiquement, et préciser le but, les informations demandées et leur usage. Ne pas ajouter d’analytics ou de télémétrie.
+- [x] **P2.1 — canal de retour** : section « Retour volontaire » ajoutée dans Réglages (`FeedbackMailto.kt`, 6 langues), ouvrant `mailto:contact@pilmil.org?subject=...` avec le sujet seul.
+- [x] **P2.2 — confidentialité des retours** : vérifié par `FeedbackMailtoTest` qu'aucun paramètre `body=`, aucune pièce jointe et aucune donnée de sommeil ne sont préremplis. Zéro analytics, zéro télémétrie.
 
 ### P3 — pérennité
 
@@ -40,11 +40,11 @@ Le commit `a0c8e00591c1eaebc1340f4431e0965d50cd6a6e` ajoute un cadrage produit, 
 
 Les documents de principes interdisent déjà les scores quotidiens, séries culpabilisantes et badges à perdre. Cependant, le produit utilise encore une présentation en badge pour la semaine et certains textes de documentation parlent d’exercices qui « se débloquent » ou « unlock ». Ces éléments n’accordent pas nécessairement de récompense, mais ils ne satisfont pas l’exigence stricte demandée.
 
-- [ ] Remplacer dans l’accueil le badge visuel de semaine par un repère de contexte sobre, ou le supprimer si non indispensable. Les mots doivent seulement informer de la phase du parcours.
-- [ ] Remplacer les formulations de type « se débloquer / unlock » par « devenir disponible au fil du programme » dans les interfaces, README, guides, pages web et dossiers FR/EN.
-- [ ] Auditer toutes les langues et surfaces, y compris les ressources Android, pages web, métadonnées Play, captures et textes alternatifs. Les recherches lexicales GitHub peuvent être incomplètes ; les résultats doivent être complétés par une inspection des fichiers.
-- [ ] Conserver le suivi des nuits, les ajustements de fenêtre et les bilans nécessaires comme outils d’information clinique, sans points, badges, récompenses, objectifs de complétion, séries ou messages de sanction.
-- [ ] Ajouter ou actualiser les tests/captures qui vérifient l’absence de composants de récompense et la lisibilité des repères neutres.
+- [x] Remplacer dans l’accueil le badge visuel de semaine par un repère de contexte sobre, ou le supprimer si non indispensable. Les mots doivent seulement informer de la phase du parcours.
+- [x] Remplacer les formulations de type « se débloquer / unlock » par « devenir disponible au fil du programme » dans les interfaces, README, guides, pages web et dossiers FR/EN.
+- [x] Auditer toutes les langues et surfaces, y compris les ressources Android, pages web, métadonnées Play, captures et textes alternatifs.
+- [x] Conserver le suivi des nuits, les ajustements de fenêtre et les bilans nécessaires comme outils d’information clinique, sans points, badges, récompenses, objectifs de complétion, séries ou messages de sanction.
+- [x] Ajouter ou actualiser les tests/captures qui vérifient l’absence de composants de récompense et la lisibilité des repères neutres. *(`AntiGamificationAndConsistencyTest`, `SharedStringsTest`, captures Paparazzi 6 langues + `fontScale=2.0`.)*
 
 ## Suite proposée
 

@@ -31,6 +31,7 @@ class IosSleepReportPdfExporter : SleepReportPdfExporter {
         val data = renderer.PDFDataWithActions { context ->
             val writer = PdfWriter(requireNotNull(context), labels.pageNumber)
             writer.title(labels.title)
+            writer.paragraph(listOf(labels.nonDiagnosticBanner))
             writer.paragraph(
                 listOf(
                     "${labels.startedPrefix}${report.programStart} · ${report.programWeek}",
@@ -82,6 +83,11 @@ class IosSleepReportPdfExporter : SleepReportPdfExporter {
                     weights = listOf(2.0, 1.0, 1.0),
                     rows = report.outcome.map { listOf(it.metric.label, it.before, it.after) },
                 )
+            }
+
+            if (report.observedFactors.isNotEmpty()) {
+                writer.heading(labels.factorsHeading)
+                writer.paragraph(report.observedFactors.map { "• ${labels.factorLine(it.type, it.affectedNights, it.exposedNights)}" })
             }
 
             if (report.nights.isNotEmpty()) {

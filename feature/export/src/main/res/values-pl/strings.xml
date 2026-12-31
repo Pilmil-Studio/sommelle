@@ -2,8 +2,8 @@
 <resources>
     <string name="export_title">Podsumowanie dla Twojego lekarza</string>
     <string name="export_intro">Możesz pokazać ten ekran swojemu lekarzowi lub przekazać mu podsumowanie. Nie zawiera ono Twojego imienia ani żadnych danych identyfikacyjnych.</string>
-    <string name="export_share_pdf">Udostępnij podsumowanie (PDF)</string>
-    <string name="export_share_csv">Udostępnij cały dziennik (arkusz kalkulacyjny)</string>
+    <string name="export_share_pdf">Udostępnij PDF</string>
+    <string name="export_share_csv">Udostępnij CSV</string>
     <string name="export_share_hint">Plik jest tworzony na Twoim telefonie. Samodzielnie wybierasz odbiorcę. Plik CSV nie jest szyfrowany. Przed udostępnieniem sprawdź, kto go otrzyma.</string>
     <string name="export_chooser">Udostępnij przez…</string>
     <string name="export_program">Program</string>
@@ -41,4 +41,13 @@
     <string name="export_pdf_page">Sommelle · strona %1$d</string>
     <string name="export_error">Nie udało się utworzyć lub udostępnić pliku. Spróbuj ponownie za chwilę.</string>
     <string name="export_nothing">Na razie nie ma czego eksportować: najpierw uzupełnij kilka nocy w dzienniku.</string>
+    <string name="export_non_diagnostic_banner">Samoobserwacja snu — dokument niediagnostyczny</string>
+    <string name="export_csv_warning_title">Nieszyfrowany plik CSV</string>
+    <string name="export_csv_warning_text">Ten plik CSV jest czytelny jako zwykły tekst dla każdego, kto go otworzy. Sprawdź odbiorcę przed udostępnieniem. Do prywatnej archiwizacji użyj szyfrowanej kopii .pilmil w Ustawieniach.</string>
+    <string name="export_csv_warning_confirm">Udostępnij</string>
+    <string name="export_csv_warning_cancel">Anuluj</string>
+    <string name="export_factors_title">Lokalnie obserwowane czynniki</string>
+    <string name="export_factor_wake_variability">Zmienna pora wstawania (&gt; 60 min): %1$d/%2$d trudniejszych nocy</string>
+    <string name="export_factor_pre_sleep">Czuwanie w łóżku przed zgaszeniem światła: %1$d/%2$d trudniejszych nocy</string>
+    <string name="export_factor_morning_linger">Pozostawanie w łóżku po przebudzeniu: %1$d/%2$d mniej efektywnych nocy</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
@@ -49,7 +50,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import fr.sommelle.core.designsystem.openSafely
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -60,6 +60,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.sommelle.core.data.SommelleRepository
+import fr.sommelle.core.designsystem.FlatSection
 import fr.sommelle.core.designsystem.InfoLine
 import fr.sommelle.core.designsystem.NightThemeMode
 import fr.sommelle.core.designsystem.NightThemeStore
@@ -81,7 +82,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalTime
 
-private const val CONTACT_EMAIL = "contact@pilmil.org"
+private const val THOUGHT_RECORDS_PREFS = "sommelle_thought_records"
 
 data class SettingsState(
     val reminders: ReminderSettings,
@@ -125,7 +126,8 @@ class SettingsViewModel(private val repository: SommelleRepository, val backup: 
 @Composable
 fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onOpenIntro: () -> Unit, onErased: () -> Unit) {
     val context = LocalContext.current
-    val viewModel: SettingsViewModel = viewModel { SettingsViewModel(repository, BackupService.create(repository, context)) }
+    val viewModel: SettingsViewModel =
+        viewModel { SettingsViewModel(repository, BackupService.create(repository, context)) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val s = state ?: return
     var notificationsAllowed by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
@@ -143,25 +145,26 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
     var passphraseError by rememberSaveable { mutableStateOf<Int?>(null) }
     var pendingExportPassphrase by remember { mutableStateOf<CharArray?>(null) }
 
-    val pilmilExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        val pwd = pendingExportPassphrase
-        pendingExportPassphrase = null
-        if (uri != null && pwd != null) {
-            scope.launch {
-                try {
-                    val encrypted = viewModel.backup.create(pwd)
-                    withContext(Dispatchers.IO) {
-                        context.contentResolver.openOutputStream(uri)?.use { it.write(encrypted) }
+    val pilmilExporter =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            val pwd = pendingExportPassphrase
+            pendingExportPassphrase = null
+            if (uri != null && pwd != null) {
+                scope.launch {
+                    try {
+                        val encrypted = viewModel.backup.create(pwd)
+                        withContext(Dispatchers.IO) {
+                            context.contentResolver.openOutputStream(uri)?.use { it.write(encrypted) }
+                        }
+                        backupMessage = R.string.backup_saved
+                    } catch (_: Exception) {
+                        backupMessage = R.string.backup_save_failed
+                    } finally {
+                        pwd.fill('\u0000')
                     }
-                    backupMessage = R.string.backup_saved
-                } catch (_: Exception) {
-                    backupMessage = R.string.backup_save_failed
-                } finally {
-                    pwd.fill('\u0000')
                 }
             }
         }
-    }
 
     val csvPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         val selected = uri ?: return@rememberLauncherForActivityResult
@@ -215,13 +218,18 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
         },
         pilmilStatus = backupMessage?.let { stringResource(it) },
         importedCount = importedCount,
-        onErase = { viewModel.erase(onErased) },
+        onErase = {
+            context.getSharedPreferences(THOUGHT_RECORDS_PREFS, Context.MODE_PRIVATE).edit().clear().apply()
+            viewModel.erase(onErased)
+        },
     )
 
     if (showExportDialog) {
         val mismatch = passphraseConfirm.isNotEmpty() && passphraseInput != passphraseConfirm
         val valid = passphraseInput.isNotEmpty() && passphraseInput == passphraseConfirm
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { showExportDialog = false },
             title = { Text(stringResource(R.string.backup_export_title)) },
             text = {
@@ -233,6 +241,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(4.dp),
                     enabled = valid,
                     onClick = {
                         pendingExportPassphrase = passphraseInput.toCharArray()
@@ -244,7 +253,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
                 ) { Text(stringResource(R.string.backup_export_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { showExportDialog = false }) { Text(stringResource(R.string.backup_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { showExportDialog = false }) { Text(stringResource(R.string.backup_cancel)) }
             },
         )
     }
@@ -253,6 +262,8 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
     val container = pendingContainer
     if (container != null) {
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { pendingContainer = null },
             title = { Text(stringResource(R.string.backup_restore_title)) },
             text = {
@@ -269,6 +280,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(4.dp),
                     enabled = passphraseInput.isNotEmpty(),
                     onClick = {
                         val pwd = passphraseInput.toCharArray()
@@ -293,7 +305,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
                 ) { Text(stringResource(R.string.backup_restore_open)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingContainer = null }) { Text(stringResource(R.string.backup_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { pendingContainer = null }) { Text(stringResource(R.string.backup_cancel)) }
             },
         )
     }
@@ -302,11 +314,14 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
     val toRestore = pendingFull
     if (toRestore != null) {
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { pendingFull = null },
             title = { Text(stringResource(R.string.backup_confirm_title)) },
             text = { Text(stringResource(R.string.backup_confirm_text, toRestore.nights)) },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(4.dp),
                     onClick = {
                         pendingFull = null
                         scope.launch {
@@ -321,7 +336,7 @@ fun SettingsScreen(repository: SommelleRepository, onOpenReport: () -> Unit, onO
                 ) { Text(stringResource(R.string.backup_confirm_yes)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingFull = null }) { Text(stringResource(R.string.backup_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { pendingFull = null }) { Text(stringResource(R.string.backup_cancel)) }
             },
         )
     }
@@ -413,6 +428,7 @@ fun SettingsContent(
         val privacyUrl = stringResource(R.string.settings_privacy_url)
         Section(stringResource(R.string.settings_data)) {
             InfoLine(SommelleIcons.History, stringResource(R.string.settings_data_hint))
+            Text(stringResource(R.string.settings_backup_policy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             SommelleButton(stringResource(R.string.settings_backup_export), onExportPilmil, style = SommelleButtonStyle.Outlined)
             SommelleButton(stringResource(R.string.settings_backup_restore), onImportCsv, style = SommelleButtonStyle.Outlined)
             SommelleButton(stringResource(R.string.settings_import_csv), onImportCsv, style = SommelleButtonStyle.Outlined)
@@ -427,12 +443,13 @@ fun SettingsContent(
             SommelleButton(stringResource(R.string.settings_erase), { confirmErase = true }, style = SommelleButtonStyle.Quiet)
         }
 
+        val feedbackSubject = stringResource(R.string.settings_feedback_subject)
         Section(stringResource(R.string.settings_contact)) {
             Text(stringResource(R.string.settings_contact_hint), style = MaterialTheme.typography.bodyMedium)
-            Text(CONTACT_EMAIL, style = MaterialTheme.typography.titleSmall)
+            Text(FeedbackMailto.RECIPIENT, style = MaterialTheme.typography.bodyMedium)
             SommelleButton(
                 stringResource(R.string.settings_contact_button),
-                { uriHandler.openSafely("mailto:$CONTACT_EMAIL?subject=Sommelle") },
+                { uriHandler.openSafely(FeedbackMailto.buildUri(feedbackSubject)) },
                 style = SommelleButtonStyle.Outlined,
             )
         }
@@ -464,14 +481,16 @@ fun SettingsContent(
 
     if (confirmErase) {
         AlertDialog(
+            shape = RoundedCornerShape(4.dp),
+            tonalElevation = 0.dp,
             onDismissRequest = { confirmErase = false },
             title = { Text(stringResource(R.string.settings_erase_title)) },
             text = { Text(stringResource(R.string.settings_erase_text)) },
             confirmButton = {
-                TextButton(onClick = { confirmErase = false; onErase() }) { Text(stringResource(R.string.settings_erase_confirm)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmErase = false; onErase() }) { Text(stringResource(R.string.settings_erase_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmErase = false }) { Text(stringResource(R.string.settings_erase_cancel)) }
+                TextButton(shape = RoundedCornerShape(4.dp), onClick = { confirmErase = false }) { Text(stringResource(R.string.settings_erase_cancel)) }
             },
         )
     }
@@ -494,13 +513,15 @@ private fun NightAppearanceSection() {
             modes.forEach { (mode, label) ->
                 val selected = nightConfig.mode == mode
                 Surface(
-                    shape = MaterialTheme.shapes.small,
+                    shape = RoundedCornerShape(4.dp),
                     color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
+                    shadowElevation = 0.dp,
+                    tonalElevation = 0.dp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .clip(MaterialTheme.shapes.small)
+                        .heightIn(min = 52.dp)
+                        .clip(RoundedCornerShape(4.dp))
                         .selectable(selected = selected, role = Role.RadioButton) {
                             NightThemeStore.update(context) { it.copy(mode = mode) }
                         },
@@ -547,11 +568,8 @@ private fun HourRow(label: String, onEarlier: () -> Unit, onLater: () -> Unit) {
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            content()
-        }
+    FlatSection(label = title) {
+        content()
     }
 }
 

@@ -5,9 +5,31 @@
     <string name="night_step_1">Steh langsam auf und schalte ein sanftes Licht ein, dann gehe in einen anderen Raum.</string>
     <string name="night_step_2">Mache etwas Ruhiges bei gedämpftem Licht, fern von Bildschirmen.</string>
     <string name="night_step_3">Gehe wieder ins Bett, wenn du die Müdigkeit spürst.</string>
+    <string name="night_bell_enable">Aktivieren</string>
     <string name="night_bell_start">Sanft nach 20 Min. erinnern (ohne Uhr)</string>
     <string name="night_bell_active">Erinnerung aktiviert: Lege das Handy beiseite. Ein sanfter Ton erklingt in etwa zwanzig Minuten, ohne die Uhrzeit anzuzeigen.</string>
     <string name="night_bell_done">Der Ton ist verklungen: Wenn deine Augenlider schwer sind, kannst du wieder ins Bett gehen.</string>
-    <string name="night_ok">Alles klar, ich stehe auf</string>
+    <string name="night_ok">Verstanden</string>
     <string name="night_auto_close">Dieser Bildschirm schließt sich von selbst.</string>
+    <string name="night_tool_stimulus">Tipps</string>
+    <string name="night_tool_breathing">Atmung</string>
+    <string name="night_tool_pmr">Entspannung</string>
+    <string name="night_tool_shuffle">Wortspiel</string>
+    <string name="night_breath_inhale">Einatmen</string>
+    <string name="night_breath_exhale">Ausatmen</string>
+    <string name="night_breath_hint">Folge ruhig dem Kreis und atme länger aus als ein.</string>
+    <string name="night_pmr_intro">Spanne den Bereich kurz sanft an und lass dann ganz los. Bei Schmerzen sofort beenden.</string>
+    <string-array name="night_pmr_steps">
+        <item>Hände und Unterarme: Hände sanft schließen und wieder lockern.</item>
+        <item>Arme: Ellbogen leicht anwinkeln, kurz halten und ablegen.</item>
+        <item>Schultern und Nacken: Schultern sanft heben und sinken lassen.</item>
+        <item>Gesicht: Stirn, Augenlider und Kiefer vollständig entspannen.</item>
+        <item>Bauch und Rücken: Bauch sanft einziehen und beim Ausatmen loslassen.</item>
+        <item>Beine und Füße: Beine leicht strecken und schwer ablegen.</item>
+    </string-array>
+    <string name="night_pmr_prev">Zurück</string>
+    <string name="night_pmr_next">Weiter</string>
+    <string name="night_shuffle_intro">Stell dir ruhig Gegenstände vor, die mit dem gezeigten Buchstaben beginnen.</string>
+    <string name="night_shuffle_next_letter">Buchstabe</string>
+    <string name="night_shuffle_new_word">Neues Wort</string>
 </resources>

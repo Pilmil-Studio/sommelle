@@ -10,7 +10,7 @@
     <string name="home_window_reason">Pozostanie na nogach do %1$s pogłębia Twój sen.</string>
     <string name="home_window_landmarks">Wyciszenie od %1$s · Ostatnia kawa lub herbata przed %2$s</string>
     <string name="home_window_week1">Pierwszy tydzień bywa najbardziej męczący: to normalne i przejściowe. Twoje okno wydłuży się, gdy sen się skonsoliduje.</string>
-    <string name="home_window_maintenance">Program 6 tygodni został ukończony: możesz przestać wypełniać dziennik lub korzystać z niego w razie potrzeby.</string>
+    <string name="home_window_maintenance">Tydzień obserwacji i 6 tygodni programu zostały ukończone (łącznie 7 tygodni): możesz przestać wypełniać dziennik lub korzystać z niego w razie potrzeby.</string>
     <string name="home_baseline_title">Tydzień obserwacji</string>
     <plurals name="home_baseline_text">
         <item quantity="one">Po prostu wypełniaj dziennik każdego ranka. Twój harmonogram snu zostanie obliczony jutro.</item>
@@ -22,7 +22,7 @@
     <string name="home_extended_text">Potrzeba co najmniej %2$d nocy z ostatnich 7, aby obliczyć harmonogram. Masz dotąd %1$d.</string>
     <string name="home_wake_title">Wybierz porę wstawania</string>
     <string name="home_wake_text">Tydzień obserwacji dobiegł końca. Pozostało tylko ustawić stałą porę wstawania na każdy dzień.</string>
-    <string name="home_wake_button">Wybierz porę wstawania</string>
+    <string name="home_wake_button">Ustaw pobudkę</string>
     <string name="home_partial_title">Twój program</string>
     <string name="home_partial_text">Wypełniaj dziennik każdego ranka i stosuj wskazówki, gdy nie możesz zasnąć w nocy.</string>
     <string name="home_out_title">Porozmawiaj z lekarzem</string>
@@ -30,8 +30,8 @@
     <string name="home_night_missing">Twoja %1$s nie została jeszcze zapisana.</string>
     <string name="home_fill_night">Zapisz noc</string>
     <string name="home_night_done">Noc została zapisana. Do jutra rano.</string>
-    <string name="home_fix_night">Popraw ostatnią noc</string>
-    <string name="home_cant_sleep">Nie mogę spać</string>
+    <string name="home_fix_night">Popraw noc</string>
+    <string name="home_cant_sleep">Trudna noc</string>
     <string name="wake_title">O której godzinie chcesz wstawać każdego ranka?</string>
     <string name="wake_text">Wybierz porę, którą możesz utrzymać każdego dnia, również w weekendy. To kotwica stabilizująca Twój sen.</string>
     <string name="wake_suggested">Sugestia: Twoja typowa pora pobudki w tym tygodniu</string>
@@ -58,7 +58,10 @@
     <string name="wake_drowsiness_warning">W pierwszych tygodniach senność może się nasilić. Jeśli trudno Ci utrzymać się na jawie, nie prowadź pojazdów i nie obsługuj niebezpiecznych maszyn.</string>
     <string name="home_sleepiness_title">Podsumowanie tygodnia</string>
     <string name="home_sleepiness_question">Czy w tym tygodniu zdarzyło Ci się mimowolnie zasnąć w ciągu dnia lub niewiele brakowało?</string>
-    <string name="home_sleepiness_hint">Okno snu na ten tydzień zostanie dostosowane zaraz po Twojej odpowiedzi.</string>
+    <string name="home_sleepiness_hint">Po odpowiedzi w podsumowaniu pojawi się propozycja do ręcznego zatwierdzenia.</string>
+    <string name="home_proposal_title">Propozycja gotowa</string>
+    <string name="home_proposal_text">Sprawdź ostatnie 7 nocy w podsumowaniu, aby zatwierdzić zmianę lub zachować obecne okno.</string>
+    <string name="home_proposal_button">Zobacz</string>
     <string name="home_night_desc_missing">%1$s, noc do uzupełnienia</string>
     <string name="home_night_desc_filled">%1$s, noc uzupełniona</string>
     <string name="home_impact_later">Później</string>

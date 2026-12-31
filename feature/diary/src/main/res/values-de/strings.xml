@@ -41,7 +41,7 @@
     </plurals>
     <string name="diary_edit_row">Bearbeiten: %1$s, %2$s</string>
     <string name="diary_confirm">Stimmt so</string>
-    <string name="diary_guided">Frage für Frage beantworten</string>
+    <string name="diary_guided">Geführte Eingabe</string>
     <string name="diary_prefill_previous">Vorschlag: wie in der vorherigen Nacht</string>
     <string name="diary_prefill_watch">Vorschlag von deiner Uhr</string>
     <string name="diary_prefill_screen">Vorschlag anhand deiner Smartphonenutzung</string>

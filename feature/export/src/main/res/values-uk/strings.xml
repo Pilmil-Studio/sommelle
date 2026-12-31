@@ -2,8 +2,8 @@
 <resources>
     <string name="export_title">Звіт для вашого лікаря</string>
     <string name="export_intro">Ви можете показати цей екран своєму лікарю або надіслати йому підсумок. Він не містить вашого імені чи персональних ідентифікаторів.</string>
-    <string name="export_share_pdf">Поділитися звітом (PDF)</string>
-    <string name="export_share_csv">Поділитися всім щоденником (таблиця)</string>
+    <string name="export_share_pdf">Надіслати PDF</string>
+    <string name="export_share_csv">Надіслати CSV</string>
     <string name="export_share_hint">Файл створюється на вашому телефоні. Ви самі обираєте, кому його надіслати. Файл CSV не зашифровано. Перед надсиланням перевірте, хто його отримає.</string>
     <string name="export_chooser">Поділитися через…</string>
     <string name="export_program">Програма</string>
@@ -41,4 +41,13 @@
     <string name="export_pdf_page">Sommelle · сторінка %1$d</string>
     <string name="export_error">Не вдалося створити або надіслати файл. Спробуйте ще раз за мить.</string>
     <string name="export_nothing">Поки що нічого експортувати: спершу заповніть кілька ночей у щоденнику.</string>
+    <string name="export_non_diagnostic_banner">Самоспостереження сну — недіагностичний документ</string>
+    <string name="export_csv_warning_title">Незашифрований файл CSV</string>
+    <string name="export_csv_warning_text">Цей файл CSV можна прочитати у відкритому вигляді будь-хто, хто його отримає чи відкриє. Перевірте отримувача перед надсиланням. Для приватного зберігання використовуйте зашифровану копію .pilmil у Налаштуваннях.</string>
+    <string name="export_csv_warning_confirm">Поділитися</string>
+    <string name="export_csv_warning_cancel">Скасувати</string>
+    <string name="export_factors_title">Локально виявлені чинники</string>
+    <string name="export_factor_wake_variability">Змінний час підйому (&gt; 60 хв): %1$d/%2$d складніших ночей</string>
+    <string name="export_factor_pre_sleep">Неспання в ліжку до вимкнення світла: %1$d/%2$d складніших ночей</string>
+    <string name="export_factor_morning_linger">Перебування в ліжку після пробудження: %1$d/%2$d менш ефективних ночей</string>
 </resources>

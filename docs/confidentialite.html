@@ -56,10 +56,10 @@
       <p>Nous ne recevons rien. Sommelle n'a pas la permission d'accéder à Internet : elle ne peut techniquement rien envoyer. Personne, pas même l'auteur de l'application, n'a accès à vos données.</p>
 
       <h2>Sauvegarde de votre téléphone</h2>
-      <p>Les données de Sommelle sont exclues de la sauvegarde Android : elles ne sont jamais copiées dans votre compte Google.</p>
-      <p>Vous pouvez en revanche les faire passer d'un téléphone à l'autre, à votre initiative. Lors de la configuration d'un nouveau téléphone Android (version 12 ou plus récente), vous pouvez copier vos applications et leurs données directement depuis l'ancien, par câble ou sans fil : si vous ne le souhaitez pas, décochez Sommelle pendant le transfert. Vous pouvez aussi exporter votre agenda en CSV depuis l'appli, choisir vous-même où enregistrer le fichier, puis le réimporter dans les réglages du nouveau téléphone. Ce fichier est un simple CSV, lisible par quiconque l'ouvre : rangez-le comme un document de santé.</p>
-
-      <p>Pour conserver une copie chiffrée, créez un fichier <code>.pilmil</code> dans Sommelle. Il contient les données de l’agenda et du programme. Rangez le fichier et sa phrase secrète séparément. La phrase est nécessaire à la restauration.</p>
+      <p>Les données de Sommelle sont exclues de la sauvegarde cloud Android (<code>allowBackup="false"</code>, <code>fullBackupContent="false"</code>) : elles ne sont jamais copiées dans votre compte Google.</p>
+      <p>Vous pouvez en revanche les faire passer d'un téléphone à l'autre, à votre initiative. Lors de la configuration d'un nouveau téléphone Android (version 12 ou plus récente), vous pouvez copier vos applications et leurs données directement depuis l'ancien, par câble ou sans fil : si vous ne le souhaitez pas, décochez Sommelle pendant le transfert. Vous pouvez aussi exporter votre agenda en CSV depuis l'appli, choisir vous-même où enregistrer le fichier, puis le réimporter dans les réglages du nouveau téléphone. Ce fichier CSV n'est pas chiffré et reste lisible par quiconque y accède : l'application vous avertit avant tout partage.</p>
+      <p>Pour conserver une copie chiffrée, créez un fichier <code>.pilmil</code> dans les réglages de Sommelle (chiffrement local AES-256-GCM). Il contient l’agenda, le programme, les fenêtres de sommeil, les bilans, les rappels, les exercices terminés et le thème de nuit. Rangez le fichier et sa phrase secrète séparément : sans cette phrase secrète, aucune récupération n'est possible.</p>
+      <p>Le bouton de retour volontaire dans les réglages ouvre un e-mail adressé à <code>contact@pilmil.org</code> avec le sujet seul : aucune donnée de sommeil n'est préremplie ni jointe.</p>
 
       <h2>Effacer vos données</h2>
       <p>Dans les réglages de Sommelle, « Effacer toutes mes données » supprime tout de votre téléphone. Désinstaller Sommelle efface aussi toutes ses données.</p>

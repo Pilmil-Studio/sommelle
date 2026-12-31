@@ -25,67 +25,84 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalTime
 
-/** Palette de documentation/design.md, section 9. Contrastes de texte vérifiés à 4,5:1 minimum. */
+/** Palette Pilmil « Carnet de terrain × Objet-Outil » : contrastes vérifiés WCAG 2.2 AA (ContrastTest). */
 object SommelleColors {
-    val Night = Color(0xFF2F3A6B)
-    val Cream = Color(0xFFF6F3EE)
-    val Paper = Color(0xFFFFFDF9)
-    val Ink = Color(0xFF1E2233)
-    val InkMuted = Color(0xFF4A4F63)
-    val Lavender = Color(0xFFE6E4F2)
-    val LavenderOnNight = Color(0xFFD9DCEB)
-    val Line = Color(0xFFE2DDD3)
-    val ChipBorder = Color(0xFF8A8272)
-    val Amber = Color(0xFFE8A33D)
-    val Moon = Color(0xFFF2C27B)
+    // Clair : fond neutre chaud minéral, surface blanche, un seul accent (bleu nuit).
+    val LightBg = Color(0xFFF9F8F6)
+    val LightSurface = Color(0xFFFFFFFF)
+    val LightContainer = Color(0xFFE9ECF5)
+    val LightSurfaceVariant = Color(0xFFF1EFEA)
+    val LightInk = Color(0xFF141413)
+    val LightInkMuted = Color(0xFF52524E)
+    val LightAccent = Color(0xFF2F3A6B)
+    val LightBorder = Color(0xFF73716B)
+    val LightDivider = Color(0xFFD8D6D0)
+    val LightError = Color(0xFF9E2A2B)
 
-    // Thème de nuit : sombre et chaud, sans bleu.
-    val Ember = Color(0xFF120D0A)
-    val EmberSurface = Color(0xFF1E1611)
-    val EmberContainer = Color(0xFF2A2019)
-    val Sand = Color(0xFFC9A98A)
-    val SandMuted = Color(0xFFA88E75)
-    val EmberOutline = Color(0xFF8F7560)
-    val AmberDim = Color(0xFFB9853A)
+    // Sombre / nuit : chaud et sans lumière bleue, un seul accent (ambre doux).
+    val DarkBg = Color(0xFF111110)
+    val DarkSurface = Color(0xFF1A1917)
+    val DarkContainer = Color(0xFF262420)
+    val DarkInk = Color(0xFFF2F0EB)
+    val DarkInkMuted = Color(0xFFB8B4AA)
+    val DarkAccent = Color(0xFFD4A56A)
+    val DarkBorder = Color(0xFF8A867C)
+    val DarkDivider = Color(0xFF2E2C27)
+    val DarkError = Color(0xFFE07A5F)
+
+    // Alias sémantiques rétrocompatibles.
+    val Night = LightAccent
+    val Ember = DarkBg
+    val EmberSurface = DarkSurface
+    val EmberContainer = DarkContainer
+    val Sand = DarkInk
+    val SandMuted = DarkInkMuted
+    val EmberOutline = DarkBorder
+    val AccentDark = DarkAccent
 }
 
 private val DayColors: ColorScheme = lightColorScheme(
-    primary = SommelleColors.Night,
-    onPrimary = SommelleColors.Cream,
-    primaryContainer = SommelleColors.Lavender,
-    onPrimaryContainer = SommelleColors.Night,
-    secondary = SommelleColors.Amber,
-    onSecondary = SommelleColors.Ink,
-    background = SommelleColors.Cream,
-    onBackground = SommelleColors.Ink,
-    surface = SommelleColors.Paper,
-    onSurface = SommelleColors.Ink,
-    surfaceVariant = SommelleColors.Lavender,
-    onSurfaceVariant = SommelleColors.InkMuted,
-    outline = SommelleColors.ChipBorder,
-    outlineVariant = SommelleColors.Line,
+    primary = SommelleColors.LightAccent,
+    onPrimary = SommelleColors.LightBg,
+    primaryContainer = SommelleColors.LightContainer,
+    onPrimaryContainer = SommelleColors.LightAccent,
+    secondary = SommelleColors.LightAccent,
+    onSecondary = SommelleColors.LightBg,
+    background = SommelleColors.LightBg,
+    onBackground = SommelleColors.LightInk,
+    surface = SommelleColors.LightSurface,
+    onSurface = SommelleColors.LightInk,
+    surfaceVariant = SommelleColors.LightSurfaceVariant,
+    onSurfaceVariant = SommelleColors.LightInkMuted,
+    outline = SommelleColors.LightBorder,
+    outlineVariant = SommelleColors.LightDivider,
+    error = SommelleColors.LightError,
+    onError = SommelleColors.LightSurface,
 )
 
 private val NightColors: ColorScheme = darkColorScheme(
-    primary = SommelleColors.Sand,
-    onPrimary = SommelleColors.Ember,
-    primaryContainer = SommelleColors.EmberContainer,
-    onPrimaryContainer = SommelleColors.Sand,
-    secondary = SommelleColors.AmberDim,
-    onSecondary = SommelleColors.Ember,
-    background = SommelleColors.Ember,
-    onBackground = SommelleColors.Sand,
-    surface = SommelleColors.EmberSurface,
-    onSurface = SommelleColors.Sand,
-    surfaceVariant = SommelleColors.EmberContainer,
-    onSurfaceVariant = SommelleColors.SandMuted,
-    outline = SommelleColors.EmberOutline,
-    outlineVariant = SommelleColors.EmberContainer,
+    primary = SommelleColors.DarkAccent,
+    onPrimary = SommelleColors.DarkBg,
+    primaryContainer = SommelleColors.DarkContainer,
+    onPrimaryContainer = SommelleColors.DarkInk,
+    secondary = SommelleColors.DarkAccent,
+    onSecondary = SommelleColors.DarkBg,
+    background = SommelleColors.DarkBg,
+    onBackground = SommelleColors.DarkInk,
+    surface = SommelleColors.DarkSurface,
+    onSurface = SommelleColors.DarkInk,
+    surfaceVariant = SommelleColors.DarkContainer,
+    onSurfaceVariant = SommelleColors.DarkInkMuted,
+    outline = SommelleColors.DarkBorder,
+    outlineVariant = SommelleColors.DarkDivider,
+    error = SommelleColors.DarkError,
+    onError = SommelleColors.DarkBg,
 )
 
 /** Atkinson Hyperlegible Next (Braille Institute, licence SIL OFL 1.1, voir FONT-LICENSE.txt). */
@@ -96,38 +113,63 @@ val Atkinson = FontFamily(
     Font(R.font.atkinson_extrabold, FontWeight.ExtraBold),
 )
 
-private fun style(size: Int, weight: FontWeight, lineHeight: Int = (size * 1.3).toInt()) = TextStyle(
+private fun serifStyle(size: Int, weight: FontWeight, lineHeight: Int = (size * 1.25).toInt()) = TextStyle(
+    fontFamily = FontFamily.Serif,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = lineHeight.sp,
+)
+
+private fun sansStyle(size: Int, weight: FontWeight, lineHeight: Int = (size * 1.35).toInt()) = TextStyle(
     fontFamily = Atkinson,
     fontWeight = weight,
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
 )
 
-/** Corps de texte à 18 sp par défaut, jamais sous 15 sp (documentation/design.md, section 9). */
+private fun monoStyle(size: Int, weight: FontWeight, lineHeight: Int = (size * 1.3).toInt()) = TextStyle(
+    fontFamily = FontFamily.Monospace,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = lineHeight.sp,
+    fontFeatureSettings = "tnum",
+)
+
+/**
+ * Hiérarchie Pilmil : Serif pour titres d'écran et sections majeures, Sans (Atkinson) pour corps
+ * et boutons, Mono tabulaire pour chiffres, dates, durées et labels de section en MAJUSCULES 11.sp.
+ */
 private val SommelleTypography = Typography(
-    displayLarge = style(64, FontWeight.ExtraBold, 70),
-    displayMedium = style(44, FontWeight.ExtraBold),
-    displaySmall = style(36, FontWeight.ExtraBold),
-    headlineLarge = style(34, FontWeight.ExtraBold),
-    headlineMedium = style(30, FontWeight.ExtraBold),
-    headlineSmall = style(24, FontWeight.Bold),
-    titleLarge = style(21, FontWeight.Bold),
-    titleMedium = style(19, FontWeight.Bold),
-    titleSmall = style(17, FontWeight.Bold),
-    bodyLarge = style(19, FontWeight.Normal, 28),
-    bodyMedium = style(18, FontWeight.Normal, 26),
-    bodySmall = style(16, FontWeight.Normal, 23),
-    labelLarge = style(20, FontWeight.ExtraBold),
-    labelMedium = style(16, FontWeight.SemiBold),
-    labelSmall = style(15, FontWeight.SemiBold),
+    displayLarge = monoStyle(52, FontWeight.Bold, 60),
+    displayMedium = monoStyle(40, FontWeight.Bold, 48),
+    displaySmall = monoStyle(32, FontWeight.Bold, 40),
+    headlineLarge = serifStyle(32, FontWeight.Bold, 40),
+    headlineMedium = serifStyle(26, FontWeight.Bold, 34),
+    headlineSmall = serifStyle(22, FontWeight.Bold, 29),
+    titleLarge = serifStyle(20, FontWeight.Bold, 27),
+    titleMedium = sansStyle(18, FontWeight.SemiBold, 25),
+    titleSmall = sansStyle(16, FontWeight.SemiBold, 22),
+    bodyLarge = sansStyle(17, FontWeight.Normal, 25),
+    bodyMedium = sansStyle(16, FontWeight.Normal, 24),
+    bodySmall = sansStyle(15, FontWeight.Normal, 21),
+    labelLarge = sansStyle(16, FontWeight.SemiBold, 22),
+    labelMedium = monoStyle(13, FontWeight.Medium, 18),
+    labelSmall = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.08.em,
+        fontFeatureSettings = "tnum",
+    ),
 )
 
 private val SommelleShapes = Shapes(
-    extraSmall = RoundedCornerShape(12.dp),
-    small = RoundedCornerShape(16.dp),
-    medium = RoundedCornerShape(24.dp),
-    large = RoundedCornerShape(32.dp),
-    extraLarge = RoundedCornerShape(40.dp),
+    extraSmall = RoundedCornerShape(2.dp),
+    small = RoundedCornerShape(4.dp),
+    medium = RoundedCornerShape(4.dp),
+    large = RoundedCornerShape(0.dp),
+    extraLarge = RoundedCornerShape(0.dp),
 )
 
 enum class NightThemeMode {

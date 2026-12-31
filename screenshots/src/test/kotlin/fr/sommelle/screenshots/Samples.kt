@@ -1,7 +1,6 @@
 package fr.sommelle.screenshots
 
-import fr.sommelle.core.model.*
-
+import fr.sommelle.core.model.ofMinutes
 import androidx.compose.runtime.Composable
 import fr.sommelle.core.model.AgeBand
 import fr.sommelle.core.model.DiaryEntry
@@ -9,54 +8,72 @@ import fr.sommelle.core.model.Pathway
 import fr.sommelle.core.model.ScreeningAnswers
 import fr.sommelle.core.model.SleepQuality
 import fr.sommelle.core.model.SleepWindow
+import fr.sommelle.core.model.atTime
+import fr.sommelle.core.model.minusDays
+import fr.sommelle.core.model.minusHours
+import fr.sommelle.core.model.minusMinutes
+import fr.sommelle.core.model.of
+import fr.sommelle.core.model.plusDays
+import fr.sommelle.core.presentation.ClinicianReport
+import fr.sommelle.core.presentation.CognitiveDistortion
+import fr.sommelle.core.presentation.CognitiveModule
+import fr.sommelle.core.presentation.DaytimeImpact
 import fr.sommelle.core.presentation.DiaryDraft
 import fr.sommelle.core.presentation.DiaryStep
+import fr.sommelle.core.presentation.NightTool
+import fr.sommelle.core.presentation.ProgramOutcome
+import fr.sommelle.core.presentation.ProgramPhase
 import fr.sommelle.core.presentation.RecentNightUi
-import fr.sommelle.core.presentation.Texts
+import fr.sommelle.core.presentation.ReminderSettings
 import fr.sommelle.core.presentation.ReportTone
 import fr.sommelle.core.presentation.ScreeningFlow
+import fr.sommelle.core.presentation.StoredWindow
+import fr.sommelle.core.presentation.Texts
+import fr.sommelle.core.presentation.ThoughtRecord
 import fr.sommelle.core.presentation.TimeField
-import fr.sommelle.core.presentation.ProgramPhase
 import fr.sommelle.core.presentation.WeekChart
 import fr.sommelle.core.presentation.WeeklyReport
 import fr.sommelle.core.presentation.WindowStep
 import fr.sommelle.core.presentation.recentNights
+import fr.sommelle.core.protocol.EfficiencyTrend
 import fr.sommelle.core.protocol.PeriodSummary
+import fr.sommelle.core.protocol.ProtocolConfig
 import fr.sommelle.core.protocol.ScreeningEvaluator
-import fr.sommelle.core.presentation.ClinicianReport
-import fr.sommelle.core.presentation.CognitiveModule
-import fr.sommelle.core.presentation.DaytimeImpact
-import fr.sommelle.core.presentation.ProgramOutcome
-import fr.sommelle.core.presentation.ReminderSettings
-import fr.sommelle.core.presentation.StoredWindow
+import fr.sommelle.core.protocol.SleepFactorType
 import fr.sommelle.core.protocol.WindowChange
+import fr.sommelle.core.protocol.WindowDecision
 import fr.sommelle.feature.cognitive.ModuleContent
 import fr.sommelle.feature.cognitive.ModulesContent
 import fr.sommelle.feature.cognitive.ModulesState
+import fr.sommelle.feature.cognitive.ThoughtReframingContent
 import fr.sommelle.feature.diary.DiaryActions
-import fr.sommelle.feature.export.ExportContent
-import fr.sommelle.feature.settings.SettingsContent
-import fr.sommelle.feature.settings.SettingsState
 import fr.sommelle.feature.diary.DiaryContent
 import fr.sommelle.feature.diary.DiaryMode
 import fr.sommelle.feature.diary.DiaryState
+import fr.sommelle.feature.export.ExportContent
 import fr.sommelle.feature.home.HomeContent
 import fr.sommelle.feature.home.HomeState
 import fr.sommelle.feature.home.WakeTimeContent
-import fr.sommelle.feature.night.NightScreen
+import fr.sommelle.feature.night.NightContent
 import fr.sommelle.feature.onboarding.OnboardingContent
 import fr.sommelle.feature.onboarding.OnboardingState
+import fr.sommelle.feature.settings.SettingsContent
+import fr.sommelle.feature.settings.SettingsState
+import fr.sommelle.feature.week.FactorUi
+import fr.sommelle.feature.week.MotivatingNightUi
+import fr.sommelle.feature.week.SleepInsightsUi
 import fr.sommelle.feature.week.WeekContent
 import fr.sommelle.feature.week.WeekState
-import kotlin.time.Duration
+import fr.sommelle.feature.week.WindowProposalUi
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
+import kotlin.time.Duration
 
-/** Écrans remplis de données d'exemple, partagés par les captures de la documentation et des stores. */
+/** Écrans remplis de données d'exemple fabriquées, partagés par les captures de documentation et des stores. */
 object Samples {
 
     private val tuesday = LocalDate.of(2026, 11, 3)
-    private val window = SleepWindow(LocalTime.of(0, 30), LocalTime.of(6, 45), Duration.ofMinutes(375), tuesday, 1)
+    private val window = SleepWindow(LocalTime.of(0, 30), LocalTime.of(6, 45), Duration.ofMinutes(375), tuesday, ProtocolConfig.DEFAULT.version)
 
     @Composable
     fun Welcome() = onboarding(OnboardingState.Welcome)
@@ -96,15 +113,34 @@ object Samples {
     @Composable
     fun Week() {
         val bars = WeekChart.bars(listOf(period(510, 350), period(375, 315), period(375, 330)))
-        val bed = Texts.current().time(LocalTime.of(0, 15))
-        val wake = Texts.current().time(LocalTime.of(6, 45))
+        val texts = Texts.current()
+        val bed = texts.time(LocalTime.of(0, 15))
+        val wake = texts.time(LocalTime.of(6, 45))
+        val nextWindow = window.copy(bedTime = LocalTime.of(0, 15), duration = Duration.ofMinutes(390))
+        val proposal = WindowProposalUi(
+            previous = window,
+            decision = WindowDecision(nextWindow, WindowChange.INCREASED, period(375, 330)),
+            proposedBedTime = bed,
+            proposedWakeTime = wake,
+            proposedDuration = texts.duration(nextWindow.duration),
+            weekEfficiency = texts.percent(0.88),
+            change = WindowChange.INCREASED,
+        )
+        val motivating = (0L until 7L).map { i ->
+            MotivatingNightUi(
+                dateLabel = texts.shortNight(tuesday.minusDays(i)),
+                timeInBed = texts.duration(Duration.ofMinutes(375)),
+                totalSleep = texts.duration(Duration.ofMinutes(330 - (i % 2) * 15)),
+                efficiency = texts.percent(if (i % 2 == 0L) 0.88 else 0.84),
+            )
+        }
         WeekContent(
             WeekState(
                 restriction = true,
                 report = WeeklyReport(
                     tone = ReportTone.LONGER,
-                    efficiency = Texts.current().percent(0.88),
-                    change = Texts.current().durationInWords(Duration.ofMinutes(15)),
+                    efficiency = texts.percent(0.88),
+                    change = texts.durationInWords(Duration.ofMinutes(15)),
                     bedTime = bed,
                     wakeTime = wake,
                     loggedNights = 7,
@@ -115,12 +151,30 @@ object Samples {
                 wakeTime = wake,
                 bars = bars,
                 chartDescription = WeekChart.accessibilityDescription(bars),
+                pendingProposal = proposal,
+                motivatingNights = motivating,
+                insights = SleepInsightsUi(
+                    analyzedNights = 21,
+                    hasEnoughDataForFactors = true,
+                    trend = EfficiencyTrend.IMPROVING,
+                    smoothedEfficiency = texts.percent(0.87),
+                    factors = listOf(
+                        FactorUi(SleepFactorType.WAKE_VARIABILITY, affectedNights = 4, exposedNights = 5),
+                        FactorUi(SleepFactorType.PRE_SLEEP_AWAKE_IN_BED, affectedNights = 3, exposedNights = 4),
+                    ),
+                ),
             ),
         )
     }
 
     @Composable
-    fun Night() = NightScreen(onClose = {})
+    fun Night() = NightContent(selectedTool = NightTool.STIMULUS_CONTROL)
+
+    @Composable
+    fun NightBreathing() = NightContent(selectedTool = NightTool.BREATHING)
+
+    @Composable
+    fun NightShuffle() = NightContent(selectedTool = NightTool.COGNITIVE_SHUFFLE, shuffleWordIndex = 0, shuffleLetterIndex = 2)
 
     @Composable
     fun HomeWithQuestion() = HomeContent(
@@ -178,22 +232,28 @@ object Samples {
     )
 
     @Composable
-    fun Report() {
+    fun Report(showCsvWarning: Boolean = false) {
         val start = tuesday.minusDays(20)
         val entries = (0L until 21L).map { i ->
             val night = start.plusDays(i)
             val inBed = if (i < 7) 510L else 375L
             val asleep = if (i < 7) 350L else 330L
             val out = night.atTime(LocalTime.of(6, 45))
-            fr.sommelle.core.model.DiaryEntry(
-                nightOf = night, bedTime = out.minusMinutes(inBed), lightsOutTime = out.minusMinutes(inBed),
-                sleepOnsetLatency = Duration.ofMinutes(inBed - asleep), awakeningCount = 0, wakeAfterSleepOnset = Duration.ZERO,
-                finalWakeTime = out, outOfBedTime = out, quality = SleepQuality.FAIR,
+            DiaryEntry(
+                nightOf = night,
+                bedTime = out.minusMinutes(inBed),
+                lightsOutTime = out.minusMinutes(inBed),
+                sleepOnsetLatency = Duration.ofMinutes(inBed - asleep),
+                awakeningCount = 0,
+                wakeAfterSleepOnset = Duration.ZERO,
+                finalWakeTime = out,
+                outOfBedTime = out,
+                quality = SleepQuality.FAIR,
             )
         }
         val windows = listOf(
-            StoredWindow(SleepWindow(LocalTime.of(0, 30), LocalTime.of(6, 45), Duration.ofMinutes(375), start.plusDays(7), 1), null),
-            StoredWindow(SleepWindow(LocalTime.of(0, 30), LocalTime.of(6, 45), Duration.ofMinutes(375), start.plusDays(14), 1), WindowChange.UNCHANGED_IN_TARGET_RANGE),
+            StoredWindow(SleepWindow(LocalTime.of(0, 30), LocalTime.of(6, 45), Duration.ofMinutes(375), start.plusDays(7), 2), null),
+            StoredWindow(SleepWindow(LocalTime.of(0, 30), LocalTime.of(6, 45), Duration.ofMinutes(375), start.plusDays(14), 2), WindowChange.UNCHANGED_IN_TARGET_RANGE),
         )
         val answers = ScreeningAnswers(ageBand = AgeBand.FROM_45_TO_64)
         ExportContent(
@@ -201,6 +261,7 @@ object Samples {
             onBack = {},
             onSharePdf = {},
             onShareCsv = {},
+            initialShowCsvWarning = showCsvWarning,
         )
     }
 
@@ -213,17 +274,35 @@ object Samples {
             nextLocked = CognitiveModule.nextLocked(3),
         ),
         onOpen = {},
+        onOpenReframe = {},
     )
 
     @Composable
     fun Exercise() = ModuleContent(CognitiveModule.WIND_DOWN, done = false, onBack = {}, onFinish = {})
 
     @Composable
+    fun ThoughtReframing() = ThoughtReframingContent(
+        records = listOf(
+            ThoughtRecord(
+                id = "s-1",
+                createdOn = tuesday.minusDays(1),
+                automaticThought = "Si je dors mal, ma journée sera perdue.",
+                distortion = CognitiveDistortion.CATASTROPHIZING,
+                facts = "Après une courte nuit, j'ai assuré mes tâches principales.",
+                balancedThought = "La fatigue sera présente, sans empêcher la journée.",
+            ),
+        ),
+        onSave = { _, _, _, _ -> },
+        onClearAll = {},
+        onBack = {},
+    )
+
+    @Composable
     private fun onboarding(state: OnboardingState) =
         OnboardingContent(state, onStart = {}, onChooseAge = {}, onAnswer = {}, onBack = {}, onConfirm = {})
 
     @Composable
-    private fun home(step: WindowStep, phase: ProgramPhase, week: Int): Unit {
+    private fun home(step: WindowStep, phase: ProgramPhase, week: Int) {
         val count = if (step is WindowStep.Baseline) step.loggedNights else 6
         HomeContent(
             s = HomeState(

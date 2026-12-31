@@ -5,9 +5,31 @@
     <string name="night_step_1">Levántate despacio y enciende una luz suave; luego ve a otra habitación.</string>
     <string name="night_step_2">Haz algo tranquilo, con luz tenue, lejos de pantallas.</string>
     <string name="night_step_3">Vuelve a la cama cuando sientas que vuelve el sueño.</string>
+    <string name="night_bell_enable">Activar</string>
     <string name="night_bell_start">Avisarme suavemente en 20 min (sin reloj)</string>
     <string name="night_bell_active">Aviso activado: deja el móvil. Un timbre suave sonará en unos veinte minutos, sin mostrar la hora.</string>
     <string name="night_bell_done">El timbre ha sonado: si sientes los párpados pesados, puedes volver a acostarte.</string>
-    <string name="night_ok">De acuerdo, me levanto</string>
+    <string name="night_ok">Entendido</string>
     <string name="night_auto_close">Esta pantalla se cerrará sola.</string>
+    <string name="night_tool_stimulus">Pautas</string>
+    <string name="night_tool_breathing">Respiración</string>
+    <string name="night_tool_pmr">Relajación</string>
+    <string name="night_tool_shuffle">Palabras</string>
+    <string name="night_breath_inhale">Inspira</string>
+    <string name="night_breath_exhale">Espira</string>
+    <string name="night_breath_hint">Sigue lentamente el círculo, con una exhalación más larga que la inspiración.</string>
+    <string name="night_pmr_intro">Tensa suavemente la zona un instante y luego suelta del todo. Detente si hay dolor.</string>
+    <string-array name="night_pmr_steps">
+        <item>Manos y antebrazos: cierra suavemente los puños y luego suelta.</item>
+        <item>Brazos: flexiona un poco los codos, mantén un instante y descansa.</item>
+        <item>Hombros y cuello: eleva suavemente los hombros y déjalos caer.</item>
+        <item>Rostro: relaja la frente, los párpados y la mandíbula.</item>
+        <item>Abdomen y espalda: recoge suavemente el abdomen y suelta al exhalar lento.</item>
+        <item>Piernas y pies: estira suavemente las piernas y suelta todo el peso.</item>
+    </string-array>
+    <string name="night_pmr_prev">Anterior</string>
+    <string name="night_pmr_next">Siguiente</string>
+    <string name="night_shuffle_intro">Imagina con calma objetos tranquilos que empiecen por la letra mostrada.</string>
+    <string name="night_shuffle_next_letter">Letra</string>
+    <string name="night_shuffle_new_word">Otra palabra</string>
 </resources>

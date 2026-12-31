@@ -7,7 +7,7 @@
     <string name="onb_welcome_4">Sommelle is a support tool, not a medical device, and it does not replace medical advice. Your data stays on your phone (no account, nothing is sent).</string>
     <string name="onb_welcome_effort">It takes some effort: the diary every morning and, depending on your answers, a tighter sleep window that can make you more tired at first.</string>
     <string name="onb_welcome_start">Get started</string>
-    <string name="onb_welcome_more">How it works</string>
+    <string name="onb_welcome_more">Learn more</string>
     <string name="onb_intro_questions">A few questions first, to check that the program is right for you. It takes two to three minutes.</string>
 
     <string name="onb_age_title">How old are you?</string>
@@ -45,7 +45,7 @@
     <string name="onb_medical_falls">I am at risk of falling at night, or I take a sleeping pill or sedative in the evening</string>
     <string name="onb_medical_unstable">I have a health condition that is unstable, or that lack of sleep can make worse</string>
     <string name="onb_medical_pregnancy">I am pregnant</string>
-    <string name="onb_medical_none">None of these</string>
+    <string name="onb_medical_none">None</string>
     <string name="onb_q_safety">Do you drive for work, or operate dangerous machinery?</string>
     <string name="onb_h_safety">Or a job where a moment of inattention could have serious consequences.</string>
     <string name="onb_q_late">Do you go to bed and get up very late, but sleep well once you fall asleep?</string>
@@ -55,11 +55,11 @@
     <string name="onb_result_full_title">The full program is right for you</string>
     <string name="onb_result_full_text">1. Observation (first 7 days): sleep as usual and log your night each morning.\n2. Weeks 1 to 6: Sommelle temporarily matches your time in bed to your actual sleep time to make it more continuous. For 2 to 4 weeks, tiredness and sleepiness may increase. They usually ease afterwards. Sommelle then lengthens your nights week after week.\n3. After the 6 weeks: many people notice better sleep, but this is not guaranteed. If nothing changes, medical advice is useful. You can then put the diary away.</string>
     <string name="onb_result_partial_title">A program adapted for you</string>
-    <string name="onb_result_partial_text">Based on your answers, Sommelle will not reduce your time in bed. Over 6 weeks, you will follow the morning diary, the night guidance and one exercise per week to calm your sleep.</string>
+    <string name="onb_result_partial_text">Based on your answers, Sommelle will not reduce your time in bed. Over 1 observation week followed by 6 weeks of program (7 weeks total), you will follow the morning diary, the night guidance and one exercise per week to calm your sleep.</string>
     <string name="onb_result_out_title">Sommelle is not suited to your situation</string>
     <string name="onb_result_out_text">Sommelle\'s method is designed for insomnia in adults. A doctor can offer you better-suited help.</string>
     <string name="onb_result_good_to_know">Good to know</string>
-    <string name="onb_start_program">Start the program</string>
+    <string name="onb_start_program">Start</string>
     <string name="onb_understood">Got it</string>
 
     <string name="onb_ref_minor">Sommelle is designed for adults. Talk to your doctor about your sleep.</string>
@@ -78,16 +78,16 @@
     <string name="onb_notice_external">When your nights are interrupted by someone else, the lack of sleep does not come from insomnia. Talk to your doctor if tiredness weighs on you.</string>
     <string name="onb_notice_pregnancy">During pregnancy, Sommelle will not reduce your time in bed.</string>
     <string name="onb_notice_crisis">If you are going through a hard time, please reach out now: call your local emergency number or a crisis line in your country, such as 988 in the United States. In France, 3114 is free, day and night, with trained people who listen. Please also talk to a doctor: the program offered does not reduce your time in bed.</string>
-    <string name="onb_call_3114">Call 3114 (France)</string>
+    <string name="onb_call_3114">Call 3114</string>
     <string name="onb_rem_title">A morning reminder, if you like.</string>
     <string name="onb_rem_text">The morning diary takes a few moments. Sommelle can remind you after you get up, and in the evening shortly before your sleep window starts.</string>
     <string name="onb_rem_later">You can change this at any time in the settings.</string>
-    <string name="onb_rem_yes">Yes, remind me</string>
+    <string name="onb_rem_yes">Enable</string>
     <string name="onb_rem_no">Not now</string>
     <string name="onb_rem_denied">Notifications are turned off, so reminders will not appear. You can turn them on later in the settings.</string>
     <string name="onb_rem_continue">Continue</string>
     <string name="onb_meds">If you take a sleeping pill or an anti-anxiety medicine, do not stop it or change the dose without your doctor\'s advice. These medicines can increase sleepiness.</string>
     <string name="onb_notice_safety">Your activity requires constant alertness. Restricting time in bed can increase sleepiness: talk to your doctor before considering it.</string>
-    <string name="onb_unsure">I don\'t know</string>
+    <string name="onb_unsure">Unsure</string>
     <string name="onb_h_unsure">If in doubt, Sommelle errs on the side of caution: no reduction of time in bed, and an invitation to talk to a doctor.</string>
 </resources>

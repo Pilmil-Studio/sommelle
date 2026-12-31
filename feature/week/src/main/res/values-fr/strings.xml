@@ -31,17 +31,17 @@
     <string name="week_legend_sleep">Dormi</string>
     <string name="week_chart_empty">Le graphique apparaîtra après quelques nuits remplies.</string>
 
-    <string name="week_how_title">Comment est calculée ma fenêtre ?</string>
+    <string name="week_how_title">Calcul</string>
     <string name="week_how_text" formatted="false">Chaque semaine, Sommelle compare le temps dormi au temps passé au lit. À partir de 85 % (80 % dès 65 ans), la fenêtre s\'allonge de 15 minutes ; en dessous de 80 % (75 % dès 65 ans), elle raccourcit de 15 minutes, sans descendre sous 6 h. Entre les deux, elle reste la même. Si vous vous êtes endormi·e sans le vouloir en journée, elle ne raccourcit pas. L\'heure de lever ne change jamais.</string>
 
-    <string name="week_relapse_title">Que faire si une mauvaise nuit revient plus tard ?</string>
+    <string name="week_relapse_title">Nuits difficiles</string>
     <string name="week_relapse_text">Une mauvaise nuit isolée (stress, voyage, imprévu) est normale et ne signifie pas que l\'insomnie chronique revient :\n• Le lendemain matin : gardez votre heure de lever habituelle, sans grasse matinée.\n• Dans la journée : évitez la sieste pour conserver votre pression de sommeil du soir.\n• La nuit : si le sommeil ne vient pas, levez-vous une vingtaine de minutes sans regarder l\'heure.\n• Si les nuits difficiles durent plus de 5 jours : reprenez votre fenêtre de sommeil resserrée pendant une à deux semaines.\n• Si cela dure plus de 2 à 3 semaines, parlez-en à votre médecin.</string>
 
     <string name="week_outcome_title">Bilan du programme</string>
     <string name="week_outcome_text">Votre semaine d\'observation comparée à vos sept dernières nuits.</string>
     <string name="week_outcome_before">Au départ</string>
     <string name="week_outcome_after">Aujourd\'hui</string>
-    <string name="week_report_button">Résumé pour mon médecin</string>
+    <string name="week_report_button">Résumé médical</string>
     <string name="week_drowsiness_reminder">Pendant les premières semaines, la somnolence peut augmenter. Si vous avez du mal à rester éveillé·e, ne conduisez pas et n\'utilisez pas de machine dangereuse.</string>
     <string name="week_held_title">Votre fenêtre ne raccourcit pas cette semaine</string>
     <string name="week_held_text">Votre fenêtre ne raccourcit pas : elle reste la même.</string>
@@ -50,4 +50,26 @@
     <string name="week_summary_mid">Cette semaine, vous avez dormi une grande partie du temps passé au lit (%1$s).</string>
     <string name="week_summary_low">Cette semaine, vous avez dormi une partie seulement du temps passé au lit (%1$s).</string>
     <string name="week_variability">D\'une nuit à l\'autre, le sommeil varie beaucoup, c\'est normal : seule la tendance sur la semaine compte.</string>
+    <string name="week_proposal_title">Ajustement proposé</string>
+    <string name="week_proposal_increase">Proposition : allonger de 15 min</string>
+    <string name="week_proposal_decrease">Proposition : resserrer de 15 min</string>
+    <string name="week_proposal_floor">Proposition : resserrer au plancher de 6 h</string>
+    <string name="week_proposal_sleepiness">Réduction suspendue : somnolence déclarée</string>
+    <string name="week_proposal_at_floor">Proposition : maintenir au plancher de 6 h</string>
+    <string name="week_proposal_at_max">Proposition : maintenir à la durée maximale</string>
+    <string name="week_proposal_insufficient">Proposition : maintenir (nuits manquantes)</string>
+    <string name="week_proposal_keep">Proposition : maintenir la fenêtre</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Efficacité de la semaine : %1$s</string>
+    <string name="week_proposal_manual_note">Rien n\'est appliqué sans votre validation manuelle.</string>
+    <string name="week_proposal_confirm">Valider</string>
+    <string name="week_proposal_keep_button">Garder</string>
+    <string name="week_last_7_title">7 dernières nuits</string>
+    <string name="week_factors_title">Facteurs observés</string>
+    <string name="week_factors_pending">Disponible à partir de %2$d nuits (%1$d/%2$d saisies).</string>
+    <string name="week_factors_smoothed">Efficacité lissée : %1$s</string>
+    <string name="week_factors_none">Aucun facteur net observé sur %1$d nuits.</string>
+    <string name="week_factor_wake_variability">Lever variable (&gt; 60 min) : %1$d/%2$d nuits difficiles</string>
+    <string name="week_factor_pre_sleep">Éveil au lit avant extinction : %1$d/%2$d nuits difficiles</string>
+    <string name="week_factor_morning_linger">Temps au lit après réveil : %1$d/%2$d nuits moins efficaces</string>
 </resources>

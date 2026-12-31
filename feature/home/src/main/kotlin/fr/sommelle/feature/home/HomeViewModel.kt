@@ -38,6 +38,8 @@ data class HomeState(
     val recentNights: List<RecentNightUi> = emptyList(),
     /** Date du bilan hebdomadaire en attente de la réponse sur la somnolence en journée, sinon null. */
     val pendingSleepinessCheck: LocalDate? = null,
+    /** Vrai lorsqu'un ajustement hebdomadaire attend la validation manuelle dans le bilan. */
+    val hasPendingWindowProposal: Boolean = false,
 )
 
 class HomeViewModel(private val repository: SommelleRepository) : ViewModel() {
@@ -49,10 +51,10 @@ class HomeViewModel(private val repository: SommelleRepository) : ViewModel() {
         synchronize()
     }
 
-    /** Enregistre les fenêtres dues (à l'initialisation ou sur action explicite). */
+    /** Enregistre la fenêtre initiale si due, sans jamais imposer un ajustement hebdomadaire. */
     fun synchronize() {
         viewModelScope.launch {
-            repository.synchronize()
+            repository.synchronize(autoApplyWeekly = false)
         }
     }
 
@@ -90,6 +92,7 @@ class HomeViewModel(private val repository: SommelleRepository) : ViewModel() {
                 (impacts.isEmpty() || ((programWeek ?: 0) >= ProgramOutcome.AVAILABLE_FROM_WEEK && !endImpactDone)),
             recentNights = recentNights(today, snapshot.entries, toFill),
             pendingSleepinessCheck = (rawStep as? WindowStep.AwaitingSleepinessCheck)?.reviewDate,
+            hasPendingWindowProposal = rawStep is WindowStep.NewWeeklyDecision,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -100,9 +103,9 @@ class HomeViewModel(private val repository: SommelleRepository) : ViewModel() {
         }
     }
 
-    /** Réponse à la question hebdomadaire : enregistre puis calcule le bilan de la semaine. */
+    /** Réponse à la question hebdomadaire : prépare la proposition sans l'appliquer automatiquement. */
     fun answerSleepiness(reviewDate: LocalDate, reported: Boolean) {
-        viewModelScope.launch { repository.answerSleepinessCheck(reviewDate, reported) }
+        viewModelScope.launch { repository.answerSleepinessCheck(reviewDate, reported, autoApplyWeekly = false) }
     }
 
     fun saveDaytimeImpact(score: Int) {

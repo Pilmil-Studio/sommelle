@@ -9,6 +9,8 @@ import fr.sommelle.core.protocol.NightMetrics
 import fr.sommelle.core.protocol.PeriodSummary
 import fr.sommelle.core.protocol.ProgramPlanner
 import fr.sommelle.core.protocol.ProtocolConfig
+import fr.sommelle.core.protocol.SleepFactorObservation
+import fr.sommelle.core.protocol.SleepInsightsAnalyzer
 import kotlin.time.Duration
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -55,10 +57,12 @@ data class ClinicianReport(
     val weeks: List<ReportWeek>,
     val outcome: List<OutcomeRow>,
     val nights: List<ReportNight>,
+    /** Facteurs corrélés localement (vides sous 14 nuits ou sans signal suffisant). */
+    val observedFactors: List<SleepFactorObservation> = emptyList(),
 ) {
     companion object {
-        /** Nombre de nuits détaillées : les quatre dernières semaines. */
-        const val DETAILED_NIGHTS = 28
+        /** Nombre de nuits détaillées : jusqu'à 8 semaines (couvre observation + 6 semaines). */
+        const val DETAILED_NIGHTS = 56
 
         fun build(
             today: LocalDate,
@@ -113,6 +117,7 @@ data class ClinicianReport(
                     emptyList()
                 },
                 nights = entries.sortedByDescending { it.nightOf }.take(DETAILED_NIGHTS).map { night(it, text) },
+                observedFactors = SleepInsightsAnalyzer().analyze(entries).factors,
             )
         }
 

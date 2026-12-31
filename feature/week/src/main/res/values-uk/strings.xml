@@ -26,15 +26,15 @@
     <string name="week_legend_bed">У ліжку</string>
     <string name="week_legend_sleep">Сон</string>
     <string name="week_chart_empty">Графік з\'явиться після кількох заповнених ночей.</string>
-    <string name="week_how_title">Як розраховується моє вікно сну?</string>
+    <string name="week_how_title">Розрахунок</string>
     <string name="week_how_text" formatted="false">Щотижня Sommelle порівнює час сну із часом у ліжку. Від 85% (від 65 років — 80%) вікно подовжується на 15 хвилин; нижче 80% (від 65 років — 75%) воно скорочується на 15 хвилин, не опускаючись нижче 6 годин. Між цими значеннями воно не змінюється. Якщо вдень ви ненавмисно засинали, вікно не скорочується. Час підйому залишається фіксованим.</string>
-    <string name="week_relapse_title">Що робити, якщо трапиться погана ніч?</string>
+    <string name="week_relapse_title">Важкі ночі</string>
     <string name="week_relapse_text">Окрема погана ніч (стрес, подорож, несподіванка) є нормальною і не свідчить про повернення хронічного безсоння:\n• Наступного ранку: підводьтеся у звичний час, без тривалого досипання.\n• Удень: уникайте денного сну, щоб зберегти потребу у сні до вечора.\n• Уночі: якщо сон не йде, встаньте приблизно на 20 хвилин, не дивлячись на годинник.\n• Якщо труднощі тривають понад 5 днів: поверніться до звуженого вікна сну на 1–2 тижні.\n• Якщо це триває понад 2–3 тижні, поговоріть із лікарем.</string>
     <string name="week_outcome_title">Підсумок програми</string>
     <string name="week_outcome_text">Порівняння тижня спостереження з останніми 7 ночами.</string>
     <string name="week_outcome_before">На старті</string>
     <string name="week_outcome_after">Сьогодні</string>
-    <string name="week_report_button">Звіт для мого лікаря</string>
+    <string name="week_report_button">Медичний звіт</string>
     <string name="week_drowsiness_reminder">У перші тижні сонливість може посилитися. Якщо вам важко залишатися бадьорим, не керуйте транспортом і не працюйте з небезпечними механізмами.</string>
     <string name="week_held_title">Ваше вікно цього тижня не скорочується</string>
     <string name="week_held_text">Вікно не скорочується: воно залишається тим самим.</string>
@@ -43,4 +43,26 @@
     <string name="week_summary_mid">Цього тижня ви проспали більшу частину часу, проведеного в ліжку (%1$s).</string>
     <string name="week_summary_low">Цього тижня ви проспали лише частину часу, проведеного в ліжку (%1$s).</string>
     <string name="week_variability">Сон сильно змінюється від ночі до ночі, і це нормально: важить лише тенденція за тиждень.</string>
+    <string name="week_proposal_title">Пропонована зміна</string>
+    <string name="week_proposal_increase">Пропозиція: подовжити на 15 хв</string>
+    <string name="week_proposal_decrease">Пропозиція: скоротити на 15 хв</string>
+    <string name="week_proposal_floor">Пропозиція: скоротити до мінімуму 6 год</string>
+    <string name="week_proposal_sleepiness">Скорочення призупинено: зазначено сонливість удень</string>
+    <string name="week_proposal_at_floor">Пропозиція: залишити на мінімумі 6 год</string>
+    <string name="week_proposal_at_max">Пропозиція: залишити на максимумі</string>
+    <string name="week_proposal_insufficient">Пропозиція: залишити (бракує ночей)</string>
+    <string name="week_proposal_keep">Пропозиція: залишити поточне вікно</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Ефективність тижня: %1$s</string>
+    <string name="week_proposal_manual_note">Нічого не застосовується без вашого ручного підтвердження.</string>
+    <string name="week_proposal_confirm">Підтвердити</string>
+    <string name="week_proposal_keep_button">Залишити</string>
+    <string name="week_last_7_title">Останні 7 ночей</string>
+    <string name="week_factors_title">Спостережувані чинники</string>
+    <string name="week_factors_pending">Доступно від %2$d ночей (%1$d/%2$d записано).</string>
+    <string name="week_factors_smoothed">Згладжена ефективність: %1$s</string>
+    <string name="week_factors_none">Немає чіткого зв\'язку за %1$d ночей.</string>
+    <string name="week_factor_wake_variability">Змінний час підйому (&gt; 60 хв): %1$d/%2$d складніших ночей</string>
+    <string name="week_factor_pre_sleep">Неспання в ліжку до вимкнення світла: %1$d/%2$d складніших ночей</string>
+    <string name="week_factor_morning_linger">Перебування в ліжку після пробудження: %1$d/%2$d менш ефективних ночей</string>
 </resources>

@@ -11,7 +11,7 @@
     <string name="home_window_reason">Staying up until %1$s is what makes sleep deeper.</string>
     <string name="home_window_landmarks">Quiet wind-down from %1$s · Last coffee or tea before %2$s</string>
     <string name="home_window_week1">The first week is often the most tiring: this is normal and temporary, your window will lengthen as your sleep becomes more consolidated.</string>
-    <string name="home_window_maintenance">The 6-week program is complete: you can stop filling in the daily diary, or keep using it whenever you need.</string>
+    <string name="home_window_maintenance">The observation week and 6 weeks of program are complete (7 weeks total): you can stop filling in the daily diary, or keep using it whenever you need.</string>
 
     <string name="home_baseline_title">One week to observe</string>
     <plurals name="home_baseline_text">
@@ -22,17 +22,17 @@
     <string name="home_extended_text">At least %2$d nights out of the last 7 need to be filled in to calculate your schedule. You have %1$d so far.</string>
     <string name="home_wake_title">Choose your rise time</string>
     <string name="home_wake_text">Your observation week is over. All that is left is to set your rise time, the same every day.</string>
-    <string name="home_wake_button">Choose my rise time</string>
+    <string name="home_wake_button">Set wake-up</string>
     <string name="home_partial_title">Your program</string>
     <string name="home_partial_text">Fill in your diary each morning, and follow the advice if you cannot sleep at night.</string>
     <string name="home_out_title">Talk to your doctor</string>
     <string name="home_out_text">Sommelle\'s method is not suited to your situation. A doctor can offer you better-suited help.</string>
 
     <string name="home_night_missing">Your %1$s is not filled in yet.</string>
-    <string name="home_fill_night">Log my night</string>
+    <string name="home_fill_night">Log night</string>
     <string name="home_night_done">Your night is saved. See you tomorrow morning.</string>
-    <string name="home_fix_night">Correct my last night</string>
-    <string name="home_cant_sleep">I can\'t sleep</string>
+    <string name="home_fix_night">Edit night</string>
+    <string name="home_cant_sleep">Can’t sleep</string>
 
     <string name="wake_title">What time do you want to get up every morning?</string>
     <string name="wake_text">Choose a time you can keep every day, weekends included. It is the anchor that stabilizes your sleep.</string>
@@ -56,12 +56,15 @@
     <string name="home_nights_next">Next week</string>
     <string name="home_reminder_title">A morning reminder, if you like.</string>
     <string name="home_reminder_text">It can help you log your nights. No reminder is sent if the night is already logged.</string>
-    <string name="home_reminder_enable">Turn on reminders</string>
+    <string name="home_reminder_enable">Enable reminders</string>
     <string name="home_reminder_dismiss">No thanks</string>
     <string name="wake_drowsiness_warning">During the first weeks, sleepiness may increase. If you have trouble staying awake, do not drive and do not use dangerous machinery.</string>
     <string name="home_sleepiness_title">Weekly review</string>
     <string name="home_sleepiness_question">This week, did you fall asleep unintentionally during the day, or nearly do so?</string>
-    <string name="home_sleepiness_hint">Your weekly window is adjusted as soon as you answer.</string>
+    <string name="home_sleepiness_hint">Once you answer, a proposal will appear in your weekly review for manual confirmation.</string>
+    <string name="home_proposal_title">Window proposal ready</string>
+    <string name="home_proposal_text">Review the last 7 nights in your weekly review before confirming or keeping your current schedule.</string>
+    <string name="home_proposal_button">Review</string>
     <string name="home_night_desc_missing">%1$s, night to fill in</string>
     <string name="home_night_desc_filled">%1$s, night filled in</string>
     <string name="home_impact_later">Later</string>

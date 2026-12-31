@@ -31,17 +31,17 @@
     <string name="week_legend_sleep">Asleep</string>
     <string name="week_chart_empty">The chart will appear after a few nights have been filled in.</string>
 
-    <string name="week_how_title">How is my window calculated?</string>
+    <string name="week_how_title">Calculation</string>
     <string name="week_how_text" formatted="false">Each week, Sommelle compares the time you slept with the time you spent in bed. From 85% (80% from age 65), the window grows by 15 minutes; below 80% (75% from age 65), it shrinks by 15 minutes, without going under 6 hours. In between, it stays the same. If you fell asleep unintentionally during the day, it does not shrink. Your rise time never changes.</string>
 
-    <string name="week_relapse_title">What if a bad night comes back later?</string>
+    <string name="week_relapse_title">Difficult nights</string>
     <string name="week_relapse_text">An occasional bad night (stress, travel, life event) is normal and does not mean chronic insomnia is back:\n• The next morning: keep your usual rise time, without sleeping in.\n• During the day: skip naps so your evening sleep drive stays strong.\n• At night: if sleep does not come, get out of bed for about twenty minutes without checking the clock.\n• If hard nights last more than 5 days: return to a tighter sleep window for one to two weeks.\n• If this lasts more than 2 to 3 weeks, talk to your doctor.</string>
 
     <string name="week_outcome_title">Program results</string>
     <string name="week_outcome_text">Your observation week compared with your last seven nights.</string>
     <string name="week_outcome_before">At the start</string>
     <string name="week_outcome_after">Today</string>
-    <string name="week_report_button">Summary for my doctor</string>
+    <string name="week_report_button">Clinician report</string>
     <string name="week_drowsiness_reminder">During the first weeks, sleepiness may increase. If you have trouble staying awake, do not drive and do not use dangerous machinery.</string>
     <string name="week_held_title">Your window does not shrink this week</string>
     <string name="week_held_text">Your window does not shrink: it stays the same.</string>
@@ -50,4 +50,26 @@
     <string name="week_summary_mid">This week, you slept a large part of your time in bed (%1$s).</string>
     <string name="week_summary_low">This week, you slept only part of your time in bed (%1$s).</string>
     <string name="week_variability">Sleep varies a lot from one night to the next, and that is normal: only the weekly trend matters.</string>
+    <string name="week_proposal_title">Proposed adjustment</string>
+    <string name="week_proposal_increase">Suggestion: extend by 15 min</string>
+    <string name="week_proposal_decrease">Suggestion: tighten by 15 min</string>
+    <string name="week_proposal_floor">Suggestion: tighten to the 6 h floor</string>
+    <string name="week_proposal_sleepiness">Reduction held: daytime sleepiness reported</string>
+    <string name="week_proposal_at_floor">Suggestion: keep at the 6 h floor</string>
+    <string name="week_proposal_at_max">Suggestion: keep at maximum duration</string>
+    <string name="week_proposal_insufficient">Suggestion: keep (missing nights)</string>
+    <string name="week_proposal_keep">Suggestion: keep current window</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Weekly efficiency: %1$s</string>
+    <string name="week_proposal_manual_note">Nothing is applied without your confirmation.</string>
+    <string name="week_proposal_confirm">Confirm</string>
+    <string name="week_proposal_keep_button">Keep</string>
+    <string name="week_last_7_title">Last 7 nights</string>
+    <string name="week_factors_title">Local patterns</string>
+    <string name="week_factors_pending">At least %2$d nights are needed (%1$d/%2$d logged).</string>
+    <string name="week_factors_smoothed">Smoothed efficiency: %1$s</string>
+    <string name="week_factors_none">No clear pattern detected across %1$d nights.</string>
+    <string name="week_factor_wake_variability">Variable rise time (&gt; 60 min): %1$d of %2$d harder nights</string>
+    <string name="week_factor_pre_sleep">Awake in bed before lights out: %1$d of %2$d harder nights</string>
+    <string name="week_factor_morning_linger">Staying in bed after waking: %1$d of %2$d lower-efficiency nights</string>
 </resources>

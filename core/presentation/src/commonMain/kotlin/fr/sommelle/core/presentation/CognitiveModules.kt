@@ -23,7 +23,7 @@ enum class CognitiveModule(val week: Int, val exerciseSteps: Int) {
         /** Modules accessibles à une semaine donnée du programme. */
         fun available(programWeek: Int?): List<CognitiveModule> = entries.filter { (programWeek ?: 0) >= it.week }
 
-        /** Prochain module à débloquer, s'il en reste. */
+        /** Prochain module disponible ensuite, s'il en reste. */
         fun nextLocked(programWeek: Int?): CognitiveModule? = entries.firstOrNull { (programWeek ?: 0) < it.week }
     }
 }

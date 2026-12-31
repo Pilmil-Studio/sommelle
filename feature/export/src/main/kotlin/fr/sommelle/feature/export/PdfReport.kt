@@ -12,6 +12,7 @@ import android.text.TextPaint
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import fr.sommelle.core.presentation.ClinicianReport
+import fr.sommelle.core.protocol.SleepFactorType
 import fr.sommelle.shared.SleepReportLabels
 import fr.sommelle.shared.SleepReportPdfExporter
 import java.io.File
@@ -76,6 +77,7 @@ object PdfReport {
             val writer = Writer(document, regular, bold) { context.getString(R.string.export_pdf_page, it) }
 
         writer.title(context.getString(R.string.export_title))
+        writer.paragraph(listOf(context.getString(R.string.export_non_diagnostic_banner)))
         writer.paragraph(
             listOf(
                 context.getString(R.string.export_started, report.programStart) + " · " + report.programWeek,
@@ -113,6 +115,20 @@ object PdfReport {
                 header = listOf("", context.getString(R.string.export_pdf_baseline), context.getString(R.string.export_pdf_last_7)),
                 widths = floatArrayOf(2f, 1f, 1f),
                 rows = report.outcome.map { listOf(it.metric.label, it.before, it.after) },
+            )
+        }
+
+        if (report.observedFactors.isNotEmpty()) {
+            writer.heading(context.getString(R.string.export_factors_title))
+            writer.paragraph(
+                report.observedFactors.map { factor ->
+                    val res = when (factor.type) {
+                        SleepFactorType.WAKE_VARIABILITY -> R.string.export_factor_wake_variability
+                        SleepFactorType.PRE_SLEEP_AWAKE_IN_BED -> R.string.export_factor_pre_sleep
+                        SleepFactorType.MORNING_LINGER_IN_BED -> R.string.export_factor_morning_linger
+                    }
+                    "• " + context.getString(res, factor.affectedNights, factor.exposedNights)
+                },
             )
         }
 

@@ -24,7 +24,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -47,6 +47,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -80,28 +82,38 @@ fun SommelleButton(
         Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
     val colors = MaterialTheme.colorScheme
+    val buttonShape = RoundedCornerShape(4.dp)
+    val flatElevation = ButtonDefaults.buttonElevation(
+        defaultElevation = 0.dp,
+        pressedElevation = 0.dp,
+        focusedElevation = 0.dp,
+        hoveredElevation = 0.dp,
+        disabledElevation = 0.dp,
+    )
     when (style) {
         SommelleButtonStyle.Primary -> Button(
             onClick = onClick,
-            modifier = modifier.fillMaxWidth().heightIn(min = 64.dp),
+            modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
             enabled = enabled,
-            shape = CircleShape,
+            shape = buttonShape,
+            elevation = flatElevation,
             content = content,
         )
         SommelleButtonStyle.Accent -> Button(
             onClick = onClick,
-            modifier = modifier.fillMaxWidth().heightIn(min = 64.dp),
+            modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
             enabled = enabled,
-            shape = CircleShape,
-            colors = ButtonDefaults.buttonColors(containerColor = colors.secondary, contentColor = colors.onSecondary),
+            shape = buttonShape,
+            elevation = flatElevation,
+            colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
             content = content,
         )
         SommelleButtonStyle.Outlined -> OutlinedButton(
             onClick = onClick,
-            modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
+            modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
             enabled = enabled,
-            shape = CircleShape,
-            border = BorderStroke(2.dp, colors.primary),
+            shape = buttonShape,
+            border = BorderStroke(1.dp, colors.primary),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.primary),
             content = content,
         )
@@ -109,6 +121,7 @@ fun SommelleButton(
             onClick = onClick,
             modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
             enabled = enabled,
+            shape = buttonShape,
             content = content,
         )
     }
@@ -120,12 +133,13 @@ fun BackPill(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier.heightIn(min = 48.dp),
-        shape = CircleShape,
+        shape = RoundedCornerShape(4.dp),
+        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
-        contentPadding = PaddingValues(start = 10.dp, end = 18.dp),
+        contentPadding = PaddingValues(start = 10.dp, end = 16.dp),
     ) {
         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
         Spacer(Modifier.width(8.dp))
@@ -140,14 +154,49 @@ fun StepProgress(current: Int, total: Int, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = label },
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         LinearProgressIndicator(
             progress = { current.toFloat() / total },
-            modifier = Modifier.fillMaxWidth().height(10.dp).clip(CircleShape),
+            modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(2.dp)),
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.outlineVariant,
-            strokeCap = StrokeCap.Round,
+            strokeCap = StrokeCap.Butt,
         )
+    }
+}
+
+/** Label de section en MAJUSCULES Mono 11.sp (letterSpacing 0.08.em). */
+@Composable
+fun SectionLabel(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text.uppercase(),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.semantics { heading() },
+    )
+}
+
+/** Section continue sans ombre ni angle arrondi, séparée par un filet de 1 dp. */
+@Composable
+fun FlatSection(
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    showTopDivider: Boolean = true,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        if (showTopDivider) {
+            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (label != null) {
+                SectionLabel(label)
+            }
+            content()
+        }
     }
 }
 
@@ -173,16 +222,19 @@ fun TimeStepper(
     onPlusHour: (() -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
 ) {
+    val haptics = LocalHapticFeedback.current
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
+        shape = RoundedCornerShape(4.dp),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shadowElevation = 0.dp,
+        tonalElevation = 0.dp,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 26.dp),
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(
                 text = value,
@@ -190,23 +242,33 @@ fun TimeStepper(
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                StepButton(stringResource(R.string.ds_minus_15), stringResource(R.string.ds_minus_15_description), onMinus, Modifier.weight(1f))
-                StepButton(stringResource(R.string.ds_plus_15), stringResource(R.string.ds_plus_15_description), onPlus, Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                StepButton(
+                    stringResource(R.string.ds_minus_15),
+                    stringResource(R.string.ds_minus_15_description),
+                    { haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); onMinus() },
+                    Modifier.weight(1f),
+                )
+                StepButton(
+                    stringResource(R.string.ds_plus_15),
+                    stringResource(R.string.ds_plus_15_description),
+                    { haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); onPlus() },
+                    Modifier.weight(1f),
+                )
             }
             if (onMinusHour != null && onPlusHour != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     StepButton(
                         stringResource(R.string.ds_minus_1h),
                         stringResource(R.string.ds_minus_1h_description),
-                        onMinusHour,
+                        { haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); onMinusHour() },
                         Modifier.weight(1f),
                         secondary = true,
                     )
                     StepButton(
                         stringResource(R.string.ds_plus_1h),
                         stringResource(R.string.ds_plus_1h_description),
-                        onPlusHour,
+                        { haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); onPlusHour() },
                         Modifier.weight(1f),
                         secondary = true,
                     )
@@ -237,8 +299,10 @@ private fun StepButton(
     }
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = if (secondary) 48.dp else 64.dp).semantics { contentDescription = description },
-        shape = MaterialTheme.shapes.medium,
+        modifier = modifier.heightIn(min = if (secondary) 48.dp else 56.dp).semantics { contentDescription = description },
+        shape = RoundedCornerShape(4.dp),
+        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
@@ -348,7 +412,7 @@ fun ScreenScaffold(
                 content = content,
             )
             if (bottom != null) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp, top = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),

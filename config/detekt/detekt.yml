@@ -53,3 +53,98 @@ style:
       - Preview
   WildcardImport:
     active: false
+
+formatting:
+  active: true
+  android: true
+  autoCorrect: false
+  MaximumLineLength:
+    active: false
+  NoWildcardImports:
+    active: false
+  ImportOrdering:
+    active: false
+  FinalNewline:
+    active: true
+  NoTrailingSpaces:
+    active: true
+  NoUnusedImports:
+    active: true
+  TrailingCommaOnCallSite:
+    active: false
+  TrailingCommaOnDeclarationSite:
+    active: false
+  Wrapping:
+    active: false
+  ArgumentListWrapping:
+    active: false
+  ParameterListWrapping:
+    active: false
+  FunctionSignature:
+    active: false
+  Indentation:
+    active: false
+  SpacingAroundCurly:
+    active: false
+  MultiLineIfElse:
+    active: false
+  ChainWrapping:
+    active: false
+  StringTemplate:
+    active: false
+  CommentSpacing:
+    active: false
+  Filename:
+    active: false
+  PackageName:
+    active: false
+  NoConsecutiveBlankLines:
+    active: false
+  SpacingBetweenDeclarationsWithComments:
+    active: false
+  SpacingBetweenDeclarationsWithAnnotations:
+    active: false
+  SpacingAroundOperators:
+    active: false
+  SpacingAroundComma:
+    active: false
+  SpacingAroundColon:
+    active: false
+  NoEmptyFirstLineInMethodBlock:
+    active: false
+  BlankLineBeforeDeclaration:
+    active: false
+  NoMultipleSpaces:
+    active: false
+  NoBlankLineBeforeRbrace:
+    active: false
+  NoSemicolons:
+    active: false
+  NoEmptyClassBody:
+    active: false
+  NoLineBreakAfterElse:
+    active: false
+  NoLineBreakBeforeAssignment:
+    active: false
+  NoUnitReturn:
+    active: false
+  SpacingAroundDot:
+    active: false
+  SpacingAroundKeyword:
+    active: false
+  SpacingAroundParens:
+    active: false
+  SpacingAroundRangeOperator:
+    active: false
+  FunKeywordSpacing:
+    active: false
+  BinaryExpressionWrapping:
+    active: false
+  IfElseWrapping:
+    active: false
+  PropertyName:
+    active: false
+  EnumEntryNameCase:
+    active: false
+  FunctionNaming:
+    active: false

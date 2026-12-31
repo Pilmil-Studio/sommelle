@@ -26,15 +26,15 @@
     <string name="week_legend_bed">W łóżku</string>
     <string name="week_legend_sleep">Sen</string>
     <string name="week_chart_empty">Wykres pojawi się po zapisaniu kilku nocy.</string>
-    <string name="week_how_title">Jak obliczane jest moje okno?</string>
+    <string name="week_how_title">Obliczenia</string>
     <string name="week_how_text" formatted="false">W każdym tygodniu Sommelle porównuje czas snu z czasem spędzonym w łóżku. Od 85% (od 65. roku życia 80%) okno wydłuża się o 15 minut; poniżej 80% (od 65. roku życia 75%) skraca się o 15 minut, nie schodząc poniżej 6 godzin. Pomiędzy tymi wartościami pozostaje bez zmian. Jeśli w ciągu dnia mimowolnie zasnąłeś(-aś), okno się nie skraca. Godzina wstawania nigdy się nie zmienia.</string>
-    <string name="week_relapse_title">Co zrobić, gdy gorsza noc powróci?</string>
+    <string name="week_relapse_title">Trudne noce</string>
     <string name="week_relapse_text">Pojedyncza gorsza noc (stres, podróż, wydarzenie) jest czymś normalnym i nie oznacza powrotu bezsenności:\n• Następnego ranka: wstań o stałej porze, nie dosypiaj.\n• W ciągu dnia: unikaj drzemek, aby zachować presję snu na wieczór.\n• W nocy: jeśli sen nie przychodzi, wyjdź z łóżka na około 20 minut i nie sprawdzaj godziny.\n• Jeśli trudne noce trwają dłużej niż 5 dni: wróć do zawężonego okna snu na 1–2 tygodnie.\n• Jeśli trwa to dłużej niż 2–3 tygodnie, porozmawiaj z lekarzem.</string>
     <string name="week_outcome_title">Podsumowanie programu</string>
     <string name="week_outcome_text">Twój tydzień obserwacji w porównaniu z ostatnimi siedmioma nocami.</string>
     <string name="week_outcome_before">Na początku</string>
     <string name="week_outcome_after">Dziś</string>
-    <string name="week_report_button">Raport dla mojego lekarza</string>
+    <string name="week_report_button">Raport medyczny</string>
     <string name="week_drowsiness_reminder">W pierwszych tygodniach senność może się nasilić. Jeśli trudno Ci utrzymać się na jawie, nie prowadź pojazdów i nie obsługuj niebezpiecznych maszyn.</string>
     <string name="week_held_title">Twoje okno nie skraca się w tym tygodniu</string>
     <string name="week_held_text">Okno się nie skraca: pozostaje bez zmian.</string>
@@ -43,4 +43,26 @@
     <string name="week_summary_mid">W tym tygodniu przespałeś(-aś) dużą część czasu spędzonego w łóżku (%1$s).</string>
     <string name="week_summary_low">W tym tygodniu przespałeś(-aś) tylko część czasu spędzonego w łóżku (%1$s).</string>
     <string name="week_variability">Sen bardzo się zmienia z nocy na noc i to normalne: liczy się tylko trend z całego tygodnia.</string>
+    <string name="week_proposal_title">Proponowana zmiana</string>
+    <string name="week_proposal_increase">Propozycja: wydłużyć o 15 min</string>
+    <string name="week_proposal_decrease">Propozycja: skrócić o 15 min</string>
+    <string name="week_proposal_floor">Propozycja: skrócić do minimum 6 godz.</string>
+    <string name="week_proposal_sleepiness">Skrócenie wstrzymane: zgłoszona senność w dzień</string>
+    <string name="week_proposal_at_floor">Propozycja: utrzymać minimum 6 godz.</string>
+    <string name="week_proposal_at_max">Propozycja: utrzymać maksimum</string>
+    <string name="week_proposal_insufficient">Propozycja: utrzymać (brakuje nocy)</string>
+    <string name="week_proposal_keep">Propozycja: utrzymać obecne okno</string>
+    <string name="week_proposal_window">%1$s – %2$s (%3$s)</string>
+    <string name="week_proposal_efficiency">Efektywność tygodnia: %1$s</string>
+    <string name="week_proposal_manual_note">Nic nie jest stosowane bez Twojego ręcznego zatwierdzenia.</string>
+    <string name="week_proposal_confirm">Zatwierdź</string>
+    <string name="week_proposal_keep_button">Zachowaj</string>
+    <string name="week_last_7_title">Ostatnie 7 nocy</string>
+    <string name="week_factors_title">Obserwowane czynniki</string>
+    <string name="week_factors_pending">Dostępne od %2$d nocy (%1$d/%2$d zapisanych).</string>
+    <string name="week_factors_smoothed">Wygładzona efektywność: %1$s</string>
+    <string name="week_factors_none">Brak wyraźnego wzorca w %1$d nocach.</string>
+    <string name="week_factor_wake_variability">Zmienna pora wstawania (&gt; 60 min): %1$d/%2$d trudniejszych nocy</string>
+    <string name="week_factor_pre_sleep">Czuwanie w łóżku przed zgaszeniem światła: %1$d/%2$d trudniejszych nocy</string>
+    <string name="week_factor_morning_linger">Pozostawanie w łóżku po przebudzeniu: %1$d/%2$d mniej efektywnych nocy</string>
 </resources>
