@@ -424,32 +424,32 @@
           <tr>
             <td><strong>Paramètres cliniques versionnés</strong></td>
             <td><code>baselineDays = 7</code>, <code>minimumLoggedNightsPerWeek = 5</code>, <code>defaultMinimumWindow = 6h00</code>, <code>absoluteMinimumWindow = 6h00</code>, <code>maximumWindow = 9h00</code>, <code>increaseThreshold = 0.85</code>, <code>decreaseThreshold = 0.80</code>, <code>seniorThresholdOffset = 0.05</code>.</td>
-            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/main/kotlin/fr/sommelle/core/protocol/ProtocolConfig.kt"><code>ProtocolConfig.kt</code></a></td>
+            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonMain/kotlin/fr/sommelle/core/protocol/ProtocolConfig.kt"><code>ProtocolConfig.kt</code></a></td>
           </tr>
           <tr>
             <td><strong>Calculs de l'agenda (TIB, TST, SE)</strong></td>
             <td><code>TIB = outOfBed − inBed</code> ; <code>TST = (finalWake − lightsOff) − SOL − WASO</code> ; efficacité hebdomadaire pondérée <code>SE = &Sigma;TST / &Sigma;TIB</code>.</td>
-            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/main/kotlin/fr/sommelle/core/protocol/SleepMetrics.kt"><code>SleepMetrics.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/test/kotlin/fr/sommelle/core/protocol/SleepMetricsTest.kt"><code>SleepMetricsTest.kt</code></a></td>
+            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonMain/kotlin/fr/sommelle/core/protocol/SleepMetrics.kt"><code>SleepMetrics.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonTest/kotlin/fr/sommelle/core/protocol/SleepMetricsTest.kt"><code>SleepMetricsTest.kt</code></a></td>
           </tr>
           <tr>
             <td><strong>Fenêtre de sommeil et ajustement</strong></td>
             <td>Fenêtre initiale = moyenne du TST sur la ligne de base arrondie aux 15 min supérieures, bornée dans <code>[minWindow, 9h00]</code>. Ajustement hebdomadaire (si <code>&ge; 5</code> nuits saisies) : <code>+15 min</code> si <code>SE &ge; 85 %</code> (<code>80 %</code> dès 65 ans), <code>−15 min</code> si <code>SE &lt; 80 %</code> (<code>75 %</code> dès 65 ans), inchangée sinon.</td>
-            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/main/kotlin/fr/sommelle/core/protocol/SleepWindowCalculator.kt"><code>SleepWindowCalculator.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/test/kotlin/fr/sommelle/core/protocol/SleepWindowCalculatorTest.kt"><code>SleepWindowCalculatorTest.kt</code></a></td>
+            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonMain/kotlin/fr/sommelle/core/protocol/SleepWindowCalculator.kt"><code>SleepWindowCalculator.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonTest/kotlin/fr/sommelle/core/protocol/SleepWindowCalculatorTest.kt"><code>SleepWindowCalculatorTest.kt</code></a></td>
           </tr>
           <tr>
             <td><strong>Orientation de sécurité à l'entrée</strong></td>
             <td>Arbre de décision excluant la restriction en cas de suspicion d'apnée, trouble bipolaire, épilepsie, grossesse ou retard de phase, et excluant aussi la restriction en cas de détresse déclarée ou de métier de sécurité ou de conduite.</td>
-            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/main/kotlin/fr/sommelle/core/protocol/ScreeningEvaluator.kt"><code>ScreeningEvaluator.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/test/kotlin/fr/sommelle/core/protocol/ScreeningEvaluatorTest.kt"><code>ScreeningEvaluatorTest.kt</code></a></td>
+            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonMain/kotlin/fr/sommelle/core/protocol/ScreeningEvaluator.kt"><code>ScreeningEvaluator.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonTest/kotlin/fr/sommelle/core/protocol/ScreeningEvaluatorTest.kt"><code>ScreeningEvaluatorTest.kt</code></a></td>
           </tr>
           <tr>
             <td><strong>Validation de cohérence de l'agenda</strong></td>
             <td>Vérification de l'ordre chronologique (<code>inBed &le; lightsOff &le; finalWake &le; outOfBed</code>) et de la durée des éveils sans bloquer le patient.</td>
-            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/main/kotlin/fr/sommelle/core/protocol/DiaryValidator.kt"><code>DiaryValidator.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/test/kotlin/fr/sommelle/core/protocol/DiaryValidatorTest.kt"><code>DiaryValidatorTest.kt</code></a></td>
+            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonMain/kotlin/fr/sommelle/core/protocol/DiaryValidator.kt"><code>DiaryValidator.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonTest/kotlin/fr/sommelle/core/protocol/DiaryValidatorTest.kt"><code>DiaryValidatorTest.kt</code></a></td>
           </tr>
           <tr>
             <td><strong>Progression et maintien (prévention des rechutes)</strong></td>
             <td>Ordonnancement d'une semaine d'observation suivie de 6 semaines de programme (7 semaines au total), bilan avant/après et guide de maintien en cas de mauvaise nuit isolée ou de reprise sur plusieurs semaines.</td>
-            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/main/kotlin/fr/sommelle/core/protocol/ProgramPlanner.kt"><code>ProgramPlanner.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/test/kotlin/fr/sommelle/core/protocol/ProgramPlannerTest.kt"><code>ProgramPlannerTest.kt</code></a></td>
+            <td><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonMain/kotlin/fr/sommelle/core/protocol/ProgramPlanner.kt"><code>ProgramPlanner.kt</code></a><br><a href="https://github.com/Pilmil-Studio/sommelle/blob/main/core/protocol/src/commonTest/kotlin/fr/sommelle/core/protocol/ProgramPlannerTest.kt"><code>ProgramPlannerTest.kt</code></a></td>
           </tr>
         </tbody>
       </table>
