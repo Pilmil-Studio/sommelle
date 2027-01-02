@@ -1,0 +1,21 @@
+# Sommelle
+
+> Offline, free, open-source (MPL-2.0) Android 7-week sleep programme and diary inspired by CBT-I, by Pilmil Studio. No account, no ads, no trackers, no Internet permission.
+
+- Google Play: https://play.google.com/store/apps/details?id=fr.sommelle
+- Source code & APK: https://github.com/Pilmil-Studio/sommelle
+- Website: https://sommelle.pilmil.org/ (FR) · https://sommelle.pilmil.org/en/ (EN)
+- App languages: French, English, German, Spanish, Polish, Ukrainian (6 locales)
+
+## Key features & explicit limits
+
+- Structured 7-week offline programme for sleep difficulties inspired by CBT-I principles, with sleep diary and no gamification.
+- Explicit limit: Not a medical device. Does not replace medical advice or clinical follow-up.
+
+## Free guides
+
+- [Printable sleep diary (FR)](https://sommelle.pilmil.org/agenda-du-sommeil.html) | [EN](https://sommelle.pilmil.org/en/sleep-diary.html)
+- [When you cannot sleep (FR)](https://sommelle.pilmil.org/nuit-blanche.html) | [EN](https://sommelle.pilmil.org/en/cant-sleep.html)
+- [Protocol & sources (FR)](https://sommelle.pilmil.org/protocole.html) | [EN](https://sommelle.pilmil.org/en/protocol.html)
+- [Privacy policy (FR)](https://sommelle.pilmil.org/confidentialite.html) | [EN](https://sommelle.pilmil.org/en/privacy.html)
+- [Pilmil Studio overview](https://pilmil.org/llms.txt)

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# https://sommelle.pilmil.org/llms.txt
+
+Sitemap: https://sommelle.pilmil.org/sitemap.xml
