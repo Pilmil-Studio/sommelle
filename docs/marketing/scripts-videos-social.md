@@ -11,17 +11,17 @@ Trois formats courts prêts à filmer au téléphone dans une lumière douce (do
 
 ---
 
-## Script 1 — Réveil à 3 h : l'écran sans horloge (19 s)
+## Script 1 — Réveil à 3 h : l'écran sans horloge (20 s)
 
-**Accroche `0–2 s`** : main qui prend le téléphone dans le noir, écran Sommelle presque noir sans heure affichée. Phrase d'ouverture : *« Quand on se réveille la nuit, l'écran reste presque noir et sans horloge. »*
+**Accroche `0–3 s`** : main qui prend le téléphone dans le noir, écran Sommelle presque noir sans heure affichée. Phrase d'ouverture : *« Réveillé la nuit ? L'écran reste sans horloge. »*
 
 | Temps | Plan et cadrage | Geste dans l'appli | Texte à l'écran (zone sûre) | Voix parlée naturelle |
 | --- | --- | --- | --- | --- |
-| `0–2 s` | Plan serré dans une pièce sombre | Ouvrir Sommelle en mode nuit | `Ne plus regarder l'heure` | « Quand on se réveille la nuit, l'écran reste presque noir et sans horloge. » |
-| `2–7 s` | Gros plan sur l'écran presque noir | Montrer l'absence d'horloge lumineuse | `Écran calme, sans horloge` | « L'écran de nuit reste presque noir, sans chiffre qui met la pression. » |
-| `7–13 s` | Doigt qui active le bouton du repère sonore | Activer le repère facultatif à 20 minutes | `Repère facultatif à 20 min` | « Si tu le souhaites, un repère sonore discret se déclenche au bout de vingt minutes. » |
-| `13–16 s` | Mode avion affiché brièvement | Montrer hors ligne / sans pub | `Hors ligne, sans compte` | « Aucune pub, aucun compte, aucune notification pour vous retenir. » |
-| `16–19 s` | Image stable écran Sommelle sombre | Lecture calme | `Sommelle · gratuit · Android` / `Pas un dispositif médical` | « Juste un outil calme pour traverser la nuit. » |
+| `0–3 s` | Plan serré dans une pièce sombre | Ouvrir Sommelle en mode nuit | `Ne plus regarder l'heure` | « Réveillé la nuit ? L'écran reste sans horloge. » |
+| `3–8 s` | Gros plan sur l'écran presque noir | Montrer l'absence d'horloge lumineuse | `Écran calme, sans horloge` | « L'écran de nuit reste presque noir, sans chiffre qui met la pression. » |
+| `8–14 s` | Doigt qui active le bouton du repère sonore | Activer le repère facultatif à 20 minutes | `Repère facultatif à 20 min` | « Si tu le souhaites, un repère sonore discret se déclenche au bout de vingt minutes. » |
+| `14–17 s` | Mode avion affiché brièvement | Montrer hors ligne / sans pub | `Hors ligne, sans compte` | « Aucune pub, aucun compte, aucune notification pour te retenir. » |
+| `17–20 s` | Image stable écran Sommelle sombre | Lecture calme | `Sommelle · gratuit · Android` / `Pas un dispositif médical` | « Juste un outil calme pour traverser la nuit. » |
 
 **Légende prête à poster** :
 Quand on n'arrive pas à dormir, une horloge lumineuse ou un score du matin n'aide pas. Sommelle propose un écran presque noir sans horloge, un agenda simple et un suivi sur sept semaines (1 d'observation + 6 d'ajustement). Gratuit, hors ligne, sans pub. Ce n'est pas un dispositif médical. Lien : `sommelle.pilmil.org`.
@@ -36,17 +36,17 @@ Un guide gratuit sur ce qu'on peut faire pendant une nuit blanche est lisible sa
 
 ---
 
-## Script 2 — Noter sa nuit en quelques gestes, sans clavier (19 s)
+## Script 2 — Noter sa nuit en quelques gestes, sans clavier (21 s)
 
-**Accroche `0–2 s`** : doigt qui ouvre l'agenda du sommeil au réveil sans aucun clavier. Phrase d'ouverture : *« Remplir un carnet de sommeil au réveil, ça ne devrait pas demander d'écrire un roman. »*
+**Accroche `0–3 s`** : doigt qui ouvre l'agenda du sommeil au réveil sans aucun clavier. Phrase d'ouverture : *« Noter sa nuit au réveil, sans clavier. »*
 
 | Temps | Plan et cadrage | Geste dans l'appli | Texte à l'écran (zone sûre) | Voix parlée naturelle |
 | --- | --- | --- | --- | --- |
-| `0–2 s` | Plan dessus, lumière du matin | Ouvrir la saisie du matin | `Noter sa nuit sans clavier` | « Remplir un carnet de sommeil au réveil, ça ne devrait pas demander d'écrire un roman. » |
-| `2–7 s` | Gros plan sur les réglages d'heures | Régler coucher, réveils et lever au doigt | `Quelques gestes au réveil` | « Tu règles tes heures au doigt, même encore à moitié réveillé. » |
-| `7–12 s` | Écran bilan de la semaine | Montrer le temps au lit et le temps dormi | `Ajusté chaque semaine` | « Au bout d'une semaine, Sommelle ajuste ta fenêtre de sommeil par quarts d'heure. » |
-| `12–17 s` | Écran résumé pour médecin (données fictives) | Montrer l'export PDF | `Résumé pour le médecin` | « Le PDF est créé localement, sans envoi automatique : toi seul décides de le partager. » |
-| `17–19 s` | Image stable écran clair | Pause de lecture | `Sommelle · gratuit · sans pub` | « Gratuit, hors ligne et code ouvert. » |
+| `0–3 s` | Plan dessus, lumière du matin | Ouvrir la saisie du matin | `Noter sa nuit sans clavier` | « Noter sa nuit au réveil, sans clavier. » |
+| `3–8 s` | Gros plan sur les réglages d'heures | Régler coucher, réveils et lever au doigt | `Quelques gestes au réveil` | « Tu règles tes heures au doigt, même encore à moitié réveillé. » |
+| `8–13 s` | Écran bilan de la semaine | Montrer le temps au lit et le temps dormi | `Ajusté chaque semaine` | « Au bout d'une semaine, Sommelle ajuste ta fenêtre de sommeil par quarts d'heure. » |
+| `13–18 s` | Écran résumé pour médecin (données fictives) | Montrer l'export PDF | `Résumé pour le médecin` | « Le PDF est créé localement, sans envoi automatique : toi seul décides de le partager. » |
+| `18–21 s` | Image stable écran clair | Pause de lecture | `Sommelle · gratuit · sans pub` | « Gratuit, hors ligne et code ouvert. » |
 
 **Légende prête à poster** :
 Un agenda du sommeil qui tient en quelques gestes au réveil, sans clavier, sans pub et sans score. Bilan chaque semaine et résumé prêt pour le médecin. Gratuit, hors ligne (`sommelle.pilmil.org`). Pas un dispositif médical.
@@ -61,17 +61,17 @@ Toutes les règles du programme et leurs sources scientifiques sont publiques : 
 
 ---
 
-## Script 3 — Ce qu'on a refusé de mettre dans cette appli de sommeil (20 s)
+## Script 3 — Ce qu'on a refusé de mettre dans cette appli de sommeil (22 s)
 
-**Accroche `0–2 s`** : écran d'accueil sobre, mode sombre. Phrase d'ouverture : *« Pas de score sur 100. Pas de badge. Pas de rouge si tu dors mal. »*
+**Accroche `0–3 s`** : écran d'accueil sobre, mode sombre. Phrase d'ouverture : *« Pas de score, ni badge, ni alerte rouge. »*
 
 | Temps | Plan et cadrage | Geste dans l'appli | Texte à l'écran (zone sûre) | Voix parlée naturelle |
 | --- | --- | --- | --- | --- |
-| `0–2 s` | Plan fixe écran sombre | Écran immobile | `Zéro score de sommeil` | « Pas de score sur 100. Pas de badge. Pas de rouge si tu dors mal. » |
-| `2–7 s` | Écran semaine / bilan | Pointer la présentation neutre d'une mauvaise semaine | `Une mauvaise nuit n'est pas un échec` | « Une mauvaise semaine est une information, jamais une punition ni une série cassée. » |
-| `7–12 s` | Manifeste de l'APK fusionné (contrôle sur ordinateur ou dépôt GitHub) | Montrer l'absence de `android.permission.INTERNET` | `Zéro accès Internet` | « Aucune permission Internet dans le manifeste : aucun envoi automatique, le stockage et les exports PDF ou CSV restent locaux tant que tu ne partages pas toi-même un fichier. » |
-| `12–16 s` | Écran d'avertissement prudence | Montrer la mention de consultation | `Prudence avant tout` | « Si tu luttes contre l'endormissement en journée, elle n'écourte pas ta nuit et t'invite à consulter. » |
-| `16–20 s` | Écran d'accueil / GitHub | Image stable | `Sommelle · MPL-2.0 · hors ligne` | « Libre, gratuit et pensé pour ne pas rajouter de stress. » |
+| `0–3 s` | Plan fixe écran sombre | Écran immobile | `Zéro score de sommeil` | « Pas de score, ni badge, ni alerte rouge. » |
+| `3–8 s` | Écran semaine / bilan | Pointer la présentation neutre d'une mauvaise semaine | `Une mauvaise nuit n'est pas un échec` | « Une mauvaise semaine est une information, jamais une punition ni une série cassée. » |
+| `8–14 s` | Manifeste de l'APK fusionné (contrôle sur ordinateur ou dépôt GitHub) | Montrer l'absence de `android.permission.INTERNET` | `Zéro accès Internet` | « Zéro permission Internet : aucun envoi automatique, exports PDF ou CSV locaux partagés seulement si tu choisis. » |
+| `14–19 s` | Écran d'avertissement prudence | Montrer la mention de consultation | `Prudence avant tout` | « En cas de somnolence le jour, elle n'écourte pas ta nuit et conseille de consulter. » |
+| `19–22 s` | Écran d'accueil / GitHub | Image stable | `Sommelle · MPL-2.0 · hors ligne` | « Libre, gratuit et pensé sans stress ajouté. » |
 
 **Légende prête à poster** :
 Pas de score, pas de badge, pas de série à maintenir, pas de compte, pas de pub. Sommelle reste sobre et prudente pour suivre ses nuits hors ligne. Ce n'est pas un dispositif médical (`sommelle.pilmil.org`).
