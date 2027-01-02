@@ -13,13 +13,13 @@ Trois formats courts prêts à filmer au téléphone dans une lumière douce (do
 
 ## Script 1 — Réveil à 3 h : l'écran sans horloge (19 s)
 
-**Accroche `0–2 s`** : main qui prend le téléphone dans le noir, écran Sommelle presque noir sans heure affichée. Phrase d'ouverture : *« Quand tu te réveilles à 3 h du matin, regarder l'heure aggrave souvent tout. »*
+**Accroche `0–2 s`** : main qui prend le téléphone dans le noir, écran Sommelle presque noir sans heure affichée. Phrase d'ouverture : *« Quand on se réveille la nuit, l'écran reste presque noir et sans horloge. »*
 
 | Temps | Plan et cadrage | Geste dans l'appli | Texte à l'écran (zone sûre) | Voix parlée naturelle |
 | --- | --- | --- | --- | --- |
-| `0–2 s` | Plan serré dans une pièce sombre | Ouvrir Sommelle en mode nuit | `Ne plus regarder l'heure` | « Quand tu te réveilles à 3 h du matin, regarder l'heure aggrave souvent tout. » |
+| `0–2 s` | Plan serré dans une pièce sombre | Ouvrir Sommelle en mode nuit | `Ne plus regarder l'heure` | « Quand on se réveille la nuit, l'écran reste presque noir et sans horloge. » |
 | `2–7 s` | Gros plan sur l'écran presque noir | Montrer l'absence d'horloge lumineuse | `Écran calme, sans horloge` | « L'écran de nuit reste presque noir, sans chiffre qui met la pression. » |
-| `7–13 s` | Doigt posé à côté du téléphone | Attendre le repère doux / afficher le rappel simple | `Repère doux à 20 min` | « Un rappel sobre indique quoi faire, avec un timbre discret au bout de vingt minutes. » |
+| `7–13 s` | Doigt qui active le bouton du repère sonore | Activer le repère facultatif à 20 minutes | `Repère facultatif à 20 min` | « Si tu le souhaites, un repère sonore discret se déclenche au bout de vingt minutes. » |
 | `13–16 s` | Mode avion affiché brièvement | Montrer hors ligne / sans pub | `Hors ligne, sans compte` | « Aucune pub, aucun compte, aucune notification pour vous retenir. » |
 | `16–19 s` | Image stable écran Sommelle sombre | Lecture calme | `Sommelle · gratuit · Android` / `Pas un dispositif médical` | « Juste un outil calme pour traverser la nuit. » |
 
@@ -36,7 +36,7 @@ Un guide gratuit sur ce qu'on peut faire pendant une nuit blanche est lisible sa
 
 ---
 
-## Script 2 — Noter sa nuit en 20 secondes, sans clavier (18 s)
+## Script 2 — Noter sa nuit en quelques gestes, sans clavier (18 s)
 
 **Accroche `0–2 s`** : doigt qui ouvre l'agenda du sommeil au réveil sans aucun clavier. Phrase d'ouverture : *« Remplir un carnet de sommeil au réveil, ça ne devrait pas demander d'écrire un roman. »*
 
@@ -69,7 +69,7 @@ Toutes les règles du programme et leurs sources scientifiques sont publiques : 
 | --- | --- | --- | --- | --- |
 | `0–2 s` | Plan fixe écran sombre | Écran immobile | `Zéro score de sommeil` | « Pas de score sur 100. Pas de badge. Pas de rouge si tu dors mal. » |
 | `2–7 s` | Écran semaine / bilan | Pointer la présentation neutre d'une mauvaise semaine | `Une mauvaise nuit n'est pas un échec` | « Une mauvaise semaine est une information, jamais une punition ni une série cassée. » |
-| `7–12 s` | Paramètres Android > Autorisations | Montrer aucune permission Internet | `Zéro accès Internet` | « Aucune permission Internet : tes nuits restent uniquement sur ton téléphone. » |
+| `7–12 s` | Manifeste de l'APK fusionné (contrôle sur ordinateur ou dépôt GitHub) | Montrer l'absence de `android.permission.INTERNET` | `Zéro accès Internet` | « Aucune permission Internet dans le manifeste : tes nuits restent uniquement sur ton téléphone. » |
 | `12–16 s` | Écran d'avertissement prudence | Montrer la mention de consultation | `Prudence avant tout` | « Si tu luttes contre l'endormissement en journée, elle n'écourte pas ta nuit et t'invite à consulter. » |
 | `16–20 s` | Écran d'accueil / GitHub | Image stable | `Sommelle · MPL-2.0 · hors ligne` | « Libre, gratuit et pensé pour ne pas rajouter de stress. » |
 

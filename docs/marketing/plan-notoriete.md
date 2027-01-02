@@ -6,7 +6,7 @@ Objectif : que Sommelle soit la référence sobre et gratuite pour qui veut comp
 
 - Atout rare : programme structuré en **7 semaines** (1 semaine d'observation sans contrainte, puis 6 semaines d'ajustement progressif), agenda du sommeil sans clavier, écran nuit presque noir sans horloge, bilan PDF/tableur pour le médecin.
 - Zéro compte, zéro pub, zéro permission Internet, code ouvert (MPL-2.0), 6 langues (`fr, en, es, de, pl, uk`).
-- Frein à l'adoption : le sigle « TCC-I » rassure les soignants et les personnes déjà renseignées, mais intimide au premier regard. En accroche grand public, entrer par le vécu (« réveil à 3 h », « ne plus compter les heures », « noter sa nuit en 20 s »).
+- Frein à l'adoption : le sigle « TCC-I » rassure les soignants et les personnes déjà renseignées, mais intimide au premier regard. En accroche grand public, entrer par le vécu (« réveil la nuit », « écran sans horloge », « noter sa nuit en quelques gestes »).
 - Limite explicite : **ce n'est pas un dispositif médical**. En cas de somnolence diurne dangereuse ou d'apnée suspectée, consulter un médecin.
 
 ## Positionnement et mots-clés ASO

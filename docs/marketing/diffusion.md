@@ -16,7 +16,7 @@ An offline sleep diary and seven-week programme (one week of observation, then s
 
 ### IzzyOnDroid / F-Droid
 
-I maintain Sommelle (`fr.sommelle`), a free MPL-2.0 offline sleep diary and CBT-I-inspired seven-week programme for Android in six languages. It declares no Internet permission, no account and no trackers. All protocol rules and sources are documented publicly at `https://sommelle.pilmil.org/en/protocol.html`.
+I maintain Sommelle (`fr.sommelle`), a free MPL-2.0 offline sleep diary and CBT-I-inspired seven-week programme for Android in six languages. It declares no Internet permission, no account and no trackers. All protocol rules and sources are documented publicly at `https://sommelle.pilmil.org/en/protocol.html`. Not a medical device.
 
 [Source](https://github.com/Pilmil-Studio/sommelle) · [Releases](https://github.com/Pilmil-Studio/sommelle/releases)
 
@@ -30,7 +30,7 @@ Bonjour,
 
 Je développe Sommelle, une application Android gratuite et sans publicité (code ouvert MPL-2.0) qui aide les personnes souffrant d'insomnie à tenir un agenda du sommeil sans clavier et à suivre un programme de sept semaines (une d'observation, six d'ajustement progressif), sans jamais se substituer à un suivi médical.
 
-Aucune donnée ne quitte le téléphone ; la personne peut vous montrer un bilan clair à l'écran ou en PDF. Les seuils retenus (volontairement prudents en usage autonome) et leurs sources sont publiés ici : https://sommelle.pilmil.org/protocole.html. Si vous avez un avis critique sur le bilan ou la prudence du protocole, il est bienvenu.
+Aucune donnée ne quitte le téléphone ; la personne peut vous montrer un bilan clair à l'écran ou en PDF. Ce n'est pas un dispositif médical. Les seuils retenus (volontairement prudents en usage autonome) et leurs sources sont publiés ici : https://sommelle.pilmil.org/protocole.html. Si vous avez un avis critique sur le bilan ou la prudence du protocole, il est bienvenu.
 
 ### r/fossdroid — sobriété nocturne et transparence
 
@@ -42,7 +42,7 @@ Most sleep apps show a nightly score, push subscriptions or send intimate health
 
 ### Mastodon — agenda à imprimer (utile sans installer)
 
-Pas envie d'installer une appli pour suivre vos nuits ? Notre agenda du sommeil à imprimer est gratuit, sans inscription et sans pub. Et si vous préférez noter au réveil sans clavier sur Android, Sommelle fonctionne hors ligne et sans score culpabilisant.
+Pas envie d'installer une appli pour suivre vos nuits ? Notre agenda du sommeil à imprimer est gratuit, sans inscription et sans pub. Et si vous préférez noter au réveil sans clavier sur Android, Sommelle fonctionne hors ligne et sans score culpabilisant. Ce n'est pas un dispositif médical.
 
 https://sommelle.pilmil.org/agenda-du-sommeil.html
 
