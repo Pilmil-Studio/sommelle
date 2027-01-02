@@ -36,7 +36,7 @@ Le stockage et la génération du bilan (PDF ou CSV) se font localement sur le t
 
 **Sommelle: an offline sleep diary and 7-week programme with no scores, no account and no Internet permission**
 
-Most sleep apps show a nightly score, push subscriptions or send intimate health notes to a server. Sommelle (`fr.sommelle`, MPL-2.0) does the opposite: no Internet permission, no scores, no streaks, no red warning badges. Just a tap-only morning sleep diary, a near-black clockless screen for tough nights, a weekly summary and a doctor-ready PDF export. Available in 6 languages. Not a medical device.
+Sommelle (`fr.sommelle`, MPL-2.0) is an offline Android sleep diary built with no Internet permission, no nightly scores, no streaks and no red warning badges. Just a tap-only morning sleep diary, a near-black clockless screen for tough nights, a weekly summary and a doctor-ready PDF export. Available in 6 languages. Not a medical device.
 
 [Protocol and sources](https://sommelle.pilmil.org/en/protocol.html) · [Google Play](https://play.google.com/store/apps/details?id=fr.sommelle) · [APK](https://github.com/Pilmil-Studio/sommelle/releases/latest)
 

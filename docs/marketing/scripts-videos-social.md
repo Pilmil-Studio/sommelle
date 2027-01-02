@@ -45,7 +45,7 @@ Un guide gratuit sur ce qu'on peut faire pendant une nuit blanche est lisible sa
 | `0–2 s` | Plan dessus, lumière du matin | Ouvrir la saisie du matin | `Noter sa nuit sans clavier` | « Remplir un carnet de sommeil au réveil, ça ne devrait pas demander d'écrire un roman. » |
 | `2–7 s` | Gros plan sur les réglages d'heures | Régler coucher, réveils et lever au doigt | `Quelques gestes au réveil` | « Tu règles tes heures au doigt, même encore à moitié réveillé. » |
 | `7–12 s` | Écran bilan de la semaine | Montrer le temps au lit et le temps dormi | `Ajusté chaque semaine` | « Au bout d'une semaine, Sommelle ajuste ta fenêtre de sommeil par quarts d'heure. » |
-| `12–16 s` | Écran résumé pour médecin (données fictives) | Montrer l'export PDF | `Résumé pour le médecin` | « Et tu peux montrer un résumé propre à ton médecin, sans que rien ne parte sur Internet. » |
+| `12–16 s` | Écran résumé pour médecin (données fictives) | Montrer l'export PDF | `Résumé pour le médecin` | « Et tu génères le résumé PDF sur ton téléphone : rien ne part tout seul, tu choisis si tu le montres ou l'envoies à ton médecin. » |
 | `16–18 s` | Image stable écran clair | Pause de lecture | `Sommelle · gratuit · sans pub` | « Gratuit, hors ligne et code ouvert. » |
 
 **Légende prête à poster** :
