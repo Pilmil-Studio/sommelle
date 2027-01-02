@@ -30,7 +30,7 @@ Bonjour,
 
 Je développe Sommelle, une application Android gratuite et sans publicité (code ouvert MPL-2.0) qui aide les personnes souffrant d'insomnie à tenir un agenda du sommeil sans clavier et à suivre un programme de sept semaines (une d'observation, six d'ajustement progressif), sans jamais se substituer à un suivi médical.
 
-Aucune donnée ne quitte le téléphone ; la personne peut vous montrer un bilan clair à l'écran ou en PDF. Ce n'est pas un dispositif médical. Les seuils retenus (volontairement prudents en usage autonome) et leurs sources sont publiés ici : https://sommelle.pilmil.org/protocole.html. Si vous avez un avis critique sur le bilan ou la prudence du protocole, il est bienvenu.
+Le stockage et la génération du bilan (PDF ou CSV) se font localement sur le téléphone, sans envoi automatique ; la personne choisit seule si elle vous montre ou transmet le fichier. Ce n'est pas un dispositif médical. Les seuils retenus (volontairement prudents en usage autonome) et leurs sources sont publiés ici : https://sommelle.pilmil.org/protocole.html. Si vous avez un avis critique sur le bilan ou la prudence du protocole, il est bienvenu.
 
 ### r/fossdroid — sobriété nocturne et transparence
 

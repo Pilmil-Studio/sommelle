@@ -69,7 +69,7 @@ Toutes les règles du programme et leurs sources scientifiques sont publiques : 
 | --- | --- | --- | --- | --- |
 | `0–2 s` | Plan fixe écran sombre | Écran immobile | `Zéro score de sommeil` | « Pas de score sur 100. Pas de badge. Pas de rouge si tu dors mal. » |
 | `2–7 s` | Écran semaine / bilan | Pointer la présentation neutre d'une mauvaise semaine | `Une mauvaise nuit n'est pas un échec` | « Une mauvaise semaine est une information, jamais une punition ni une série cassée. » |
-| `7–12 s` | Manifeste de l'APK fusionné (contrôle sur ordinateur ou dépôt GitHub) | Montrer l'absence de `android.permission.INTERNET` | `Zéro accès Internet` | « Aucune permission Internet dans le manifeste : tes nuits restent uniquement sur ton téléphone. » |
+| `7–12 s` | Manifeste de l'APK fusionné (contrôle sur ordinateur ou dépôt GitHub) | Montrer l'absence de `android.permission.INTERNET` | `Zéro accès Internet` | « Aucune permission Internet dans le manifeste : aucun envoi automatique, le stockage et les exports PDF ou CSV restent locaux tant que tu ne partages pas toi-même un fichier. » |
 | `12–16 s` | Écran d'avertissement prudence | Montrer la mention de consultation | `Prudence avant tout` | « Si tu luttes contre l'endormissement en journée, elle n'écourte pas ta nuit et t'invite à consulter. » |
 | `16–20 s` | Écran d'accueil / GitHub | Image stable | `Sommelle · MPL-2.0 · hors ligne` | « Libre, gratuit et pensé pour ne pas rajouter de stress. » |
 
