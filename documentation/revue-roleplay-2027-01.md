@@ -13,7 +13,7 @@ Revue statique menée sur l’arbre `42c5059` (`origin/main`), hors des fichiers
 | Zone / fichier | Constat | Risque / effet | Statut |
 | --- | --- | --- | --- |
 | Charte UI (`core/designsystem/.../Components.kt`) | Aucun `Card` ni `ElevatedCard` pour les listes/formulaires, élévations à `0.dp`, boutons à `RoundedCornerShape(4.dp)`, sections plates séparées par `HorizontalDivider(1.dp)` | Conforme à la charte Carnet de terrain × Objet-Outil | Vérifié statiquement (OK) |
-| `feature/home/.../HomeScreen.kt:165-178` | Jusqu’à **4 blocs conditionnels** (`SleepinessCheckCard`, `InfoCard` proposition de fenêtre, `DaytimeImpactCard`, `ReminderPromptCard`) peuvent précéder ou encadrer le cadran `ProgramCard` | Empilement vertical important sur petit écran ou `fontScale = 2f`, repoussant l’action du matin | Proposé pour validation produit (afficher au plus un bandeau prioritaire à la fois : sécurité > proposition > impact > rappel) |
+| `feature/home/.../HomeScreen.kt:165-178` et `HomeViewModel.kt:94-95` | `pendingSleepinessCheck` et `hasPendingWindowProposal` dérivent de deux états mutuellement exclusifs de `rawStep` : **au plus 2 blocs** précèdent `ProgramCard` (un seul des deux états exclusifs + `DaytimeImpactCard`), tandis que `ReminderPromptCard` s’affiche après `DiarySection` | Empilement modéré mais à tester séparément sur petit écran ou `fontScale = 2f` | Proposé pour validation produit (prioriser le bandeau de sécurité devant l’impact et tester les deux scénarios séparément) |
 | `feature/home/.../HomeScreen.kt:219-245` | `ProgramCard` présente clairement la fenêtre de sommeil (`WindowCard`) ou l’étape courante (`Baseline`, `NeedsWakeTime`) | Point d’ancrage principal lisible | Invariant à conserver |
 | `feature/night/.../NightScreen.kt` | Écran sombre sans horloge lumineuse, consignes courtes, repère sonore à 20 min activable à la demande | Limite l’éblouissement et la pression du temps la nuit | Invariant à conserver |
 | `feature/cognitive/.../CognitiveScreens.kt:131-379` | 5 exercices cognitifs + carnet du soir (`WorryNotepadCard`) + liste d’habitudes (`SleepHabitsCard`) | Densité élevée au fil des semaines | Proposé pour validation produit (replier par défaut les exercices déjà faits) |
@@ -30,5 +30,5 @@ Revue statique menée sur l’arbre `42c5059` (`origin/main`), hors des fichiers
 
 ## Ce qui reste à vérifier
 
-- Contrôle visuel sur appareil réel / Paparazzi en mode nuit froid, `fontScale = 2f` à 320 dp et TalkBack (en particulier lorsque plusieurs bandeaux conditionnels de `HomeScreen.kt:165-178` sont actifs).
+- Contrôle visuel sur appareil réel / Paparazzi en mode nuit froid, `fontScale = 2f` à 320 dp et TalkBack (en testant séparément les deux scénarios exclusifs de `HomeViewModel.kt:94-95` : `pendingSleepinessCheck` et `hasPendingWindowProposal`).
 - Relecture du protocole et des messages d’orientation par un médecin du sommeil.
