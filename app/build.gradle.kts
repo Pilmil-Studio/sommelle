@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -6,17 +7,28 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val versionProps = Properties().apply {
+    rootProject.file("version.properties").inputStream().use { load(it) }
+}
+
 android {
     namespace = "fr.sommelle"
     compileSdk = 36
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 
     defaultConfig {
         applicationId = "fr.sommelle"
         minSdk = 26
         targetSdk = 36
         // En publication, la CI fournit le numéro et le nom de version (étiquette v1.2.3).
-        versionCode = System.getenv("SOMMELLE_VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = System.getenv("SOMMELLE_VERSION_NAME")?.removePrefix("v") ?: "0.1.0"
+        versionCode = System.getenv("SOMMELLE_VERSION_CODE")?.toIntOrNull()
+            ?: versionProps.getProperty("versionCode").toInt()
+        versionName = System.getenv("SOMMELLE_VERSION_NAME")?.removePrefix("v")
+            ?: versionProps.getProperty("versionName")
     }
 
     // La clé de signature n'est jamais dans le dépôt : elle vient des secrets de la CI.
