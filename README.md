@@ -17,3 +17,7 @@ Sommelle est un outil éducatif et d'auto-accompagnement. Ce n'est pas un dispos
 - **Compilation :** `./gradlew :app:assembleDebug`
 
 Application gratuite, 100 % hors ligne (aucune permission réseau), sans compte, sans publicité ni traceur, disponible en 6 langues (`fr`, `en`, `es`, `de`, `pl`, `uk`).
+
+## Guides
+
+[Mode d’emploi](https://sommelle.pilmil.org/guides.html) · [User guides](https://sommelle.pilmil.org/en/guides.html)
